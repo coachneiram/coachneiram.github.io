@@ -496,3 +496,36 @@ a, button, label, summary, select, input, textarea, [role="tab"], .zoomable { -w
 @keyframes cfNudge { 50% { transform: translateX(calc(-50% - 10px)); } }
 @media (max-width: 600px) { .cf__cap strong { font-size: 1.05rem; } .cf__ui { grid-template-columns: 44px 1fr 44px; gap: .5rem; } .cf__arrow { width: 44px; height: 44px; } .cf__cap { font-size: .95rem; } }
 @media (prefers-reduced-motion: reduce) { .cf__item { transition: opacity .2s; } .cf__cap { animation: none; } .cf.show-hint .cf__hint { animation: none; } }
+
+/* =========================================================
+   AUDIT DESIGN (déc. 2026) : corrections et interactions
+   ========================================================= */
+.facts { grid-template-columns: 1fr; }
+.groupe--first { margin-top: 0; }
+/* Formules : onglets sur téléphone, grille complète sur ordinateur */
+.ftabs { display: none; }
+@media (max-width: 899px) {
+  .ftabs { display: flex; position: sticky; top: 60px; z-index: 5; margin: 0 auto 1.75rem; max-width: 420px; padding: 4px; border-radius: 999px; background: var(--mist); box-shadow: 0 6px 20px -8px rgba(0,0,0,.25); }
+  .ftabs button { flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: none; font-weight: 600; font-size: .95rem; color: var(--graphite); cursor: pointer; transition: background .25s, color .25s; }
+  .ftabs [aria-selected="true"] { background: #000; color: #fff; }
+  .js #formules .groupe[data-off] { display: none; }
+  #formules .plan { scroll-margin-top: 150px; }
+  #formules .groupe { animation: rise .45s var(--out); }
+}
+/* Recommandation du quiz gardée pendant toute la visite */
+.plan { position: relative; }
+.plan.is-reco { box-shadow: inset 0 0 0 2px var(--yellow); }
+.plan.is-reco::before { content: "Recommandé pour toi"; position: absolute; top: -.8rem; left: 1.5rem; z-index: 2; padding: .25rem .8rem; border-radius: 999px; background: var(--yellow); color: #000; font: 600 .78rem/1.4 var(--text); }
+/* Navigation : section en cours */
+.nav__links a[aria-current] { color: #fff; box-shadow: inset 0 -2px var(--yellow); }
+.menu a[aria-current] { color: var(--yellow); }
+@media (max-width: 899px) {
+  .nav { background: #000; }
+  .cta-on .nav__cta .btn--yellow { display: none; }
+  .hero__title { letter-spacing: -0.03em; }
+  .hero__stage { height: auto; }
+  .hero__sticky { position: relative; }
+  .hero__frame { clip-path: none; }
+  .hero__frame img { transform: none; }
+  .hero__hint { display: none; }
+}

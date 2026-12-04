@@ -57,10 +57,11 @@
     if (!gsap || !ST) return;
     gsap.registerPlugin(ST);
     doc.documentElement.classList.add("js-motion");
+    var phone = window.matchMedia("(max-width: 899px)").matches;
 
     // Titres : chaque ligne monte depuis un masque
     doc.querySelectorAll("main .h2").forEach(function (h) {
-      if (h.querySelector("a, .ln")) return;
+      if (phone || h.querySelector("a, .ln")) return;
       var parts = h.innerHTML.split(/<br\s*\/?>/i);
       h.innerHTML = parts.map(function (p) { return '<span class="ln"><span>' + p.trim() + "</span></span>"; }).join("");
       gsap.from(h.querySelectorAll(".ln > span"), {
@@ -72,6 +73,8 @@
     // Chiffres clés : comptage
     doc.querySelectorAll(".proof__v").forEach(function (el) {
       var txt = el.textContent;
+      // Pas de comptage sur téléphone ni pour une note (on ne doit jamais lire une note fausse)
+      if (phone || /★|,\d★/.test(txt)) return;
       var m = txt.match(/(\d+(?:,\d+)?)/);
       if (!m) return;
       var target = parseFloat(m[1].replace(",", "."));
@@ -134,7 +137,7 @@
     // Cartes de formules : arrivée en cascade
     doc.querySelectorAll(".plans, .groupe").forEach(function (g) {
       var cards = g.querySelectorAll(".plan");
-      if (!cards.length) return;
+      if (phone || !cards.length) return;
       gsap.from(cards, { y: 50, opacity: 0, rotateX: 8, duration: 0.9, ease: "expo.out", stagger: 0.1,
         scrollTrigger: { trigger: g, start: "top 82%", once: true }, clearProps: "transform,opacity" });
     });

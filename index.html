@@ -517,6 +517,11 @@
       <p class="lead">En salle à Clermont-Ferrand ou en ligne partout en France. Chaque suivi inclut la plateforme Coach Neiram, sa communauté et mon application de suivi. Des prix affichés.</p>
     </header>
 
+    <div class="ftabs" role="tablist" aria-label="Type de coaching">
+      <button type="button" role="tab" id="ft-0" aria-controls="fg-0" aria-selected="true">En salle</button>
+      <button type="button" role="tab" id="ft-1" aria-controls="fg-1" aria-selected="false">En ligne</button>
+    </div>
+    <div class="groupe groupe--first" id="fg-0" role="tabpanel" aria-labelledby="ft-0">
     <h3 class="groupe__title">En salle, à Fitness Park Clermont Le Brezet</h3>
     <div class="plans plans--2">
       <article class="plan plan--feature" id="f-hebdo" style="background:var(--mist)">
@@ -552,7 +557,8 @@
       </article>
     </div>
 
-    <div class="groupe">
+    </div>
+    <div class="groupe" id="fg-1" role="tabpanel" aria-labelledby="ft-1">
       <h3 class="groupe__title">En ligne, partout en France</h3>
       <div class="plans">
         <article class="plan" id="f-ligne" style="background:var(--mist)">

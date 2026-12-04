@@ -105,10 +105,23 @@
       fill.style.width = pct + "%";
       if (count) count.textContent = n < steps.length ? "Question " + (n + 1) + " sur " + steps.length : "Ta recommandation";
     }
+    // La réponse du quiz reste visible pendant toute la visite
+    var SHORT = { hebdo: "Hebdo", mensuel: "Mensuel", ligne: "En ligne", feuvert: "Feu Vert" };
+    function markReco(k) {
+      var o = OFFERS[k]; if (!o) return;
+      try { sessionStorage.setItem("cn-reco", k); } catch (e) {}
+      doc.querySelectorAll(".plan.is-reco").forEach(function (p) { p.classList.remove("is-reco"); });
+      var c = doc.querySelector(o.href.charAt(0) === "#" ? o.href : "#f-feuvert");
+      if (c) c.classList.add("is-reco");
+      var b = doc.querySelector("#mobileCta .btn--yellow");
+      if (b) { if (!b.dataset.base) b.dataset.base = b.textContent; b.textContent = "Appel · " + SHORT[k]; }
+    }
+    try { var saved = sessionStorage.getItem("cn-reco"); if (saved) markReco(saved); } catch (e) {}
     function render() {
       var lieu = val("q-lieu"), rythme = val("q-rythme");
       var key = rythme === "groupe" ? "feuvert" : lieu === "salle" ? (rythme === "mois" ? "mensuel" : "hebdo") : "ligne";
       var o = OFFERS[key];
+      markReco(key);
       result.innerHTML =
         '<div class="result-card">' +
         '<p class="result-card__k">' + o.k + "</p>" +
@@ -133,7 +146,8 @@
         a.addEventListener("click", function (e) {
           var t = doc.querySelector(a.getAttribute("href")); if (!t) return;
           e.preventDefault();
-          var top = t.getBoundingClientRect().top + window.scrollY - 52;
+          var off = t.closest("#formules") && window.innerWidth < 900 ? 150 : 72;
+          var top = t.getBoundingClientRect().top + window.scrollY - off;
           if (window.__lenis) window.__lenis.scrollTo(top, { duration: 1.2 }); else window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
         });
       });

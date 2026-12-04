@@ -40,10 +40,53 @@
     if (!mobileCta) return;
     var y = window.scrollY;
     var onForm = contact && contact.getBoundingClientRect().top < window.innerHeight * 0.6 && contact.getBoundingClientRect().bottom > 0;
-    mobileCta.classList.toggle("is-visible", y > window.innerHeight * 1.2 && !onForm);
+    var vis = y > window.innerHeight * 0.9 && !onForm;
+    mobileCta.classList.toggle("is-visible", vis);
+    doc.body.classList.toggle("cta-on", vis);
   }
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+
+  /* Menu : la section en cours est signalée (simple changement de classe) */
+  if ("IntersectionObserver" in window) {
+    var navMap = {};
+    doc.querySelectorAll('.nav__links a[href^="#"], #menu a[href^="#"]').forEach(function (a) { (navMap[a.hash] = navMap[a.hash] || []).push(a); });
+    var navIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = "#" + e.target.id;
+        Object.keys(navMap).forEach(function (h) { navMap[h].forEach(function (a) { if (h === id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(navMap).forEach(function (h) { var sec = doc.querySelector(h); if (sec) navIO.observe(sec); });
+  }
+
+  /* Formules : onglets « En salle / En ligne » sur téléphone */
+  var ftabs = doc.querySelectorAll(".ftabs [role=tab]"), fgroups = [doc.getElementById("fg-0"), doc.getElementById("fg-1")];
+  var mqF = window.matchMedia("(max-width: 899px)");
+  function showF(i) {
+    ftabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); t.tabIndex = k === i ? 0 : -1; });
+    fgroups.forEach(function (g, k) { if (!g) return; if (mqF.matches && k !== i) g.setAttribute("data-off", ""); else g.removeAttribute("data-off"); });
+  }
+  if (ftabs.length && fgroups[0]) {
+    ftabs.forEach(function (t, k) {
+      t.addEventListener("click", function () { showF(k); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); var j = k ? 0 : 1; showF(j); ftabs[j].focus(); }
+      });
+    });
+    if (mqF.addEventListener) mqF.addEventListener("change", function () { showF(0); });
+    // Un lien vers une formule ouvre d'abord le bon onglet
+    var openFor = function (hash) {
+      var t = hash && hash.length > 1 && doc.querySelector(hash);
+      if (!t) return;
+      fgroups.forEach(function (g, k) { if (g && g.contains(t)) showF(k); });
+    };
+    doc.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#f-"]'); if (a) openFor(a.getAttribute("href")); }, true);
+    window.addEventListener("hashchange", function () { openFor(location.hash); });
+    showF(0); openFor(location.hash);
+    window.__cnShowFormule = openFor;
+  }
 
   /* Les boutons d'une formule pré-remplissent le formulaire */
   var fFormat = doc.getElementById("format");
@@ -106,7 +149,8 @@
     /* Ouverture : la photo plein écran se pose en cadre arrondi,
        la seconde ligne du titre s'allume. */
     var stage = doc.querySelector("[data-hero]");
-    if (stage) {
+    // Sur téléphone, l'ouverture est une image fixe : on voit tout de suite le texte et les boutons
+    if (stage && window.innerWidth >= 900) {
       var frame = stage.querySelector("[data-hero-frame]");
       var img = stage.querySelector("[data-hero-img]");
       var l2 = stage.querySelector("[data-hero-l2]");
