@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Coach sportif à Clermont-Ferrand &amp; en ligne | Coaching premium — Coach Neiram</title>
-<meta name="description" content="Coach sportif diplômé à Clermont-Ferrand (Fitness Park Le Brezet) et en ligne. Coaching premium pour débutants : programme sur mesure, préparation mentale, plateforme et communauté. 5,0★ sur 51 avis Google.">
+<title>Coach sportif à Clermont-Ferrand et en ligne | Coach Neiram</title>
+<meta name="description" content="Coach sportif diplômé à Clermont-Ferrand (Fitness Park Le Brezet) et en ligne. Débutants bienvenus, plateforme et appli de suivi incluses. 5,0★, 51 avis Google.">
 <link rel="canonical" href="https://coachneiram.github.io/">
 <meta name="theme-color" content="#000000">
 <meta name="author" content="Marien Pelissier — Coach Neiram">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Coach Neiram">
-<meta property="og:title" content="Coach sportif à Clermont-Ferrand &amp; en ligne | Coaching premium — Coach Neiram">
+<meta property="og:title" content="Coach sportif à Clermont-Ferrand et en ligne | Coach Neiram">
 <meta property="og:description" content="Coaching sportif premium, en salle à Clermont-Ferrand ou en ligne partout en France. Programme sur mesure, plateforme membres, communauté et modules d'apprentissage.">
 <meta property="og:url" content="https://coachneiram.github.io/">
 <meta property="og:image" content="https://coachneiram.github.io/assets/img/og/partage.jpg">
@@ -29,6 +29,7 @@
 <link rel="preload" href="assets/fonts/archivo/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero/hero.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/apple.css">
+<link rel="stylesheet" href="assets/css/plateforme.css">
 <script>document.documentElement.classList.add('js');</script>
 <!-- Mesure d'audience : Google Analytics n'est chargé qu'après accord explicite (assets/js/consent.js). -->
 <script type="application/ld+json">
@@ -61,6 +62,10 @@
    "@type": "City",
    "name": "Clermont-Ferrand"
   },
+  {"@type": "City", "name": "Aubière"},
+  {"@type": "City", "name": "Cournon-d'Auvergne"},
+  {"@type": "City", "name": "Riom"},
+  {"@type": "City", "name": "Châtel-Guyon"},
   {
    "@type": "AdministrativeArea",
    "name": "Puy-de-Dôme"
@@ -70,6 +75,9 @@
    "name": "France"
   }
  ],
+ "geo": {"@type": "GeoCoordinates", "latitude": 45.7803271, "longitude": 3.1253612},
+ "hasMap": "https://www.google.com/maps/place/Marien+PELISSIER/@45.7803271,3.1253612,17z",
+ "logo": "https://coachneiram.github.io/assets/img/favicon.svg",
  "sameAs": [
   "https://instagram.com/coachneiram",
   "https://www.tiktok.com/@coachneiram",
@@ -116,9 +124,10 @@
   "name": "Accompagnements Coach Neiram",
   "itemListElement": [
    {
-    "@type": "Offer",
+    "@type": "AggregateOffer",
     "name": "Suivi Hebdomadaire — présentiel",
-    "price": "220",
+    "lowPrice": "220",
+    "highPrice": "280",
     "priceCurrency": "EUR",
     "description": "À partir de 220€/mois en engagement 12 mois. 1 séance individuelle par semaine, programme, recommandations alimentaires, plateforme, communauté et application de suivi.",
     "url": "https://coachneiram.github.io/#f-hebdo"
@@ -212,6 +221,21 @@
   },
   {
    "@type": "Question",
+   "name": "La plateforme et l'appli de suivi sont-elles payantes en plus ?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Non. Elles sont incluses dans le Suivi Hebdomadaire, le Suivi Mensuel et le coaching en ligne."}
+  },
+  {
+   "@type": "Question",
+   "name": "Je ne suis pas à l'aise avec les applis. C'est compliqué ?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Non. Tu prends ton repas en photo ou tu scannes un code-barres, et c'est noté. Ton bilan du dimanche prend 5 minutes. Si tu bloques, tu m'écris en message privé."}
+  },
+  {
+   "@type": "Question",
+   "name": "Comment je communique avec mon coach entre deux séances ?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Par messages privés dans ton espace. Pour la technique, tu m'envoies une vidéo et je te réponds sous 24 à 48 h."}
+  },
+  {
+   "@type": "Question",
    "name": "Où ont lieu les séances en salle ?",
    "acceptedAnswer": {
     "@type": "Answer",
@@ -232,13 +256,12 @@
       Coach Neiram
     </a>
     <nav class="nav__links" aria-label="Navigation principale">
-      <a href="#formules">Formules</a>
-      <a href="#plateforme">Plateforme</a>
-      <a href="#resultats">Résultats</a>
+      <a href="#trouver">Ta formule</a>
+      <a href="#plateforme">La plateforme</a>
+      <a href="#formules">Tarifs</a>
+      <a href="#avis">Avis</a>
       <a href="#apropos">Le coach</a>
-      <a href="#programmes">Programmes</a>
       <a href="cartes-cadeaux.html">Cartes cadeaux</a>
-      <a href="#appli">Appli</a>
     </nav>
     <div class="nav__cta">
       <a class="btn btn--yellow btn--sm" href="#contact">Réserver</a>
@@ -246,13 +269,14 @@
     </div>
   </div>
 </header>
+<div class="readbar" aria-hidden="true"></div>
 <div class="menu" id="menu" inert>
-  <a href="#formules">Formules</a>
-  <a href="#plateforme">Plateforme</a>
-  <a href="#resultats">Résultats</a>
+  <a href="#trouver">Trouver ma formule</a>
+  <a href="#plateforme">La plateforme</a>
+  <a href="#formules">Tarifs</a>
+  <a href="#avis">Avis</a>
   <a href="#apropos">Le coach</a>
-  <a href="#programmes">Programmes</a>
-  <a href="#appli">Appli</a>
+  <a href="cartes-cadeaux.html">Cartes cadeaux</a>
   <a href="#contact">Réserver</a>
 </div>
 
@@ -267,17 +291,21 @@
         <img src="assets/img/hero/hero.jpg" alt="Marien Pelissier, Coach Neiram, en séance de coaching sportif à Clermont-Ferrand" width="2560" height="1440" fetchpriority="high" decoding="async" data-hero-img>
       </div>
       <div class="hero__copy">
-        <p class="hero__where">Coaching sportif premium à Clermont-Ferrand et en ligne</p>
         <h1 class="hero__title" id="hero-titre">
-          <span class="sr-only">Coach sportif à Clermont-Ferrand : </span>
+          <span class="hero__where">Coach sportif à Clermont-Ferrand et en ligne</span>
           <span data-hero-l1>Entraîne-toi avec méthode.</span>
           <span class="hero__l2" data-hero-l2>Progresse pour de bon.</span>
         </h1>
         <p class="hero__sub">Un coach diplômé, un programme écrit pour toi, une communauté qui avance avec toi. Tu sais quoi faire, et pourquoi.</p>
         <div class="actions">
-          <a class="btn btn--yellow" href="#contact">Réserver mon premier échange</a>
-          <a class="btn btn--line" href="#formules">Voir les formules</a>
+          <a class="btn btn--yellow" href="#trouver">Trouver ma formule</a>
+          <a class="btn btn--line" href="#plateforme">Voir la plateforme</a>
         </div>
+        <ul class="hero__trust" aria-label="En bref">
+          <li>5,0★ sur 51 avis Google</li>
+          <li>Coach diplômé, 5 ans d'expérience</li>
+          <li>Plateforme et appli incluses</li>
+        </ul>
       </div>
       <p class="hero__hint" aria-hidden="true">Fais défiler</p>
     </div>
@@ -290,20 +318,54 @@
     <ul class="proof">
       <li><p class="proof__v">5,0★</p><p class="proof__l">51 avis Google</p></li>
       <li><p class="proof__v">5 ans</p><p class="proof__l">de coaching indépendant</p></li>
-      <li><p class="proof__v">DEUST</p><p class="proof__l">Métiers de la Forme</p></li>
+      <li><p class="proof__v">≈ 100</p><p class="proof__l">personnes accompagnées</p></li>
       <li><p class="proof__v">507,5 kg</p><p class="proof__l">mon total en force athlétique</p></li>
     </ul>
+    <div class="marquee" aria-hidden="true"><div class="marquee__track">
+      <span>Fitness Park Clermont Le Brezet</span><span>DEUST Métiers de la Forme</span><span>Certifié Pilates</span><span>Formé en préparation mentale</span><span>Carte pro d'éducateur sportif</span><span>Retours vidéo sous 24 à 48 h</span><span>Clermont-Ferrand · Aubière · Riom · Cournon · Châtel-Guyon</span>
+      <span>Fitness Park Clermont Le Brezet</span><span>DEUST Métiers de la Forme</span><span>Certifié Pilates</span><span>Formé en préparation mentale</span><span>Carte pro d'éducateur sportif</span><span>Retours vidéo sous 24 à 48 h</span><span>Clermont-Ferrand · Aubière · Riom · Cournon · Châtel-Guyon</span>
+    </div></div>
   </div>
 </section>
 
-<!-- ===== ORIENTATION ===== -->
-<section class="chapter" aria-labelledby="orientation-titre">
+<!-- ===== ORIENTATION : QUIZ ===== -->
+<section class="chapter" id="trouver" aria-labelledby="orientation-titre">
   <div class="wrap">
     <header class="head">
-      <h2 class="h2" id="orientation-titre">Par où commencer ?</h2>
-      <p class="lead">Choisis ta situation. Je te montre la formule faite pour toi.</p>
+      <p class="kicker kicker--new">30 secondes</p>
+      <h2 class="h2" id="orientation-titre">Trouve ta formule.</h2>
+      <p class="lead">Trois questions. Je te dis par où commencer.</p>
     </header>
-    <div class="tiles">
+    <form class="quiz reveal" data-quiz aria-label="Quiz d'orientation">
+      <div class="quiz__top"><span data-count aria-live="polite">Question 1 sur 3</span><div class="quiz__bar" aria-hidden="true"><span></span></div></div>
+      <fieldset class="quiz__step is-on">
+        <legend>Où veux-tu t'entraîner ?</legend>
+        <div class="quiz__opts">
+          <label class="opt"><input type="radio" name="q-lieu" value="salle"><span class="opt__card"><strong>En salle, à Clermont-Ferrand</strong><small>Avec moi à Fitness Park Le Brezet.</small></span></label>
+          <label class="opt"><input type="radio" name="q-lieu" value="distance"><span class="opt__card"><strong>À distance</strong><small>Chez toi ou dans ta salle, partout en France.</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="quiz__step">
+        <legend>Ton objectif principal ?</legend>
+        <div class="quiz__opts">
+          <label class="opt"><input type="radio" name="q-objectif" value="Perte de poids"><span class="opt__card"><strong>Perdre du poids</strong><small>Affiner, perdre du gras durablement.</small></span></label>
+          <label class="opt"><input type="radio" name="q-objectif" value="Reprendre une activité"><span class="opt__card"><strong>Reprendre le sport</strong><small>Après une longue pause, sans te blesser.</small></span></label>
+          <label class="opt"><input type="radio" name="q-objectif" value="Prise de masse"><span class="opt__card"><strong>Prendre du muscle</strong><small>Construire du muscle, avec méthode.</small></span></label>
+          <label class="opt"><input type="radio" name="q-objectif" value="Prise de force"><span class="opt__card"><strong>Devenir plus fort</strong><small>Squat, développé, soulevé de terre.</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="quiz__step">
+        <legend>De quel accompagnement as-tu besoin ?</legend>
+        <div class="quiz__opts quiz__opts--3">
+          <label class="opt"><input type="radio" name="q-rythme" value="semaine"><span class="opt__card"><strong>Un coach chaque semaine</strong><small>Le cadre le plus complet.</small></span></label>
+          <label class="opt"><input type="radio" name="q-rythme" value="mois"><span class="opt__card"><strong>Un point régulier</strong><small>Je m'entraîne seul, je veux un regard expert.</small></span></label>
+          <label class="opt"><input type="radio" name="q-rythme" value="groupe"><span class="opt__card"><strong>Apprendre les bases</strong><small>6 semaines en petit groupe, dès 59 €.</small></span></label>
+        </div>
+      </fieldset>
+      <div class="quiz__result" data-result tabindex="-1" hidden></div>
+      <div class="quiz__nav"><button type="button" class="quiz__back" hidden>← Retour</button><a class="link" href="#formules">Voir toutes les formules</a></div>
+    </form>
+    <noscript><div class="tiles">
       <a class="tile tile--narrow" href="#f-hebdo" style="text-decoration:none;min-height:240px">
         <h3 class="h3">Je peux venir en salle à Clermont-Ferrand.</h3>
         <p>Coaching individuel à Fitness Park Le Brezet, chaque semaine ou chaque mois.</p>
@@ -317,9 +379,91 @@
       <a class="tile tile--narrow" href="#f-feuvert" style="text-decoration:none;min-height:240px">
         <h3 class="h3">Je débute en salle.</h3>
         <p>Apprends les 8 gestes de base en 6 semaines, en petit groupe.</p>
-        <span class="link" style="margin-top:auto">Découvrir Feu Vert</span>
+        <span class="link" style="margin-top:auto">Découvrir Feu Vert, dès 59 €</span>
       </a>
+    </div></noscript>
+  </div>
+</section>
+
+<!-- ===== PLATEFORME ===== -->
+<section class="chapter chapter--dark platform" id="plateforme" aria-labelledby="plateforme-titre">
+  <span id="espace-membres" aria-hidden="true"></span>
+  <span id="outils" aria-hidden="true"></span>
+  <div class="wrap">
+    <header class="head">
+      <p class="kicker kicker--new">Inclus dans chaque suivi</p>
+      <h2 class="h2" id="plateforme-titre">Ton coach.<br>Dans ta poche.</h2>
+      <p class="lead">Entre deux séances, tu n'es jamais seul. Ton espace membre et ton appli de suivi, développés par moi pour les personnes que j'accompagne.</p>
+    </header>
+    <div class="deck" data-deck aria-hidden="true">
+      <div class="deck__stage">
+        <div class="phone phone--deck" data-deck-card="l"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/espace-progression.webp" alt="" width="600" height="1299" loading="lazy" decoding="async"></div></div>
+        <div class="phone phone--deck" data-deck-card="c"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/appli-journal.webp" alt="" width="600" height="1299" loading="lazy" decoding="async"></div></div>
+        <div class="phone phone--deck" data-deck-card="r"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/espace-messages.webp" alt="" width="600" height="1299" loading="lazy" decoding="async"></div></div>
+      </div>
     </div>
+    <div class="showcase reveal" data-showcase>
+      <div class="showcase__copy">
+        <p class="showcase__label">Ton espace membre</p>
+        <h3 class="showcase__title">Tout ton suivi au même endroit.</h3>
+        <div class="sc-tabs" role="tablist" aria-label="Ton espace membre">
+          <button class="sc-tab" role="tab" id="esp-t0" aria-controls="esp-p0" aria-selected="true"><span class="sc-tab__n">01</span><span class="sc-tab__t">Ton tableau de bord.</span><span class="sc-tab__d"><span>Ton bilan de la semaine, ton prochain rendez-vous, le dernier retour de ton coach. Tu ouvres, tu sais quoi faire.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" role="tab" id="esp-t1" aria-controls="esp-p1" aria-selected="false"><span class="sc-tab__n">02</span><span class="sc-tab__t">Ton coach, en direct.</span><span class="sc-tab__d"><span>Une question, une douleur, un créneau à décaler ? Tu m'écris en privé. Pour la technique, tu envoies ta vidéo et je te corrige sous 24 à 48 h.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" role="tab" id="esp-t2" aria-controls="esp-p2" aria-selected="false"><span class="sc-tab__n">03</span><span class="sc-tab__t">Tes progrès, en chiffres.</span><span class="sc-tab__d"><span>Poids, tour de taille, énergie, régularité des séances : tout se met à jour à chaque bilan. Tu vois le chemin parcouru, même les semaines où le miroir ne dit rien.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" role="tab" id="esp-t3" aria-controls="esp-p3" aria-selected="false"><span class="sc-tab__n">04</span><span class="sc-tab__t">Des modules pour comprendre.</span><span class="sc-tab__d"><span>Entraînement, nutrition, récupération, habitudes. Des leçons courtes, à ton rythme. À la fin, tu sais t'entraîner seul.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" role="tab" id="esp-t4" aria-controls="esp-p4" aria-selected="false"><span class="sc-tab__n">05</span><span class="sc-tab__t">Une communauté qui pousse.</span><span class="sc-tab__d"><span>Records, victoires, séances à plusieurs à Fitness Park. Le groupe te porte les jours sans motivation.</span></span><span class="sc-tab__bar"><i></i></span></button>
+        </div>
+      </div>
+      <div class="showcase__device">
+        <div class="phone">
+          <div class="phone__screen">
+            <img role="tabpanel" id="esp-p0" aria-labelledby="esp-t0" data-shot class="is-on" src="assets/img/plateforme/espace-accueil.webp" alt="Écran d'accueil de l'espace membre : bilan de la semaine envoyé, prochain rendez-vous et retour du coach" width="600" height="1299" loading="lazy" decoding="async">
+            <img role="tabpanel" id="esp-p1" aria-labelledby="esp-t1" data-shot src="assets/img/plateforme/espace-messages.webp" alt="Messagerie privée entre un membre et Marien, avec une consigne d'ajustement du programme" width="600" height="1299" loading="lazy" decoding="async">
+            <img role="tabpanel" id="esp-p2" aria-labelledby="esp-t2" data-shot src="assets/img/plateforme/espace-progression.webp" alt="Page Ma progression : bilans envoyés, régularité des séances, évolution du poids et courbes" width="600" height="1299" loading="lazy" decoding="async">
+            <img role="tabpanel" id="esp-p3" aria-labelledby="esp-t3" data-shot src="assets/img/plateforme/espace-modules.webp" alt="Liste des modules d'apprentissage : bases de l'entraînement, nutrition simple, récupération" width="600" height="1299" loading="lazy" decoding="async">
+            <img role="tabpanel" id="esp-p4" aria-labelledby="esp-t4" data-shot src="assets/img/plateforme/espace-victoires.webp" alt="Mur des victoires de la communauté avec un record au squat" width="600" height="1299" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="showcase showcase--rev reveal" data-showcase>
+      <div class="showcase__copy">
+        <p class="showcase__label">Ton appli de suivi</p>
+        <h3 class="showcase__title">Ta journée, mesurée sans prise de tête.</h3>
+        <div class="sc-tabs" role="tablist" aria-label="Ton appli de suivi">
+          <button class="sc-tab" role="tab" id="app-t0" aria-controls="app-p0" aria-selected="true"><span class="sc-tab__n">01</span><span class="sc-tab__t">Ta journée en un coup d'œil.</span><span class="sc-tab__d"><span>Un score qui résume nutrition, hydratation, pas, sommeil et entraînement. Tu sais ce qui reste à faire avant ce soir.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" role="tab" id="app-t1" aria-controls="app-p1" aria-selected="false"><span class="sc-tab__n">02</span><span class="sc-tab__t">Tes séances dans la poche.</span><span class="sc-tab__d"><span>Ton programme, tes créneaux, et un plan B quand la semaine déraille : séances sans matériel de 15, 30 ou 45 minutes.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" role="tab" id="app-t2" aria-controls="app-p2" aria-selected="false"><span class="sc-tab__n">03</span><span class="sc-tab__t">Sommeil et stress, enfin suivis.</span><span class="sc-tab__d"><span>Tes nuits, ta qualité de sommeil, ton niveau de stress. Et des conseils concrets quand ça coince.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" role="tab" id="app-t3" aria-controls="app-p3" aria-selected="false"><span class="sc-tab__n">04</span><span class="sc-tab__t">Ton bilan de la semaine, tout seul.</span><span class="sc-tab__d"><span>Séances, poids, calories, pas, hydratation : ton bilan se prépare automatiquement. Tu l'envoies, je l'analyse et j'ajuste.</span></span><span class="sc-tab__bar"><i></i></span></button>
+        </div>
+      </div>
+      <div class="showcase__device">
+        <div class="phone">
+          <div class="phone__screen">
+            <img role="tabpanel" id="app-p0" aria-labelledby="app-t0" data-shot class="is-on" src="assets/img/plateforme/appli-journal.webp" alt="Journal du jour de l'appli : score de la journée, calories et macros, suggestions de repas" width="600" height="1299" loading="lazy" decoding="async">
+            <img role="tabpanel" id="app-p1" aria-labelledby="app-t1" data-shot src="assets/img/plateforme/appli-seances.webp" alt="Onglet Séances : créneaux de la semaine, mode semaine difficile et bibliothèque de séances sans matériel" width="600" height="1299" loading="lazy" decoding="async">
+            <img role="tabpanel" id="app-p2" aria-labelledby="app-t2" data-shot src="assets/img/plateforme/appli-sommeil.webp" alt="Onglet Sommeil : moyenne sur 7 jours, conseils pour mieux dormir, gestion du stress et historique des nuits" width="600" height="1299" loading="lazy" decoding="async">
+            <img role="tabpanel" id="app-p3" aria-labelledby="app-t3" data-shot src="assets/img/plateforme/appli-bilan.webp" alt="Bilan de la semaine généré par l'appli : score d'adhérence, sommeil, poids, calories, pas et eau" width="600" height="1299" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="desk reveal">
+      <div class="desk__copy">
+        <p class="showcase__label">Aussi sur ordinateur</p>
+        <h3 class="h3">Ton espace, sur grand écran.</h3>
+        <p>Téléphone, tablette ou ordinateur : tu retrouves tes bilans, tes messages et tes courbes partout. Installe-le sur ton écran d'accueil comme une appli.</p>
+      </div>
+      <div class="browser" data-tilt-in>
+        <div class="browser__bar"><i></i><i></i><i></i><span>Ton espace coaching · Coach Neiram</span></div>
+        <img src="assets/img/plateforme/bureau-progression.webp" alt="Espace membre sur ordinateur : page Ma progression avec courbes de poids, tour de taille et énergie" width="1440" height="900" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="platform__cta reveal">
+      <a class="btn btn--yellow" href="#trouver">Je veux mon espace</a>
+      <a class="link" href="https://coach-neiram-os.pelissier-marien.workers.dev/" rel="noopener">Déjà membre ? Accéder à mon espace</a>
+    </div>
+    <p class="platform__note">Captures de l'interface réelle. Données et prénoms de démonstration.</p>
   </div>
 </section>
 
@@ -439,59 +583,38 @@
   </div>
 </section>
 
-<!-- ===== PLATEFORME ===== -->
-<section class="chapter chapter--dark" id="plateforme" aria-labelledby="plateforme-titre">
-  <span id="espace-membres" aria-hidden="true"></span>
+<!-- ===== AVIS ===== -->
+<section class="chapter chapter--mist" id="avis" aria-labelledby="avis-titre">
   <div class="wrap">
     <header class="head">
-      <p class="kicker kicker--new">Inclus dans ton suivi</p>
-      <h2 class="h2" id="plateforme-titre">Ta plateforme.<br>Ta communauté.</h2>
-      <p class="lead">Chaque suivi ouvre ton accès à la plateforme Coach Neiram et à mon application de suivi. Tu apprends, tu mesures tes progrès, tu avances avec d'autres.</p>
+      <h2 class="h2" id="avis-titre">51 avis. 5,0★.</h2>
+      <p class="lead">Ce que disent les personnes que j'accompagne.</p>
+      <a class="link" href="https://www.google.com/maps/place/Marien+PELISSIER/@45.7803271,3.1253612,17z" target="_blank" rel="noopener">Lire tous les avis sur Google</a>
     </header>
-    <div class="tiles">
-      <article class="tile tile--wide">
-        <p class="kicker" style="margin:0">Apprendre</p>
-        <h3 class="h3">Des modules d'apprentissage, à ton rythme.</h3>
-        <p>Tu comprends ce que tu fais et pourquoi tu le fais. À la fin, tu sais t'entraîner seul.</p>
-        <div class="tile__media"><img src="assets/img/galerie/04.jpg" alt="Le coach sécurise un développé haltères assis pendant une séance" width="1600" height="1067" loading="lazy" decoding="async"></div>
-      </article>
-      <article class="tile tile--narrow tile--black" style="outline:1px solid #333336;outline-offset:-1px">
-        <p class="kicker" style="margin:0">Avancer ensemble</p>
-        <h3 class="h3">La communauté.</h3>
-        <p>Discussions, défis, victoires partagées. Le groupe te porte les jours sans.</p>
-        <p class="tile__big" style="margin-top:auto" aria-hidden="true">+1</p>
-      </article>
-      <article class="tile tile--full">
-        <p class="kicker" style="margin:0">Être suivi</p>
-        <h3 class="h3">Ton espace personnel.</h3>
-        <p>Bilan de la semaine, progression, agenda des visios, messages privés avec ton coach. Et mon application pour tracker tes repas, tes séances, ton sommeil et ton hydratation au quotidien.</p>
-        <div class="actions" style="justify-content:flex-start;margin-top:.5rem">
-          <a class="btn btn--yellow btn--sm" href="#formules">Voir les formules</a>
-          <a class="btn btn--line btn--sm" href="https://coach-neiram-os.pelissier-marien.workers.dev/" rel="noopener">Déjà membre ? Accéder à mon espace</a>
-        </div>
-      </article>
+    <div class="quotes" tabindex="0" role="region" aria-label="Avis clients, défilement horizontal" data-rail>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est un coach au top ! J'ai pris contact avec lui pour une reprise d'activité sportive, et il a su m'écouter, estimer mes besoins, mettre en place un programme détaillé. Il est très disponible, sérieux... »</p></blockquote><figcaption>Jonathan Kitt <span>· Avis Google</span></figcaption></figure>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Je collabore avec Marien depuis maintenant quatre ans, et le chemin parcouru est tout simplement incroyable. Grâce à son accompagnement, j'ai réussi une transformation que je n'aurais jamais imaginée possible... »</p></blockquote><figcaption>Sabine Peaudeau <span>· Avis Google</span></figcaption></figure>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est un super coach ! Il m'a aidé à reprendre une activité physique et a répondu à mes attentes autant alimentaire que sportive. Merci beaucoup pour ton aide ! 🙌 »</p></blockquote><figcaption>Fletcher <span>· Avis Google</span></figcaption></figure>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est très professionnel, d'une immense gentillesse. Je vous le recommande +++ si vous souhaitez avoir des résultats et progresser au fil des séances. »</p></blockquote><figcaption>Christelle Camminada <span>· Avis Google</span></figcaption></figure>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est à l'écoute, motivant, et toujours professionnel, il s'adapte à mon niveau et à mes objectifs. Je recommande vivement ! »</p></blockquote><figcaption>Amellie Alves <span>· Avis Google</span></figcaption></figure>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Un super coach, très à l'écoute, les séances sont adaptées à chaque personne. C'est un plaisir de faire les séances avec lui, également en autonomie grâce à un fichier Excel qui nous permet de gérer nos séances plus facilement. »</p></blockquote><figcaption>Christelle Sabatier <span>· Avis Google</span></figcaption></figure>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Super coach, une personne très pro. J'ai découvert une autre facette du sport où l'effort est proportionnel à la capacité de chacun, ce qui m'a permis d'évoluer. Merci 💪 »</p></blockquote><figcaption>Kilangeo 63 <span>· Avis Google</span></figcaption></figure>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est un excellent coach, il est professionnel, gentil, encourageant, motivant. Chaque séance que je fais avec lui il m'oblige à donner le meilleur de moi-même ! »</p></blockquote><figcaption>Margaux Lebegue <span>· Avis Google</span></figcaption></figure>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est un excellent coach sportif. Il est professionnel, à l'écoute, compréhensif et très disponible. Il adapte parfaitement les exercices selon mes capacités. »</p></blockquote><figcaption>Leila Lebban <span>· Avis Google</span></figcaption></figure>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Cela fait maintenant bientôt 1 an que Marien me suit dans ma transformation physique. À l'écoute, il fera tout son possible pour adapter les coachings en fonction de vous et de ce que vous souhaitez. »</p></blockquote><figcaption>Elodie Fongarnand <span>· Avis Google</span></figcaption></figure>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Coach disponible et à l'écoute qui vous aidera à atteindre vos objectifs en s'adaptant à votre rythme. Professionnalisme de qualité, je recommande Marien ! »</p></blockquote><figcaption>Marine D.</figcaption></figure>
+      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Coaching excellent. Coach super sympa, à l'écoute et compréhensif. Les séances sont très agréables — presque à en apprécier les courbatures du lendemain. »</p></blockquote><figcaption>Guillaume H.</figcaption></figure>
     </div>
+    <p class="rail-hint" aria-hidden="true">Fais glisser pour lire la suite</p>
   </div>
 </section>
 
-<!-- ===== OUTILS ===== -->
-<section class="chapter chapter--mist" id="outils" aria-labelledby="outils-titre">
+<!-- ===== CARTES CADEAUX (saison) ===== -->
+<section class="chapter chapter--tight" aria-label="Cartes cadeaux">
   <div class="wrap">
-    <header class="head">
-      <p class="kicker">Entre les séances</p>
-      <h2 class="h2" id="outils-titre">Le suivi continue<br>après la séance.</h2>
-    </header>
-    <div class="tiles">
-      <article class="tile tile--half">
-        <h3 class="h3">Ton fichier de suivi.</h3>
-        <p>Tes blocs d'entraînement, tes charges semaine après semaine, ton bilan hebdomadaire, tes mensurations et tes recommandations alimentaires. Les calculs se font tout seuls.</p>
-        <div class="tile__media"><img src="assets/img/outils/fichier-suivi.jpg" alt="Aperçu du fichier de suivi Coach Neiram" width="1400" height="933" loading="lazy" decoding="async"></div>
-      </article>
-      <article class="tile tile--half">
-        <h3 class="h3">Mon application de suivi.</h3>
-        <p>Je l'ai développée moi-même pour les personnes que j'accompagne. Calories, macros, sommeil, pas, hydratation, et un bilan chaque semaine.</p>
-        <div class="tile__media"><img src="assets/img/outils/application.jpg" alt="Aperçu de l'application de suivi Coach Neiram" width="1400" height="933" loading="lazy" decoding="async"></div>
-      </article>
+    <div class="season reveal">
+      <div><strong>Offre un coaching pour Noël.</strong><p>Cartes DÉCLIC, ÉLAN et CAP 90 : un coaching à Fitness Park Le Brezet, prêt à offrir.</p></div>
+      <a class="btn" href="cartes-cadeaux.html">Voir les cartes cadeaux</a>
     </div>
   </div>
 </section>
@@ -526,32 +649,6 @@
       <figure><img src="assets/img/competition/03-plateau.jpg" alt="Athlète quittant le plateau après sa barre" width="934" height="1100" loading="lazy" decoding="async"><figcaption>La barre</figcaption></figure>
       <figure><img src="assets/img/competition/04-podium.jpg" alt="Athlète sur le podium du Championnat de France Masters de force athlétique" width="1024" height="1100" loading="lazy" decoding="async"><figcaption>Le podium</figcaption></figure>
     </div>
-  </div>
-</section>
-
-<!-- ===== AVIS ===== -->
-<section class="chapter chapter--mist" id="avis" aria-labelledby="avis-titre">
-  <div class="wrap">
-    <header class="head">
-      <h2 class="h2" id="avis-titre">51 avis. 5,0★.</h2>
-      <p class="lead">Ce que disent les personnes que j'accompagne.</p>
-      <a class="link" href="https://www.google.com/maps/place/Marien+PELISSIER/@45.7803271,3.1253612,17z" target="_blank" rel="noopener">Lire tous les avis sur Google</a>
-    </header>
-    <div class="quotes" tabindex="0" role="region" aria-label="Avis clients, défilement horizontal" data-rail>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est un coach au top ! J'ai pris contact avec lui pour une reprise d'activité sportive, et il a su m'écouter, estimer mes besoins, mettre en place un programme détaillé. Il est très disponible, sérieux... »</p></blockquote><figcaption>Jonathan Kitt <span>· Avis Google</span></figcaption></figure>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Je collabore avec Marien depuis maintenant quatre ans, et le chemin parcouru est tout simplement incroyable. Grâce à son accompagnement, j'ai réussi une transformation que je n'aurais jamais imaginée possible... »</p></blockquote><figcaption>Sabine Peaudeau <span>· Avis Google</span></figcaption></figure>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est un super coach ! Il m'a aidé à reprendre une activité physique et a répondu à mes attentes autant alimentaire que sportive. Merci beaucoup pour ton aide ! 🙌 »</p></blockquote><figcaption>Fletcher <span>· Avis Google</span></figcaption></figure>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est très professionnel, d'une immense gentillesse. Je vous le recommande +++ si vous souhaitez avoir des résultats et progresser au fil des séances. »</p></blockquote><figcaption>Christelle Camminada <span>· Avis Google</span></figcaption></figure>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est à l'écoute, motivant, et toujours professionnel, il s'adapte à mon niveau et à mes objectifs. Je recommande vivement ! »</p></blockquote><figcaption>Amellie Alves <span>· Avis Google</span></figcaption></figure>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Un super coach, très à l'écoute, les séances sont adaptées à chaque personne. C'est un plaisir de faire les séances avec lui, également en autonomie grâce à un fichier Excel qui nous permet de gérer nos séances plus facilement. »</p></blockquote><figcaption>Christelle Sabatier <span>· Avis Google</span></figcaption></figure>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Super coach, une personne très pro. J'ai découvert une autre facette du sport où l'effort est proportionnel à la capacité de chacun, ce qui m'a permis d'évoluer. Merci 💪 »</p></blockquote><figcaption>Kilangeo 63 <span>· Avis Google</span></figcaption></figure>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est un excellent coach, il est professionnel, gentil, encourageant, motivant. Chaque séance que je fais avec lui il m'oblige à donner le meilleur de moi-même ! »</p></blockquote><figcaption>Margaux Lebegue <span>· Avis Google</span></figcaption></figure>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Marien est un excellent coach sportif. Il est professionnel, à l'écoute, compréhensif et très disponible. Il adapte parfaitement les exercices selon mes capacités. »</p></blockquote><figcaption>Leila Lebban <span>· Avis Google</span></figcaption></figure>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Cela fait maintenant bientôt 1 an que Marien me suit dans ma transformation physique. À l'écoute, il fera tout son possible pour adapter les coachings en fonction de vous et de ce que vous souhaitez. »</p></blockquote><figcaption>Elodie Fongarnand <span>· Avis Google</span></figcaption></figure>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Coach disponible et à l'écoute qui vous aidera à atteindre vos objectifs en s'adaptant à votre rythme. Professionnalisme de qualité, je recommande Marien ! »</p></blockquote><figcaption>Marine D.</figcaption></figure>
-      <figure class="quote"><p class="quote__stars" aria-label="5 étoiles sur 5">★★★★★</p><blockquote><p>« Coaching excellent. Coach super sympa, à l'écoute et compréhensif. Les séances sont très agréables — presque à en apprécier les courbatures du lendemain. »</p></blockquote><figcaption>Guillaume H.</figcaption></figure>
-    </div>
-    <p class="rail-hint" aria-hidden="true">Fais glisser pour lire la suite</p>
   </div>
 </section>
 
@@ -616,9 +713,9 @@
 <section class="chapter chapter--dark" id="appli" aria-labelledby="appli-titre">
   <div class="wrap app">
     <div class="head head--left" style="margin:0">
-      <p class="kicker kicker--new">Gratuite sur iPhone et Android</p>
+      <p class="kicker kicker--new">Pas encore prêt pour un coach ?</p>
       <h2 class="h2" id="appli-titre">Neiram : Calories &amp; Musculation.</h2>
-      <p class="lead">Ton suivi nutrition et entraînement dans ta poche.</p>
+      <p class="lead">Commence seul avec mon appli grand public, gratuite sur iPhone et Android.</p>
       <ul class="ticks">
         <li>Calories et macros calculées selon ton profil et ton objectif</li>
         <li>Repas, séances, sommeil et hydratation au même endroit</li>
@@ -678,10 +775,13 @@
   <div class="wrap--text">
     <header class="head"><h2 class="h2" id="faq-titre">Questions fréquentes.</h2></header>
     <div class="faq">
-      <details><summary>Je n'ai jamais fait de musculation. C'est pour moi ?</summary><p>Oui. La plupart des personnes que j'accompagne débutent. On apprend chaque geste pas à pas, sans te blesser.</p></details>
+      <details><summary>Je n'ai jamais fait de musculation. C'est pour moi ?</summary><p>Oui. La plupart des personnes que j'accompagne débutent. On apprend chaque geste pas à pas, sans te blesser. Pour démarrer en petit groupe, il y a aussi <a class="link" href="feu-vert.html">Feu Vert, le coaching débutant en groupe</a>.</p></details>
       <details><summary>Je manque de temps. Comment ça se passe ?</summary><p>Le programme est construit à partir de ton emploi du temps réel. On part de ce que tu peux tenir chaque semaine.</p></details>
       <details><summary>Combien ça coûte ?</summary><p>Tous les prix sont affichés plus haut : de 59 € le cycle Feu Vert à 280 € par mois pour le Suivi Hebdomadaire sur 3 mois. Le Suivi Mensuel est sans engagement.</p></details>
       <details><summary>Les résultats sont-ils garantis ?</summary><p>Les résultats dépendent de ton point de départ et de ta régularité. Mon rôle : un plan juste, un suivi réel, et des ajustements chaque fois que nécessaire.</p></details>
+      <details><summary>La plateforme et l'appli de suivi sont-elles payantes en plus ?</summary><p>Non. Elles sont incluses dans le Suivi Hebdomadaire, le Suivi Mensuel et le coaching en ligne. <a class="link" href="#plateforme">Voir la plateforme</a></p></details>
+      <details><summary>Je ne suis pas à l'aise avec les applis. C'est compliqué ?</summary><p>Non. Tu prends ton repas en photo ou tu scannes un code-barres, et c'est noté. Ton bilan du dimanche prend 5 minutes. Si tu bloques, tu m'écris en message privé.</p></details>
+      <details><summary>Comment je communique avec mon coach entre deux séances ?</summary><p>Par messages privés dans ton espace. Pour la technique, tu m'envoies une vidéo et je te réponds sous 24 à 48 h.</p></details>
       <details><summary>Où ont lieu les séances en salle ?</summary><p>À Fitness Park Clermont Le Brezet, 21 avenue de l'Agriculture, 63100 Clermont-Ferrand.</p></details>
     </div>
   </div>
@@ -692,7 +792,7 @@
   <div class="wrap--text">
     <header class="head" style="margin-bottom:0">
       <h2 class="h2" id="contact-titre">Parlons de<br>ton objectif.</h2>
-      <p class="lead">Deux minutes pour remplir. Je te réponds personnellement sous 48 h pour fixer un premier échange, sans engagement.</p>
+      <p class="lead">Une minute pour remplir. Je te réponds personnellement sous 48 h pour fixer un premier échange, sans engagement.</p>
     </header>
     <form class="form" method="POST" name="demande-coaching" action="https://formsubmit.co/coachingbymarien@gmail.com">
       <input type="hidden" name="form-name" value="demande-coaching">
@@ -702,7 +802,7 @@
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <div class="field"><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" required></div>
-      <div class="field"><label for="nom">Nom</label><input type="text" id="nom" name="nom" autocomplete="family-name" required></div>
+      <div class="field"><label for="nom">Nom <small>(facultatif)</small></label><input type="text" id="nom" name="nom" autocomplete="family-name"></div>
       <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></div>
       <div class="field"><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" autocomplete="tel"></div>
       <div class="field"><label for="format">Format souhaité</label>
@@ -726,9 +826,10 @@
           <option>Prise de masse</option>
           <option>Prise de force</option>
           <option>Remise en forme</option>
+          <option>Reprendre une activité</option>
         </select></div>
       <div class="field"><label for="niveau">Ton niveau</label>
-        <select id="niveau" name="niveau" required>
+        <select id="niveau" name="niveau">
           <option value="">Choisis une option</option>
           <option>Débutant</option>
           <option>Intermédiaire</option>
@@ -767,7 +868,7 @@
         <p>Coach sportif et préparateur mental. En salle à Clermont-Ferrand, en ligne partout en France.</p>
       </div>
       <nav aria-labelledby="f-nav"><h2 id="f-nav">Explorer</h2><ul>
-        <li><a href="#formules">Formules</a></li><li><a href="#plateforme">Plateforme</a></li><li><a href="feu-vert.html">Feu Vert</a></li><li><a href="#programmes">Programmes</a></li><li><a href="cartes-cadeaux.html">Cartes cadeaux</a></li><li><a href="neiram/">Appli Neiram</a></li><li><a href="#apropos">Le coach</a></li></ul></nav>
+        <li><a href="#trouver">Trouver ma formule</a></li><li><a href="#formules">Tarifs</a></li><li><a href="#plateforme">Plateforme</a></li><li><a href="pack-mental.html">Pack mental</a></li><li><a href="feu-vert.html">Feu Vert</a></li><li><a href="#programmes">Programmes</a></li><li><a href="cartes-cadeaux.html">Cartes cadeaux</a></li><li><a href="neiram/">Appli Neiram</a></li><li><a href="#apropos">Le coach</a></li></ul></nav>
       <div><h2>Contact</h2><ul>
         <li><a href="tel:+33675359069">06 75 35 90 69</a></li>
         <li><a href="mailto:coachingbymarien@gmail.com">coachingbymarien@gmail.com</a></li>
@@ -808,5 +909,7 @@
 <script src="assets/js/vendor/lenis.min.js" defer></script>
 <script src="assets/js/consent.js" defer></script>
 <script src="assets/js/apple.js" defer></script>
+<script src="assets/js/plateforme.js" defer></script>
+<script src="assets/js/motion3d.js" defer></script>
 </body>
 </html>
