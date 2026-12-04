@@ -16,7 +16,7 @@
 
   /* ---------- 0. Haltère 3D : chargé seulement quand la section approche ---------- */
   var m3d = doc.querySelector("[data-m3d]");
-  if (m3d && "IntersectionObserver" in window) {
+  if (m3d && "IntersectionObserver" in window && window.matchMedia("(min-width: 900px)").matches) {
     var io3 = new IntersectionObserver(function (e) {
       if (!e[0].isIntersecting) return;
       io3.disconnect();

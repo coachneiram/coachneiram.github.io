@@ -557,3 +557,30 @@ a, button, label, summary, select, input, textarea, [role="tab"], .zoomable { -w
 .pa-hint { margin-top: 1rem; text-align: center; font-size: .85rem; color: var(--steel-dark); transition: opacity .4s; }
 .pa-used .pa-hint { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .pa img[data-shot], .pa img[data-shot].is-out { transform: none; } .pa-ripple { display: none; } }
+
+/* Téléphone : page allégée (haltère 3D réservé à l'ordinateur, 4 photos dans la galerie) */
+@media (max-width: 899px) {
+  .m3d { display: none !important; }
+  .gallery figure:nth-child(n+5) { display: none; }
+}
+
+/* Formulaire court : objectif en boutons, précisions repliées */
+.goals { border: 0; margin: 0; padding: 0; min-width: 0; }
+.goals legend { font-size: .875rem; font-weight: 600; padding: 0; margin-bottom: .4rem; }
+.goals__list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.goal { position: relative; cursor: pointer; }
+.goal input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.goal span { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1.05rem; border-radius: 999px; border: 1px solid var(--line-light); background: #fff; font-weight: 600; font-size: .95rem; transition: background .2s, border-color .2s, color .2s, transform .15s; }
+.goal input:checked + span { background: #000; border-color: #000; color: #fff; box-shadow: inset 0 -3px 0 var(--yellow); }
+.goal input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.goal:active span { transform: scale(.96); }
+.more { border-top: 1px solid var(--line-light); padding-top: .5rem; }
+.more summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; font-weight: 600; cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: "+"; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); color: #000; font-weight: 800; transition: transform .25s var(--out); }
+.more[open] summary::before { transform: rotate(45deg); }
+.more summary small { font-weight: 400; color: var(--steel); }
+.more__grid { display: grid; gap: 1rem; padding-top: 1rem; }
+@media (min-width: 700px) { .more__grid { grid-template-columns: 1fr 1fr; } }
+.brand, .nav__cta .btn { white-space: nowrap; }
+@media (max-width: 380px) { .nav__cta .btn--sm { padding-inline: .9rem; font-size: .875rem; } .brand { font-size: .98rem; } }

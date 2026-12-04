@@ -213,7 +213,7 @@
         '<p class="result-card__name">' + o.name + "</p>" +
         '<p class="result-card__price">' + o.price + "</p>" +
         "<p>" + o.desc + "</p>" +
-        '<div class="actions"><a class="btn btn--yellow" href="#contact" data-pick>Je demande cette formule</a>' +
+        '<div class="actions"><a class="btn btn--yellow" href="#contact" data-pick>Demander mon appel offert</a>' +
         '<a class="btn btn--line" href="' + o.href + '">Voir le détail</a></div>' +
         '<p class="result-card__note">On commence par un appel découverte offert de 20 min, sans engagement.</p></div>' +
         '<button type="button" class="quiz__restart">Recommencer</button>';
@@ -221,7 +221,7 @@
         var f = doc.getElementById("format"), fo = doc.getElementById("formule"), ob = doc.getElementById("objectif");
         if (f) { f.value = o.format; f.dispatchEvent(new Event("change")); }
         if (fo) fo.value = o.formule;
-        if (ob && val("q-objectif")) ob.value = val("q-objectif");
+        var qo = val("q-objectif"); if (qo) { var r = doc.querySelector('input[name="objectif"][value="' + qo + '"]'); if (r) r.checked = true; }
       });
       result.querySelector(".quiz__restart").addEventListener("click", function () {
         quiz.reset(); go(0); var first = steps[0].querySelector("input"); if (first) first.focus();
