@@ -78,9 +78,10 @@
       var dec = (m[1].split(",")[1] || "").length;
       var o = { v: 0 };
       var render = function () { el.textContent = txt.replace(m[1], o.v.toFixed(dec).replace(".", ",")); };
-      render();
-      gsap.to(o, { v: target, duration: 1.6, ease: "power3.out", onUpdate: render, onComplete: function () { el.textContent = txt; },
-        scrollTrigger: { trigger: el, start: "top 90%", once: true } });
+      // Le vrai chiffre reste dans la page tant que le compteur n'a pas démarré (robots, aperçus).
+      ST.create({ trigger: el, start: "top 85%", once: true, onEnter: function () {
+        gsap.to(o, { v: target, duration: 1.4, ease: "power3.out", onUpdate: render, onComplete: function () { el.textContent = txt; } });
+      } });
     });
 
     // Éventail de téléphones : empilés, puis ils s'ouvrent en 3D
