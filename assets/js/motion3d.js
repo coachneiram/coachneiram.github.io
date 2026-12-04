@@ -94,9 +94,9 @@
       var L = deck.querySelector('[data-deck-card="l"]'), C = deck.querySelector('[data-deck-card="c"]'), R = deck.querySelector('[data-deck-card="r"]');
       // Les trois téléphones partent groupés au centre et s'ouvrent côte à côte au défilement
       var tl = gsap.timeline({ scrollTrigger: { trigger: deck, start: "top 85%", end: "center 50%", scrub: 0.8 } });
-      tl.fromTo(deck.querySelector(".deck__stage"), { y: 70, scale: 0.9 }, { y: 0, scale: 1, ease: "none" }, 0)
-        .fromTo(L, { xPercent: 70, rotateY: 0, scale: 0.86, transformPerspective: 1200 }, { xPercent: 0, rotateY: 14, scale: 0.94, ease: "none" }, 0)
-        .fromTo(R, { xPercent: -70, rotateY: 0, scale: 0.86, transformPerspective: 1200 }, { xPercent: 0, rotateY: -14, scale: 0.94, ease: "none" }, 0);
+      tl.fromTo(deck.querySelector(".deck__stage"), { y: 50 }, { y: 0, ease: "none" }, 0)
+        .fromTo(L, { xPercent: 55, yPercent: 4, opacity: 0.4 }, { xPercent: 0, yPercent: 0, opacity: 1, ease: "none" }, 0)
+        .fromTo(R, { xPercent: -55, yPercent: 4, opacity: 0.4 }, { xPercent: 0, yPercent: 0, opacity: 1, ease: "none" }, 0);
       // Flottement léger, puis parallaxe au pointeur
       gsap.to(C, { yPercent: -2, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
       if (fine) {
@@ -104,7 +104,7 @@
         var rx = gsap.quickTo(stage, "rotationY", { duration: 0.8, ease: "power3.out" });
         deck.addEventListener("pointermove", function (e) {
           var r = deck.getBoundingClientRect();
-          rx(((e.clientX - r.left) / r.width - 0.5) * 12);
+          rx(((e.clientX - r.left) / r.width - 0.5) * 0);
         });
         deck.addEventListener("pointerleave", function () { rx(0); });
       }
