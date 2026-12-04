@@ -24,6 +24,8 @@
     doc.body.classList.toggle("menu-open", open);
     doc.body.style.overflow = open ? "hidden" : "";
     if (open) menu.removeAttribute("inert"); else menu.setAttribute("inert", "");
+    ["contenu", "mobileCta"].forEach(function (id) { var n = doc.getElementById(id); if (n) n.inert = open; });
+    var ft = doc.querySelector("footer"); if (ft) ft.inert = open;
   }
   if (burger) burger.addEventListener("click", function () { setMenu(burger.getAttribute("aria-expanded") !== "true"); });
   if (menu) menu.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });

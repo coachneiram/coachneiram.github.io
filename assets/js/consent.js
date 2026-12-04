@@ -65,6 +65,7 @@
     if (dejaCharge || !MESURE_ID) return;
     dejaCharge = true;
 
+    window["ga-disable-" + MESURE_ID] = false;
     var script = document.createElement("script");
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + MESURE_ID;
@@ -126,6 +127,9 @@
 
   function refuser() {
     ecrire("refuse");
+    // Coupe immédiatement la mesure si elle était déjà chargée dans cette page
+    window["ga-disable-" + MESURE_ID] = true;
+    if (typeof window.gtag === "function") window.gtag("consent", "update", { analytics_storage: "denied" });
     supprimerCookiesMesure();
     fermer();
   }

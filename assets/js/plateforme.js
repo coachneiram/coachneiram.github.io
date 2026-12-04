@@ -138,17 +138,28 @@
         });
       });
     }
+    var lastKey = "", byKeyboard = false;
+    quiz.addEventListener("keydown", function (e) { lastKey = e.key; byKeyboard = true; });
+    quiz.addEventListener("pointerdown", function () { lastKey = ""; byKeyboard = false; });
+    function advance(k) {
+      setTimeout(function () {
+        if (k < steps.length - 1) {
+          go(k + 1);
+          if (byKeyboard) { var f = steps[k + 1].querySelector("input:checked") || steps[k + 1].querySelector("input"); if (f) f.focus(); }
+        } else { render(); go(steps.length); result.focus({ preventScroll: true }); }
+      }, reduce ? 0 : 260);
+    }
     steps.forEach(function (s, k) {
       s.querySelectorAll("input").forEach(function (inp) {
-        inp.addEventListener("change", function () {
-          setTimeout(function () {
-            if (k < steps.length - 1) { go(k + 1); }
-            else { render(); go(steps.length); result.focus({ preventScroll: true }); }
-          }, reduce ? 0 : 260);
-        });
+        // Les flèches du clavier ne font que changer l'option ; Entrée, Espace ou un clic valident.
+        inp.addEventListener("click", function () { if (/^Arrow/.test(lastKey)) { lastKey = ""; return; } advance(k); });
+        inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); inp.checked = true; advance(k); } });
       });
     });
-    back.addEventListener("click", function () { go(Math.max(0, Math.min(cur, steps.length) - 1)); });
+    back.addEventListener("click", function () {
+      var n = Math.max(0, Math.min(cur, steps.length) - 1); go(n);
+      var f = steps[n].querySelector("input:checked") || steps[n].querySelector("input"); if (f) f.focus();
+    });
     quiz.addEventListener("submit", function (e) { e.preventDefault(); });
     go(0);
   }

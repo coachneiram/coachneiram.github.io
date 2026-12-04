@@ -392,3 +392,8 @@ table.sr-only { display: block; position: absolute; left: 0; top: 0; width: 1px;
 .h2 { overflow-wrap: break-word; }
 @media (max-width: 380px) { .h2 { font-size: 2.15rem; } .shelf__title { font-size: 1.1rem; } }
 @media (min-width: 900px) { .shelf { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); } }
+
+/* Contrastes (relecture QA) */
+.kicker--new { color: #8a6200; }
+.chapter--dark .kicker--new { color: var(--yellow); }
+.sc-tab__n, .platform__note { color: var(--steel-dark); }

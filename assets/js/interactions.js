@@ -154,7 +154,7 @@
       else if (e.key === "ArrowLeft") show(idx - 1);
       else if (e.key === "ArrowRight") show(idx + 1);
       else if (e.key === "Tab") { // piège de focus
-        var f = lb.querySelectorAll("button"), first = f[0], last = f[f.length - 1];
+        var f = Array.prototype.filter.call(lb.querySelectorAll("button"), function (b) { return b.offsetParent !== null; }), first = f[0], last = f[f.length - 1];
         if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
       }
@@ -186,7 +186,9 @@
     if (window.__lenis) window.__lenis.stop();
     lb.querySelector(".lb__close").focus(viaPointer ? { focusVisible: false } : undefined);
   }
+  doc.addEventListener("keydown", function (e) { if (lb && lb.classList.contains("is-open") && e.key === "Escape") close(); });
   function close() {
+    if (!lb.classList.contains("is-open")) return;
     lb.classList.remove("is-open");
     doc.documentElement.classList.remove("lb-open");
     if (window.__lenis) window.__lenis.start();
@@ -208,13 +210,13 @@
   /* ---------- 6. Boutique : filtres, effet « coverflow », aperçu ---------- */
   var shelf = doc.querySelector("[data-shelf]");
   if (shelf) {
-    var items = Array.prototype.slice.call(shelf.querySelectorAll(".shelf__item"));
+    var shelfItems = Array.prototype.slice.call(shelf.querySelectorAll(".shelf__item"));
     // Effet coverflow : chaque livre s'oriente selon sa distance au centre
     var cf = 0;
     function flow() {
       cf = 0;
       var r = shelf.getBoundingClientRect(), mid = r.left + r.width / 2;
-      items.forEach(function (it) {
+      shelfItems.forEach(function (it) {
         if (it.hidden) return;
         var b = it.getBoundingClientRect();
         var d = (b.left + b.width / 2 - mid) / b.width; // en largeurs de livre
@@ -228,7 +230,7 @@
     window.addEventListener("resize", flow);
     // Sur grand écran, on ouvre l'étagère centrée sur le 3e livre : elle est pleine des deux côtés
     function centerOn(i) {
-      var vis = items.filter(function (it) { return !it.hidden; });
+      var vis = shelfItems.filter(function (it) { return !it.hidden; });
       var it = vis[Math.min(i, vis.length - 1)]; if (!it) return;
       shelf.scrollLeft = it.offsetLeft + it.offsetWidth / 2 - shelf.clientWidth / 2;
     }
@@ -240,7 +242,7 @@
       c.addEventListener("click", function () {
         var f = c.getAttribute("data-filter");
         chips.forEach(function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
-        items.forEach(function (it) { it.hidden = !(f === "all" || it.getAttribute("data-cat") === f); });
+        shelfItems.forEach(function (it) { it.hidden = !(f === "all" || it.getAttribute("data-cat") === f); });
         if (window.innerWidth >= 900) centerOn(1); else shelf.scrollTo({ left: 0, behavior: "auto" });
         requestAnimationFrame(function () { flow(); shelf.dispatchEvent(new Event("scroll")); });
       });
@@ -259,11 +261,21 @@
         var jump = qvBody.querySelector("[data-jump]");
         if (jump) jump.addEventListener("click", function () {
           var target = shelf.querySelector('[data-product="' + jump.getAttribute("data-jump") + '"]');
-          if (target) { fill(target); qv.querySelector(".qv__in").scrollTop = 0; }
+          if (target) { fill(target); qv.querySelector(".qv__in").scrollTop = 0; qv.querySelector(".qv__close").focus(); }
         });
-        qvBody.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener("click", function () { qv.close(); }); });
+        qvBody.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault(); e.stopPropagation(); opener = null; qv.close();
+            var t = doc.querySelector(a.getAttribute("href")); if (!t) return;
+            // On attend que la fenêtre ait rendu le défilement de la page (événement « close »)
+            setTimeout(function () {
+              var y = t.getBoundingClientRect().top + window.scrollY - 52;
+              if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+            }, 80);
+          });
+        });
       }
-      items.forEach(function (it) {
+      shelfItems.forEach(function (it) {
         it.querySelector(".shelf__open").addEventListener("click", function () {
           opener = this; fill(it);
           qv.showModal();
