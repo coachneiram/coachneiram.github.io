@@ -225,9 +225,10 @@
   .method3d .method { display: block; }
   .method3d .method__aside { display: contents; }
   .method3d .method__head { margin-bottom: 2rem; }
-  .method3d .m3d { position: sticky; top: 60px; z-index: 2; aspect-ratio: auto; height: 38vh; min-height: 230px; box-shadow: 0 20px 40px #000; }
-  .method3d .method__steps .step { min-height: 46vh; align-content: center; }
-  .method3d .method__steps .step:last-child { min-height: 30vh; }
+  /* L'haltère reste dans le flux : il ne passe plus jamais devant le texte des étapes */
+  .method3d .m3d { position: relative; z-index: auto; aspect-ratio: auto; height: 46vh; min-height: 260px; max-height: 420px; margin-bottom: 1rem; }
+  .method3d .method__steps .step { min-height: 0; padding: 1.75rem 0; }
+  .method3d .m3d__dots { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .m3d__hand::after { animation: none; } }
 
@@ -397,3 +398,8 @@ table.sr-only { display: block; position: absolute; left: 0; top: 0; width: 1px;
 .kicker--new { color: #8a6200; }
 .chapter--dark .kicker--new { color: var(--yellow); }
 .sc-tab__n, .platform__note { color: var(--steel-dark); }
+
+/* Téléphone : la barre « Appel offert » ne masque plus le bas du pied de page */
+@media (max-width: 899px) { .footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); } }
+.lb figcaption { max-width: 100%; justify-content: space-between; text-align: left; }
+.lb__count { white-space: nowrap; flex: none; }
