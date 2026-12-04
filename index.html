@@ -7,6 +7,8 @@
 <meta name="description" content="Coach sportif diplômé à Clermont-Ferrand (Fitness Park Le Brezet) et en ligne. Débutants bienvenus, plateforme et appli de suivi incluses. 5,0★, 51 avis Google.">
 <link rel="canonical" href="https://coachneiram.github.io/">
 <meta name="theme-color" content="#000000">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="author" content="Marien Pelissier — Coach Neiram">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="geo.region" content="FR-63">
@@ -467,19 +469,27 @@
   </div>
 </section>
 
-<!-- ===== MÉTHODE ===== -->
-<section class="chapter chapter--mist" id="methode" aria-labelledby="methode-titre">
+<!-- ===== MÉTHODE (haltère 3D) ===== -->
+<section class="chapter chapter--dark method3d" id="methode" aria-labelledby="methode-titre">
   <div class="wrap method">
-    <div class="method__aside head head--left" style="margin-bottom:0">
-      <p class="kicker">Ma méthode</p>
-      <h2 class="h2" id="methode-titre">Quatre étapes.<br>Un seul cap.</h2>
-      <p class="lead">Un coaching sportif sur mesure, construit autour de ta vie réelle.</p>
+    <div class="method__aside">
+      <div class="head head--left method__head">
+        <p class="kicker">Ma méthode</p>
+        <h2 class="h2" id="methode-titre">Quatre étapes.<br>Un seul cap.</h2>
+        <p class="lead">Un coaching sportif sur mesure, construit autour de ta vie réelle.</p>
+      </div>
+      <div class="m3d" data-m3d tabindex="0" role="img" aria-label="Haltère Coach Neiram en 3D. Fais-le tourner avec le doigt, la souris ou les flèches du clavier.">
+        <canvas></canvas>
+        <svg class="m3d__fallback" viewBox="0 0 52 24" aria-hidden="true"><rect x="0" y="5" width="7" height="14" rx="2" fill="#ffd60a"/><rect x="8" y="1" width="7" height="22" rx="2" fill="#ffd60a"/><rect x="15" y="10" width="22" height="4" rx="1" fill="#ffd60a"/><rect x="37" y="1" width="7" height="22" rx="2" fill="#ffd60a"/><rect x="45" y="5" width="7" height="14" rx="2" fill="#ffd60a"/></svg>
+        <p class="m3d__hint" aria-hidden="true"><span class="m3d__hand"></span>Fais-le tourner</p>
+        <ol class="m3d__dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      </div>
     </div>
     <ol class="method__steps" data-steps>
-      <li class="step"><span class="step__n">Étape 1</span><h3 class="h3">Évaluer</h3><p>On part de ton niveau réel, de ton objectif et du temps dont tu disposes.</p></li>
-      <li class="step"><span class="step__n">Étape 2</span><h3 class="h3">Construire</h3><p>Un plan clair qui tient dans ta semaine. La régularité fait les résultats.</p></li>
-      <li class="step"><span class="step__n">Étape 3</span><h3 class="h3">Accompagner</h3><p>Correction technique, ajustements, réponses rapides. Tu avances encadré.</p></li>
-      <li class="step"><span class="step__n">Étape 4</span><h3 class="h3">Rendre autonome</h3><p>Tu comprends chaque exercice. Tes progrès durent.</p></li>
+      <li class="step"><span class="step__n">01</span><h3 class="h3">Évaluer</h3><p>On part de ton niveau réel, de ton objectif et du temps dont tu disposes. Un bilan complet, sans jugement.</p></li>
+      <li class="step"><span class="step__n">02</span><h3 class="h3">Construire</h3><p>Un plan clair qui tient dans ta semaine. La régularité fait les résultats.</p></li>
+      <li class="step"><span class="step__n">03</span><h3 class="h3">Accompagner</h3><p>Correction technique, ajustements, réponses rapides sur ta plateforme. Tu avances encadré.</p></li>
+      <li class="step"><span class="step__n">04</span><h3 class="h3">Rendre autonome</h3><p>Tu comprends chaque exercice et chaque choix. Tes progrès durent, même sans moi.</p></li>
     </ol>
   </div>
 </section>
@@ -911,5 +921,6 @@
 <script src="assets/js/apple.js" defer></script>
 <script src="assets/js/plateforme.js" defer></script>
 <script src="assets/js/motion3d.js" defer></script>
+<script src="assets/js/interactions.js" defer></script>
 </body>
 </html>
