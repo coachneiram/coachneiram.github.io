@@ -211,11 +211,14 @@
 .m3d__dots li.is-on { background: var(--yellow); transform: scale(1.5); }
 
 @media (min-width: 900px) {
-  .method3d .method { grid-template-columns: 1.05fr .95fr; gap: clamp(3rem, 6vw, 6rem); }
-  .method3d .method__aside { position: sticky; top: 90px; display: grid; gap: 2rem; }
-  .method3d .method__head { margin-bottom: 0; }
-  .method3d .m3d { max-height: calc(100vh - 380px); min-height: 320px; aspect-ratio: auto; height: 52vh; }
-  .method3d .method__steps .step { min-height: 52vh; align-content: center; }
+  /* Titre au-dessus, puis l'haltère collé à gauche pendant que les étapes défilent à droite :
+     fonctionne aussi sur les écrans d'ordinateur peu hauts */
+  .method3d .method { grid-template-columns: 1.05fr .95fr; column-gap: clamp(3rem, 6vw, 6rem); row-gap: 0; align-items: start; }
+  .method3d .method__aside { display: contents; }
+  .method3d .method__head { grid-column: 1 / -1; margin-bottom: clamp(1rem, 3vh, 2.5rem); }
+  .method3d .m3d { grid-column: 1; grid-row: 2; position: sticky; top: 72px; aspect-ratio: auto; height: calc(100vh - 100px); max-height: 640px; min-height: 300px; }
+  .method3d .method__steps { grid-column: 2; grid-row: 2; }
+  .method3d .method__steps .step { min-height: max(320px, 60vh); align-content: center; }
 }
 @media (max-width: 899px) {
   /* Téléphone : titre, puis l'haltère collé en haut pendant que les étapes défilent */
