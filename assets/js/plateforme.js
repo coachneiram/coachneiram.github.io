@@ -77,6 +77,91 @@
       new IntersectionObserver(function (en) { visible = en[0].isIntersecting; schedule(); }, { threshold: 0.45 }).observe(sc);
     }
     doc.addEventListener("visibilitychange", function () { visible = !doc.hidden && visible; schedule(); });
+
+    /* Le téléphone devient une vraie appli : barre d'état, barre d'onglets,
+       glisser pour changer d'écran, effet au toucher, notification qui arrive. */
+    var screen = sc.querySelector(".phone__screen");
+    var isApp = shots[0] && shots[0].id.indexOf("app-") === 0;
+    var LAB = isApp ? ["Journal", "Séances", "Sommeil", "Bilan"] : ["Accueil", "Messages", "Progrès", "Modules", "Victoires"];
+    var ICO = {
+      Accueil: "M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z",
+      Messages: "M4 5h16v11H9l-5 4z",
+      "Progrès": "M4 18l5-6 4 3 7-9",
+      Modules: "M5 5h6v14H5zM13 5h6v14h-6z",
+      Victoires: "M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3",
+      Journal: "M6 4h12v16H6zM9 8h6M9 12h6M9 16h4",
+      "Séances": "M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12",
+      Sommeil: "M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z",
+      Bilan: "M5 20V10M10 20V4M15 20v-7M20 20v-11"
+    };
+    if (screen && !screen.querySelector(".pa-dock")) {
+      screen.classList.add("pa");
+      var bar = doc.createElement("div"); bar.className = "pa-status"; bar.setAttribute("aria-hidden", "true");
+      bar.innerHTML = '<span>9:41</span><span class="pa-status__r"><i></i><i></i><i></i><b></b></span>';
+      screen.appendChild(bar);
+      var dock = doc.createElement("div"); dock.className = "pa-dock"; dock.setAttribute("aria-hidden", "true");
+      LAB.forEach(function (l, k) {
+        var b = doc.createElement("button"); b.type = "button"; b.tabIndex = -1;
+        b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="' + ICO[l] + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + l + "</span>";
+        b.addEventListener("click", function (e) { e.stopPropagation(); stopped = true; go(k); });
+        dock.appendChild(b);
+      });
+      screen.appendChild(dock);
+      var hint = doc.createElement("div"); hint.className = "pa-hint"; hint.setAttribute("aria-hidden", "true");
+      hint.textContent = "Touche et glisse, comme dans l'appli";
+      sc.querySelector(".showcase__device").appendChild(hint);
+
+      // Changement d'écran avec un sens (glissé vers la gauche ou la droite)
+      var go = function (n) {
+        var j = (n + shots.length) % shots.length; if (j === i) return;
+        var dir = (j > i) ? 1 : -1;
+        screen.style.setProperty("--dir", dir);
+        shots.forEach(function (s) { s.classList.remove("is-out"); });
+        shots[i].classList.add("is-out");
+        show(j);
+        sc.classList.add("pa-used");
+      };
+      var paintDock = function () { Array.prototype.forEach.call(dock.children, function (b, k) { b.classList.toggle("is-on", k === i); }); };
+      var mo = new MutationObserver(paintDock); shots.forEach(function (s) { mo.observe(s, { attributes: true, attributeFilter: ["class"] }); }); paintDock();
+      tabs.forEach(function (t, k) { t.addEventListener("click", function () { screen.style.setProperty("--dir", k >= i ? 1 : -1); }, true); });
+
+      // Glisser au doigt ou à la souris dans l'écran
+      var x0 = 0, y0 = 0, axis = null, down = false, pid = null;
+      screen.addEventListener("pointerdown", function (e) { if (e.button) return; down = true; axis = null; x0 = e.clientX; y0 = e.clientY; pid = e.pointerId; });
+      screen.addEventListener("pointermove", function (e) {
+        if (!down || e.pointerId !== pid) return;
+        var dx = e.clientX - x0, dy = e.clientY - y0;
+        if (!axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) { axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y"; if (axis === "x") screen.setPointerCapture(pid); }
+      });
+      screen.addEventListener("pointerup", function (e) {
+        if (!down) return; down = false;
+        var dx = e.clientX - x0;
+        if (axis === "x" && Math.abs(dx) > 40) { stopped = true; go(i + (dx < 0 ? 1 : -1)); return; }
+        if (!axis) {
+          // Effet au toucher, comme une vraie appli
+          var r = screen.getBoundingClientRect(), rp = doc.createElement("span");
+          rp.className = "pa-ripple"; rp.style.left = (e.clientX - r.left) + "px"; rp.style.top = (e.clientY - r.top) + "px";
+          screen.appendChild(rp); setTimeout(function () { rp.remove(); }, 650);
+        }
+      });
+      screen.addEventListener("pointercancel", function () { down = false; });
+
+      // Notification qui arrive une fois, quand le téléphone est à l'écran
+      var NOTE = isApp
+        ? { who: "Coach Neiram", txt: "Il te reste 410 kcal pour finir ta journée. Une idée de repas ?", to: 0 }
+        : { who: "Marien · Coach", txt: "Top pour le squat à 80 kg 🔥 On ajoute 2 séries de gainage.", to: 1 };
+      var note = doc.createElement("button"); note.type = "button"; note.className = "pa-note"; note.tabIndex = -1; note.setAttribute("aria-hidden", "true");
+      note.innerHTML = '<span class="pa-note__ic">N</span><span><b>' + NOTE.who + "</b><em>maintenant</em><br>" + NOTE.txt + "</span>";
+      screen.appendChild(note);
+      note.addEventListener("click", function (e) { e.stopPropagation(); note.classList.remove("is-in"); stopped = true; go(NOTE.to); });
+      var noted = false;
+      if (!reduce && "IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) {
+          if (!en[0].isIntersecting || noted) return; noted = true;
+          setTimeout(function () { note.classList.add("is-in"); setTimeout(function () { note.classList.remove("is-in"); }, 6000); }, 2500);
+        }, { threshold: 0.6 }).observe(screen);
+      }
+    }
     show(0);
   });
 

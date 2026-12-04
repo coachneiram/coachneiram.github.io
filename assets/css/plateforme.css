@@ -529,3 +529,31 @@ a, button, label, summary, select, input, textarea, [role="tab"], .zoomable { -w
   .hero__frame img { transform: none; }
   .hero__hint { display: none; }
 }
+
+/* =========================================================
+   TÉLÉPHONES DES VITRINES : MINI-APPLI INTERACTIVE
+   ========================================================= */
+.pa { touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.pa img { -webkit-user-drag: none; }
+.pa img[data-shot] { top: 7.5%; height: 83%; transform: translateX(calc(var(--dir, 1) * 14%)); transition: opacity .45s var(--out), transform .55s var(--out); }
+.pa img[data-shot].is-out { transform: translateX(calc(var(--dir, 1) * -14%)); }
+.pa img[data-shot].is-on { transform: none; }
+.pa-status { position: absolute; top: 0; left: 0; right: 0; height: 7.5%; z-index: 4; display: flex; align-items: center; justify-content: space-between; padding: 0 9% 0 11%; color: #fff; font: 600 clamp(.6rem, 1.1vw, .78rem)/1 var(--text); pointer-events: none; }
+.pa-status__r { display: flex; align-items: flex-end; gap: 2px; }
+.pa-status__r i { width: 3px; background: #fff; border-radius: 1px; }
+.pa-status__r i:nth-child(1) { height: 4px; } .pa-status__r i:nth-child(2) { height: 6px; } .pa-status__r i:nth-child(3) { height: 8px; }
+.pa-status__r b { width: 18px; height: 9px; margin-left: 5px; border: 1.5px solid rgba(255,255,255,.8); border-radius: 3px; box-shadow: inset 11px 0 0 #fff; }
+.pa-dock { position: absolute; left: 0; right: 0; bottom: 0; height: 9.5%; z-index: 4; display: flex; align-items: flex-start; justify-content: space-around; padding: 2.2% 3% 0; background: #0b0b0c; border-top: 1px solid rgba(255,255,255,.08); }
+.pa-dock button { flex: 1; display: grid; justify-items: center; gap: 3px; padding: 0; border: 0; background: none; color: rgba(255,255,255,.45); font: 600 clamp(.5rem, .85vw, .62rem)/1 var(--text); cursor: pointer; transition: color .25s, transform .15s; }
+.pa-dock button svg { width: clamp(16px, 2.2vw, 20px); height: auto; }
+.pa-dock button.is-on { color: var(--yellow); }
+.pa-dock button:active { transform: scale(.88); }
+.pa-ripple { position: absolute; z-index: 5; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: rgba(255,214,10,.45); pointer-events: none; animation: paRipple .6s var(--out) forwards; }
+@keyframes paRipple { to { transform: scale(7); opacity: 0; } }
+.pa-note { position: absolute; z-index: 6; left: 4%; right: 4%; top: 6%; display: flex; gap: .55rem; align-items: flex-start; text-align: left; padding: .6rem .7rem; border: 0; border-radius: 16px; background: rgba(40,40,42,.97); color: #fff; font: 400 clamp(.6rem, 1vw, .74rem)/1.35 var(--text); box-shadow: 0 14px 30px rgba(0,0,0,.5); cursor: pointer; transform: translateY(-140%); opacity: 0; transition: transform .6s var(--out), opacity .3s; }
+.pa-note.is-in { transform: none; opacity: 1; }
+.pa-note b { font-weight: 700; } .pa-note em { font-style: normal; color: rgba(255,255,255,.5); margin-left: .35rem; font-size: .9em; }
+.pa-note__ic { flex: 0 0 auto; display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 7px; background: var(--yellow); color: #000; font: 800 1em/1 var(--display); }
+.pa-hint { margin-top: 1rem; text-align: center; font-size: .85rem; color: var(--steel-dark); transition: opacity .4s; }
+.pa-used .pa-hint { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .pa img[data-shot], .pa img[data-shot].is-out { transform: none; } .pa-ripple { display: none; } }
