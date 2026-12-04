@@ -92,14 +92,13 @@
     var deck = doc.querySelector("[data-deck]");
     if (deck && !mobile) {
       var L = deck.querySelector('[data-deck-card="l"]'), C = deck.querySelector('[data-deck-card="c"]'), R = deck.querySelector('[data-deck-card="r"]');
-      var small = window.innerWidth < 600;
-      var tl = gsap.timeline({ scrollTrigger: { trigger: deck, start: "top 85%", end: "center 45%", scrub: 0.8 } });
-      tl.fromTo(deck.querySelector(".deck__stage"), { rotateX: 38, y: 90, scale: 0.88 }, { rotateX: 0, y: 0, scale: 1, ease: "none" }, 0)
-        .fromTo(L, { xPercent: 0, yPercent: 4, z: -40, rotateY: 0, rotateZ: 0 }, { xPercent: small ? -48 : -62, yPercent: small ? 8 : 6, z: -160, rotateY: 24, rotateZ: -4, ease: "none" }, 0)
-        .fromTo(R, { xPercent: 0, yPercent: 4, z: -40, rotateY: 0, rotateZ: 0 }, { xPercent: small ? 48 : 62, yPercent: small ? 8 : 6, z: -160, rotateY: -24, rotateZ: 4, ease: "none" }, 0)
-        .fromTo(C, { z: 0 }, { z: 60, ease: "none" }, 0);
+      // Les trois téléphones partent groupés au centre et s'ouvrent côte à côte au défilement
+      var tl = gsap.timeline({ scrollTrigger: { trigger: deck, start: "top 85%", end: "center 50%", scrub: 0.8 } });
+      tl.fromTo(deck.querySelector(".deck__stage"), { y: 70, scale: 0.9 }, { y: 0, scale: 1, ease: "none" }, 0)
+        .fromTo(L, { xPercent: 70, rotateY: 0, scale: 0.86, transformPerspective: 1200 }, { xPercent: 0, rotateY: 14, scale: 0.94, ease: "none" }, 0)
+        .fromTo(R, { xPercent: -70, rotateY: 0, scale: 0.86, transformPerspective: 1200 }, { xPercent: 0, rotateY: -14, scale: 0.94, ease: "none" }, 0);
       // Flottement léger, puis parallaxe au pointeur
-      gsap.to(C, { y: -10, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
+      gsap.to(C, { yPercent: -2, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
       if (fine) {
         var stage = deck.querySelector(".deck__stage");
         var rx = gsap.quickTo(stage, "rotationY", { duration: 0.8, ease: "power3.out" });

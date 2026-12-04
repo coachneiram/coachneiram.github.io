@@ -146,16 +146,22 @@
 :root { --out: cubic-bezier(.23, 1, .32, 1); }
 
 /* Éventail de téléphones en 3D */
-.deck { perspective: 1600px; margin: clamp(1rem, 3vw, 2rem) 0 clamp(5rem, 10vw, 8rem); }
-.deck__stage { position: relative; height: clamp(420px, 62vw, 640px); transform-style: preserve-3d; }
-.phone--deck { position: absolute; left: 50%; top: 0; width: clamp(190px, 26vw, 300px); margin-left: calc(clamp(190px, 26vw, 300px) / -2); transform-style: preserve-3d; will-change: transform; }
-.phone--deck[data-deck-card="l"] { transform: translate3d(-62%, 6%, -160px) rotateY(24deg) rotateZ(-4deg); }
-.phone--deck[data-deck-card="r"] { transform: translate3d(62%, 6%, -160px) rotateY(-24deg) rotateZ(4deg); }
-.phone--deck[data-deck-card="c"] { transform: translate3d(0, 0, 60px); z-index: 2; }
-.deck__stage::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -4%; height: 18%; background: radial-gradient(ellipse at center, rgba(255,214,10,.22), transparent 70%); filter: blur(20px); z-index: -1; }
+.deck { perspective: 1600px; margin: clamp(1.5rem, 4vw, 3rem) auto clamp(4rem, 9vw, 7rem); max-width: 980px; }
+/* Trois téléphones côte à côte, entièrement visibles, celui du centre légèrement en avant */
+.deck__stage { position: relative; display: flex; justify-content: center; align-items: center; gap: 3.5%; transform-style: flat; }
+.phone--deck { position: relative; flex: 0 0 29%; width: auto; max-width: 290px; border-radius: 16% / 7.4%; padding: 3.6%; transform-style: flat; will-change: transform; }
+.phone--deck .phone__screen { border-radius: 13% / 6%; }
+.phone--deck[data-deck-card="c"] { flex-basis: 33%; max-width: 320px; z-index: 2; }
+.phone--deck[data-deck-card="l"] { transform: perspective(1200px) rotateY(14deg) scale(.94); transform-origin: right center; }
+.phone--deck[data-deck-card="r"] { transform: perspective(1200px) rotateY(-14deg) scale(.94); transform-origin: left center; }
+.deck__stage::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -6%; height: 18%; background: radial-gradient(ellipse at center, rgba(255,214,10,.22), transparent 70%); filter: blur(20px); z-index: -1; }
 @media (max-width: 600px) {
-  .phone--deck[data-deck-card="l"] { transform: translate3d(-48%, 8%, -160px) rotateY(26deg) rotateZ(-4deg); }
-  .phone--deck[data-deck-card="r"] { transform: translate3d(48%, 8%, -160px) rotateY(-26deg) rotateZ(4deg); }
+  .deck { margin-inline: -.5rem; }
+  .deck__stage { gap: 2.5%; }
+  .phone--deck { flex-basis: 30%; box-shadow: 0 0 0 1px #4a4a4d inset, 0 18px 36px rgba(0,0,0,.5); }
+  .phone--deck[data-deck-card="c"] { flex-basis: 34%; }
+  .phone--deck[data-deck-card="l"] { transform: perspective(900px) rotateY(10deg) scale(.95); }
+  .phone--deck[data-deck-card="r"] { transform: perspective(900px) rotateY(-10deg) scale(.95); }
 }
 
 /* Inclinaison au pointeur (bureau) */
@@ -430,7 +436,6 @@ a, button, label, summary, select, input, textarea, [role="tab"], .zoomable { -w
   .consent { bottom: calc(5rem + env(safe-area-inset-bottom)); background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .m3d__hint, .qv__close { -webkit-backdrop-filter: none; backdrop-filter: none; }
   /* Éventail déjà ouvert, sans calcul au défilement */
-  .deck { perspective: 1200px; }
   .showcase__device::before { width: 100%; }
   /* Les cartes qui apparaissent ne bougent plus de place */
   .js .reveal { transform: none; transition: opacity .6s var(--out); }
