@@ -341,4 +341,112 @@
     doc.addEventListener("pointerdown", function () { cur.classList.add("is-down"); });
     doc.addEventListener("pointerup", function () { cur.classList.remove("is-down"); });
   }
+
+  // ---------- Carrousel des écrans de l'appli : glisser, flèches, clavier, points, défilement auto ----------
+  (function () {
+    var cf = document.querySelector("[data-cf]");
+    if (!cf) return;
+    var track = cf.querySelector("[data-cf-track]");
+    var items = Array.prototype.slice.call(cf.querySelectorAll("[data-cf-item]"));
+    var caps = cf.querySelectorAll("[data-cf-cap]");
+    var dotsBox = cf.querySelector("[data-cf-dots]");
+    var n = items.length, cur = 0, DUR = 5000, timer = null, stopped = reduce, visible = false;
+    var small = window.matchMedia("(max-width: 600px)");
+    cf.style.setProperty("--cf-dur", DUR + "ms");
+    track.tabIndex = 0;
+    track.setAttribute("aria-label", "Glisse ou utilise les flèches pour changer d'écran");
+    var hint = document.createElement("div"); hint.className = "cf__hint"; hint.setAttribute("aria-hidden", "true");
+    hint.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Glisse';
+    cf.appendChild(hint);
+
+    var dots = items.map(function (_, i) {
+      var d = document.createElement("button");
+      d.type = "button"; d.className = "cf__dot"; d.setAttribute("aria-label", "Écran " + (i + 1));
+      d.appendChild(document.createElement("i"));
+      d.addEventListener("click", function () { go(i, true); });
+      dotsBox.appendChild(d); return d;
+    });
+
+    function rel(i) { var r = (i - cur) % n; if (r > n / 2) r -= n; if (r < -n / 2) r += n; return r; }
+    function layout(drag) {
+      var step = small.matches ? 70 : 92, sc = small.matches ? 0.74 : 0.8;
+      items.forEach(function (it, i) {
+        var r = rel(i) + (drag || 0), a = Math.abs(r);
+        it.style.setProperty("--x", (r * step).toFixed(2));
+        it.style.setProperty("--s", (1 - Math.min(a, 2) * (1 - sc) * (a > 1 ? 0.75 : 1)).toFixed(3));
+        it.style.setProperty("--o", a > 1.6 ? 0 : 1);
+        it.style.setProperty("--z", 10 - Math.round(a * 2));
+        var on = rel(i) === 0;
+        it.classList.toggle("is-active", on);
+        it.setAttribute("aria-hidden", on ? "false" : "true");
+      });
+      caps.forEach(function (c, i) { c.hidden = i !== cur; });
+      dots.forEach(function (d, i) {
+        if (i === cur) { d.setAttribute("aria-current", "true"); var k = d.firstChild, c = k.cloneNode(); d.replaceChild(c, k); }
+        else d.removeAttribute("aria-current");
+      });
+    }
+    function go(i, user) {
+      cur = (i + n) % n; layout();
+      if (user) { stop(); cf.classList.remove("show-hint"); }
+      else schedule();
+    }
+    function schedule() { clearTimeout(timer); if (!stopped && visible) timer = setTimeout(function () { go(cur + 1); }, DUR); }
+    function stop() { stopped = true; clearTimeout(timer); cf.classList.add("is-stopped"); }
+
+    cf.querySelector("[data-cf-prev]").addEventListener("click", function () { go(cur - 1, true); });
+    cf.querySelector("[data-cf-next]").addEventListener("click", function () { go(cur + 1, true); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1, true); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1, true); }
+    });
+    items.forEach(function (it, i) { it.addEventListener("click", function () { if (!moved && rel(i) !== 0) go(i, true); }); });
+
+    // Glisser au doigt ou à la souris (le défilement vertical de la page reste libre)
+    var x0 = 0, y0 = 0, dx = 0, drag = false, moved = false, axis = null, pid = null;
+    track.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      x0 = e.clientX; y0 = e.clientY; dx = 0; drag = true; moved = false; axis = null; pid = e.pointerId;
+    });
+    track.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== pid) return;
+      var mx = e.clientX - x0, my = e.clientY - y0;
+      if (!axis && (Math.abs(mx) > 6 || Math.abs(my) > 6)) {
+        axis = Math.abs(mx) > Math.abs(my) ? "x" : "y";
+        if (axis === "x") { track.setPointerCapture(pid); track.classList.add("is-drag"); stop(); cf.classList.remove("show-hint"); }
+      }
+      if (axis !== "x") return;
+      moved = true; dx = mx;
+      var w = items[0].offsetWidth || 200;
+      layout(Math.max(-1.2, Math.min(1.2, dx / (w * 0.9))));
+    });
+    function end() {
+      if (!drag) return; drag = false; track.classList.remove("is-drag");
+      if (axis === "x") {
+        var w = items[0].offsetWidth || 200;
+        if (Math.abs(dx) > w * 0.18) go(cur + (dx < 0 ? 1 : -1), true); else layout();
+      }
+      setTimeout(function () { moved = false; }, 0);
+    }
+    track.addEventListener("pointerup", end);
+    track.addEventListener("pointercancel", end);
+
+    // Pause quand on survole ou quand le carrousel n'est pas à l'écran
+    cf.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { cf.classList.add("is-paused"); clearTimeout(timer); } });
+    cf.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { cf.classList.remove("is-paused"); layout(); schedule(); } });
+    cf.addEventListener("focusin", function () { stop(); });
+    var hinted = false;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible) {
+          layout(); schedule();
+          if (!hinted && !stopped && small.matches) { hinted = true; cf.classList.add("show-hint"); setTimeout(function () { cf.classList.remove("show-hint"); }, 2600); }
+        } else clearTimeout(timer);
+      }, { threshold: 0.45 }).observe(cf);
+    } else { visible = true; schedule(); }
+    if (stopped) cf.classList.add("is-stopped");
+    small.addEventListener ? small.addEventListener("change", function () { layout(); }) : 0;
+    cur = Math.floor(n / 2); layout();
+  })();
 })();

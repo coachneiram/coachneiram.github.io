@@ -402,12 +402,20 @@
       <h2 class="h2" id="plateforme-titre">Ton coach.<br>Dans ta poche.</h2>
       <p class="lead">Entre deux séances, tu n'es jamais seul. Ton espace membre et ton appli de suivi, développés par moi pour les personnes que j'accompagne.</p>
     </header>
-    <div class="deck" data-deck aria-hidden="true">
-      <div class="deck__stage">
-        <div class="phone phone--deck" data-deck-card="l"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/espace-progression.webp" alt="" width="600" height="1299" loading="lazy" decoding="async"></div></div>
-        <div class="phone phone--deck" data-deck-card="c"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/appli-journal.webp" alt="" width="600" height="1299" loading="lazy" decoding="async"></div></div>
-        <div class="phone phone--deck" data-deck-card="r"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/espace-messages.webp" alt="" width="600" height="1299" loading="lazy" decoding="async"></div></div>
+    <div class="cf" data-cf role="region" aria-roledescription="carrousel" aria-label="Écrans de l'application">
+      <ul class="cf__track" data-cf-track>
+          <li class="cf__item" data-cf-item role="group" aria-roledescription="écran" aria-label="1 sur 5 : Ton tableau de bord"><div class="phone phone--deck"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/espace-accueil.webp" alt="Ton tableau de bord dans l'application Coach Neiram" width="600" height="1299" loading="lazy" decoding="async" draggable="false"></div></div></li>
+          <li class="cf__item" data-cf-item role="group" aria-roledescription="écran" aria-label="2 sur 5 : Tes progrès, en chiffres"><div class="phone phone--deck"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/espace-progression.webp" alt="Tes progrès, en chiffres dans l'application Coach Neiram" width="600" height="1299" loading="lazy" decoding="async" draggable="false"></div></div></li>
+          <li class="cf__item" data-cf-item role="group" aria-roledescription="écran" aria-label="3 sur 5 : Ta journée en un coup d'œil"><div class="phone phone--deck"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/appli-journal.webp" alt="Ta journée en un coup d'œil dans l'application Coach Neiram" width="600" height="1299" loading="lazy" decoding="async" draggable="false"></div></div></li>
+          <li class="cf__item" data-cf-item role="group" aria-roledescription="écran" aria-label="4 sur 5 : Ton coach, en direct"><div class="phone phone--deck"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/espace-messages.webp" alt="Ton coach, en direct dans l'application Coach Neiram" width="600" height="1299" loading="lazy" decoding="async" draggable="false"></div></div></li>
+          <li class="cf__item" data-cf-item role="group" aria-roledescription="écran" aria-label="5 sur 5 : Tes séances dans la poche"><div class="phone phone--deck"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/appli-seances.webp" alt="Tes séances dans la poche dans l'application Coach Neiram" width="600" height="1299" loading="lazy" decoding="async" draggable="false"></div></div></li>
+      </ul>
+      <div class="cf__ui">
+        <button class="cf__arrow" type="button" data-cf-prev aria-label="Écran précédent"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="cf__text" aria-live="polite"><p class="cf__cap" data-cf-cap hidden><strong>Ton tableau de bord.</strong> Ton bilan, ton prochain rendez-vous, mon dernier retour.</p><p class="cf__cap" data-cf-cap hidden><strong>Tes progrès, en chiffres.</strong> Poids, régularité, classement : tout se met à jour à chaque bilan.</p><p class="cf__cap" data-cf-cap hidden><strong>Ta journée en un coup d'œil.</strong> Un score qui résume nutrition, hydratation, pas, sommeil et entraînement.</p><p class="cf__cap" data-cf-cap hidden><strong>Ton coach, en direct.</strong> Une question, une vidéo de ta technique : je te réponds sous 24 à 48 h.</p><p class="cf__cap" data-cf-cap hidden><strong>Tes séances dans la poche.</strong> Chaque exercice, tes charges, tes répétitions. Tu sais quoi faire en arrivant.</p></div>
+        <button class="cf__arrow" type="button" data-cf-next aria-label="Écran suivant"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
+      <div class="cf__dots" data-cf-dots></div>
     </div>
     <div class="showcase reveal" data-showcase>
       <div class="showcase__copy">

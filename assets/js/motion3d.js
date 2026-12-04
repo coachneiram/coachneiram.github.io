@@ -89,7 +89,7 @@
     var mobile = window.matchMedia("(max-width: 899px)").matches;
 
     // Éventail de téléphones : empilés, puis ils s'ouvrent en 3D
-    var deck = doc.querySelector("[data-deck]");
+    var deck = null; // ancien éventail remplacé par le carrousel [data-cf]
     if (deck && !mobile) {
       var L = deck.querySelector('[data-deck-card="l"]'), C = deck.querySelector('[data-deck-card="c"]'), R = deck.querySelector('[data-deck-card="r"]');
       // Les trois téléphones partent groupés au centre et s'ouvrent côte à côte au défilement
