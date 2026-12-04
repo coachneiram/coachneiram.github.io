@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /studio-voix.html
+Disallow: /neiram/admin-retours.html
+Disallow: /bf2026/
 
 Sitemap: https://coachneiram.github.io/sitemap.xml
