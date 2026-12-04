@@ -703,27 +703,186 @@
   </div>
 </section>
 
-<!-- ===== PROGRAMMES ===== -->
+<!-- ===== PROGRAMMES (boutique) ===== -->
 <section class="chapter chapter--mist" id="programmes" aria-labelledby="programmes-titre">
   <div class="wrap">
     <header class="head">
       <p class="kicker">En autonomie</p>
       <h2 class="h2" id="programmes-titre">Commence seul,<br>dès aujourd'hui.</h2>
-      <p class="lead">Mes programmes à télécharger, construits avec la méthode de mes suivis.</p>
+      <p class="lead">Mes programmes à télécharger, construits avec la méthode de mes suivis. Touche un livre pour voir ce qu'il y a dedans.</p>
     </header>
-    <div class="shop">
-      <article class="product"><img src="assets/img/services/programme-debutant.jpg" alt="Programme Débutant à télécharger" width="1400" height="735" loading="lazy" decoding="async"><div class="product__body"><h3>Programme Débutant</h3><p>3 séances par semaine en salle, fiches d'exercices avec vidéos, et nutrition.</p><div class="product__foot"><span class="product__price">39 €</span><a class="btn btn--line btn--sm" href="https://payhip.com/b/6V2SR" target="_blank" rel="noopener">Acheter</a></div></div></article>
-      <article class="product"><img src="assets/img/services/programme-maison.jpg" alt="Programme Maison sans matériel à télécharger" width="1400" height="735" loading="lazy" decoding="async"><div class="product__body"><h3>Programme Maison</h3><p>4 séances par semaine, sans matériel, 3 niveaux de progression.</p><div class="product__foot"><span class="product__price">49 €</span><a class="btn btn--line btn--sm" href="https://payhip.com/b/U4aPB" target="_blank" rel="noopener">Acheter</a></div></div></article>
-      <article class="product"><img src="assets/img/services/pack-mental.jpg" alt="Pack Mental Complet : ebook, routines et workbook" width="1400" height="735" loading="lazy" decoding="async"><div class="product__body"><p class="product__tag">Le plus complet</p><h3>Pack Mental Complet</h3><p>L'ebook, les routines et le workbook de préparation mentale réunis.</p><div class="product__foot"><span class="product__price">49 €<s>57 €</s></span><a class="btn btn--yellow btn--sm" href="https://payhip.com/b/kMxPr" target="_blank" rel="noopener">Acheter</a></div></div></article>
-      <article class="product"><div class="product__body" style="background:var(--black);color:var(--white)"><p class="product__tag" style="color:var(--yellow)">Nouveau</p><h3 style="font-size:1.5rem">« Papa, tu cours pas vite »</h3><p style="color:var(--steel-dark)">Le plan de 6 semaines pour jouer au parc avec tes enfants sans finir sur le banc.</p><div class="product__foot"><span class="product__price">19 €</span><a class="btn btn--yellow btn--sm" href="https://payhip.com/b/Qy1i4" target="_blank" rel="noopener">Acheter</a></div></div></article>
+    <div class="shelf-filters" role="group" aria-label="Filtrer les programmes">
+      <button type="button" class="chip" aria-pressed="true" data-filter="all">Tout <span>7</span></button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="entrainement">Entraînement <span>3</span></button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="mental">Préparation mentale <span>4</span></button>
     </div>
-    <div class="minis">
-      <div class="mini"><div><strong>Reprogrammer son mental</strong><span>L'ebook du pack · 21 €</span></div><a class="link" href="https://payhip.com/b/ONoV7" target="_blank" rel="noopener">Acheter</a></div>
-      <div class="mini"><div><strong>Routines pour un mental solide</strong><span>Le guide de routines · 17 €</span></div><a class="link" href="https://payhip.com/b/brq4L" target="_blank" rel="noopener">Acheter</a></div>
-      <div class="mini"><div><strong>Workbook : Clarté et objectifs</strong><span>Le cahier d'exercices · 19 €</span></div><a class="link" href="https://payhip.com/b/M6Kob" target="_blank" rel="noopener">Acheter</a></div>
+    <div class="shelf" tabindex="0" role="region" aria-label="Programmes à télécharger, défilement horizontal" data-shelf>
+      <article class="shelf__item" data-cat="entrainement" data-product="debutant">
+        <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Programme Débutant">
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/programme-debutant.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+        </button>
+        <div class="shelf__meta">
+          <p class="shelf__tag">Le plus vendu pour démarrer</p>
+          <h3 class="shelf__title">Programme Débutant</h3>
+          <p class="shelf__short">3 séances par semaine en salle, fiches d&#x27;exercices en vidéo, nutrition.</p>
+          <div class="shelf__foot"><span class="shelf__price">39 €</span><a class="btn btn--yellow btn--sm" href="https://payhip.com/b/6V2SR" target="_blank" rel="noopener">Acheter</a></div>
+        </div>
+        <template class="qv-data">
+          <p class="qv__tag">Le plus vendu pour démarrer</p>
+          <h3 class="qv__title" id="qv-title">Programme Débutant</h3>
+          <p class="qv__price">39 €</p>
+          <p class="qv__lead">3 séances par semaine en salle, fiches d&#x27;exercices en vidéo, nutrition.</p>
+          <p class="qv__k">Ce qu'il y a dedans</p>
+          <ul class="qv__list"><li>3 séances par semaine en salle</li><li>Fiches d&#x27;exercices avec vidéos</li><li>Une partie nutrition</li><li>Un PDF à garder sur ton téléphone</li></ul>
+          <p class="qv__fmt">PDF · téléchargement après paiement sécurisé sur Payhip</p>
+          <a class="btn btn--yellow qv__buy" href="https://payhip.com/b/6V2SR" target="_blank" rel="noopener">Acheter · 39 €</a>
+          <p class="qv__x"><span>Tu veux être suivi de près ?</span> <a class="link" href="#trouver">Trouve ta formule de coaching</a></p>
+        </template>
+      </article>
+      <article class="shelf__item" data-cat="entrainement" data-product="maison">
+        <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Programme Maison">
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/programme-maison.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+        </button>
+        <div class="shelf__meta">
+          <p class="shelf__tag">Sans matériel</p>
+          <h3 class="shelf__title">Programme Maison</h3>
+          <p class="shelf__short">4 séances par semaine chez toi, 3 niveaux, 8 semaines de progression.</p>
+          <div class="shelf__foot"><span class="shelf__price">49 €</span><a class="btn btn--yellow btn--sm" href="https://payhip.com/b/U4aPB" target="_blank" rel="noopener">Acheter</a></div>
+        </div>
+        <template class="qv-data">
+          <p class="qv__tag">Sans matériel</p>
+          <h3 class="qv__title" id="qv-title">Programme Maison</h3>
+          <p class="qv__price">49 €</p>
+          <p class="qv__lead">4 séances par semaine chez toi, 3 niveaux, 8 semaines de progression.</p>
+          <p class="qv__k">Ce qu'il y a dedans</p>
+          <ul class="qv__list"><li>4 séances par semaine : bas du corps, haut du corps, cardio, mobilité</li><li>3 niveaux : débutant, intermédiaire, confirmé</li><li>Un plan de progression sur 8 semaines</li><li>44 fiches d&#x27;exercices avec photos et vidéo</li><li>Pages de suivi et tests aux semaines 4 et 8</li></ul>
+          <p class="qv__fmt">PDF de 62 pages, à remplir sur téléphone ou à imprimer · téléchargement après paiement sécurisé sur Payhip</p>
+          <a class="btn btn--yellow qv__buy" href="https://payhip.com/b/U4aPB" target="_blank" rel="noopener">Acheter · 49 €</a>
+          
+        </template>
+      </article>
+      <article class="shelf__item" data-cat="entrainement" data-product="papa">
+        <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : « Papa, tu cours pas vite »">
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/papa-tu-cours-pas-vite.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+        </button>
+        <div class="shelf__meta">
+          <p class="shelf__tag">Spécial papas</p>
+          <h3 class="shelf__title">« Papa, tu cours pas vite »</h3>
+          <p class="shelf__short">6 semaines pour jouer au parc avec tes enfants sans finir sur le banc.</p>
+          <div class="shelf__foot"><span class="shelf__price">19 €</span><a class="btn btn--yellow btn--sm" href="https://payhip.com/b/Qy1i4" target="_blank" rel="noopener">Acheter</a></div>
+        </div>
+        <template class="qv-data">
+          <p class="qv__tag">Spécial papas</p>
+          <h3 class="qv__title" id="qv-title">« Papa, tu cours pas vite »</h3>
+          <p class="qv__price">19 €</p>
+          <p class="qv__lead">6 semaines pour jouer au parc avec tes enfants sans finir sur le banc.</p>
+          <p class="qv__k">Ce qu'il y a dedans</p>
+          <ul class="qv__list"><li>Le test du parc : 15 minutes, 4 chiffres</li><li>3 séances de 30 minutes par semaine</li><li>16 fiches d&#x27;exercices, dont 5 en vidéo</li><li>Une séance de secours de 15 minutes</li><li>Bonus : script pour annoncer tes créneaux et fiche de suivi</li></ul>
+          <p class="qv__fmt">PDF de 26 pages, à remplir sur téléphone ou à imprimer · téléchargement après paiement sécurisé sur Payhip</p>
+          <a class="btn btn--yellow qv__buy" href="https://payhip.com/b/Qy1i4" target="_blank" rel="noopener">Acheter · 19 €</a>
+          <p class="qv__x"><span>La suite logique</span> <button type="button" class="link qv__jump" data-jump="maison">Programme Maison, 49 €</button></p>
+        </template>
+      </article>
+      <article class="shelf__item" data-cat="mental" data-product="pack">
+        <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Pack Mental Complet">
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/pack-mental.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+        </button>
+        <div class="shelf__meta">
+          <p class="shelf__tag">Le plus complet</p>
+          <h3 class="shelf__title">Pack Mental Complet</h3>
+          <p class="shelf__short">L&#x27;ebook, les routines et le workbook de préparation mentale réunis.</p>
+          <div class="shelf__foot"><span class="shelf__price">49 €<s>57 €</s></span><a class="btn btn--yellow btn--sm" href="https://payhip.com/b/kMxPr" target="_blank" rel="noopener">Acheter</a></div>
+        </div>
+        <template class="qv-data">
+          <p class="qv__tag">Le plus complet</p>
+          <h3 class="qv__title" id="qv-title">Pack Mental Complet</h3>
+          <p class="qv__price">49 €<s>57 €</s></p>
+          <p class="qv__lead">L&#x27;ebook, les routines et le workbook de préparation mentale réunis.</p>
+          <p class="qv__k">Ce qu'il y a dedans</p>
+          <ul class="qv__list"><li>L&#x27;ebook « Reprogrammer son mental »</li><li>Le guide « Routines simples pour un mental solide »</li><li>Le « Workbook : Clarté et objectifs »</li><li>8 € d&#x27;économie par rapport aux 3 achetés séparément</li></ul>
+          <p class="qv__fmt">3 fichiers PDF · téléchargement après paiement sécurisé sur Payhip</p>
+          <a class="btn btn--yellow qv__buy" href="https://payhip.com/b/kMxPr" target="_blank" rel="noopener">Acheter · 49 €</a>
+          
+        </template>
+      </article>
+      <article class="shelf__item" data-cat="mental" data-product="reprogrammer">
+        <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Reprogrammer son mental">
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/reprogrammer-son-mental.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+        </button>
+        <div class="shelf__meta">
+          <p class="shelf__tag">Ebook</p>
+          <h3 class="shelf__title">Reprogrammer son mental</h3>
+          <p class="shelf__short">Un guide de préparation mentale.</p>
+          <div class="shelf__foot"><span class="shelf__price">21 €</span><a class="btn btn--yellow btn--sm" href="https://payhip.com/b/ONoV7" target="_blank" rel="noopener">Acheter</a></div>
+        </div>
+        <template class="qv-data">
+          <p class="qv__tag">Ebook</p>
+          <h3 class="qv__title" id="qv-title">Reprogrammer son mental</h3>
+          <p class="qv__price">21 €</p>
+          <p class="qv__lead">Un guide de préparation mentale.</p>
+          <p class="qv__k">Ce qu'il y a dedans</p>
+          <ul class="qv__list"><li>Un guide de préparation mentale</li><li>Inclus dans le Pack Mental Complet</li></ul>
+          <p class="qv__fmt">PDF · téléchargement après paiement sécurisé sur Payhip</p>
+          <a class="btn btn--yellow qv__buy" href="https://payhip.com/b/ONoV7" target="_blank" rel="noopener">Acheter · 21 €</a>
+          <p class="qv__x"><span>Économise 8 €</span> <button type="button" class="link qv__jump" data-jump="pack">Le Pack complet : 49 € les 3</button></p>
+        </template>
+      </article>
+      <article class="shelf__item" data-cat="mental" data-product="routines">
+        <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Routines pour un mental solide">
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/routines-mental-solide.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+        </button>
+        <div class="shelf__meta">
+          <p class="shelf__tag">Guide</p>
+          <h3 class="shelf__title">Routines pour un mental solide</h3>
+          <p class="shelf__short">Un mental clair, une action constante.</p>
+          <div class="shelf__foot"><span class="shelf__price">17 €</span><a class="btn btn--yellow btn--sm" href="https://payhip.com/b/brq4L" target="_blank" rel="noopener">Acheter</a></div>
+        </div>
+        <template class="qv-data">
+          <p class="qv__tag">Guide</p>
+          <h3 class="qv__title" id="qv-title">Routines pour un mental solide</h3>
+          <p class="qv__price">17 €</p>
+          <p class="qv__lead">Un mental clair, une action constante.</p>
+          <p class="qv__k">Ce qu'il y a dedans</p>
+          <ul class="qv__list"><li>Des routines simples pour un mental solide</li><li>Inclus dans le Pack Mental Complet</li></ul>
+          <p class="qv__fmt">PDF · téléchargement après paiement sécurisé sur Payhip</p>
+          <a class="btn btn--yellow qv__buy" href="https://payhip.com/b/brq4L" target="_blank" rel="noopener">Acheter · 17 €</a>
+          <p class="qv__x"><span>Économise 8 €</span> <button type="button" class="link qv__jump" data-jump="pack">Le Pack complet : 49 € les 3</button></p>
+        </template>
+      </article>
+      <article class="shelf__item" data-cat="mental" data-product="workbook">
+        <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Workbook : Clarté et objectifs">
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/workbook-clarte-objectifs.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+        </button>
+        <div class="shelf__meta">
+          <p class="shelf__tag">Workbook</p>
+          <h3 class="shelf__title">Workbook : Clarté et objectifs</h3>
+          <p class="shelf__short">Le cahier d&#x27;exercices en 7 parties.</p>
+          <div class="shelf__foot"><span class="shelf__price">19 €</span><a class="btn btn--yellow btn--sm" href="https://payhip.com/b/M6Kob" target="_blank" rel="noopener">Acheter</a></div>
+        </div>
+        <template class="qv-data">
+          <p class="qv__tag">Workbook</p>
+          <h3 class="qv__title" id="qv-title">Workbook : Clarté et objectifs</h3>
+          <p class="qv__price">19 €</p>
+          <p class="qv__lead">Le cahier d&#x27;exercices en 7 parties.</p>
+          <p class="qv__k">Ce qu'il y a dedans</p>
+          <ul class="qv__list"><li>Un cahier d&#x27;exercices en 7 parties</li><li>Inclus dans le Pack Mental Complet</li></ul>
+          <p class="qv__fmt">PDF · téléchargement après paiement sécurisé sur Payhip</p>
+          <a class="btn btn--yellow qv__buy" href="https://payhip.com/b/M6Kob" target="_blank" rel="noopener">Acheter · 19 €</a>
+          <p class="qv__x"><span>Économise 8 €</span> <button type="button" class="link qv__jump" data-jump="pack">Le Pack complet : 49 € les 3</button></p>
+        </template>
+      </article>
     </div>
   </div>
 </section>
+
+<dialog class="qv" id="quickview" aria-labelledby="qv-title">
+  <button type="button" class="qv__close" aria-label="Fermer">×</button>
+  <span class="qv__grab" aria-hidden="true"></span>
+  <div class="qv__in">
+    <div class="qv__media"><span class="book book--big"><span class="book__cover"><img alt="" width="600" height="800"></span></span></div>
+    <div class="qv__body"></div>
+  </div>
+</dialog>
 
 <!-- ===== APPLI ===== -->
 <section class="chapter chapter--dark" id="appli" aria-labelledby="appli-titre">

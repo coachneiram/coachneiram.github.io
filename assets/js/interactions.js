@@ -97,7 +97,7 @@
   }
 
   /* ---------- 3. Carrousels ---------- */
-  doc.querySelectorAll(".quotes, .reel").forEach(function (rail) {
+  doc.querySelectorAll(".quotes, .reel, .shelf").forEach(function (rail) {
     var wrap = el("div", "railnav");
     var prev = el("button", "railnav__btn", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>');
     var next = el("button", "railnav__btn", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');
@@ -205,6 +205,101 @@
     });
   });
 
+  /* ---------- 6. Boutique : filtres, effet « coverflow », aperçu ---------- */
+  var shelf = doc.querySelector("[data-shelf]");
+  if (shelf) {
+    var items = Array.prototype.slice.call(shelf.querySelectorAll(".shelf__item"));
+    // Effet coverflow : chaque livre s'oriente selon sa distance au centre
+    var cf = 0;
+    function flow() {
+      cf = 0;
+      var r = shelf.getBoundingClientRect(), mid = r.left + r.width / 2;
+      items.forEach(function (it) {
+        if (it.hidden) return;
+        var b = it.getBoundingClientRect();
+        var d = (b.left + b.width / 2 - mid) / b.width; // en largeurs de livre
+        var ry = Math.max(-34, Math.min(34, -d * 20)) - 8;
+        it.style.setProperty("--cry", ry.toFixed(1) + "deg");
+        it.style.setProperty("--csc", (1 - Math.min(Math.abs(d), 2) * 0.05).toFixed(3));
+        it.classList.toggle("is-center", Math.abs(d) < 0.5);
+      });
+    }
+    shelf.addEventListener("scroll", function () { if (!cf) cf = requestAnimationFrame(flow); }, { passive: true });
+    window.addEventListener("resize", flow);
+    // Sur grand écran, on ouvre l'étagère centrée sur le 3e livre : elle est pleine des deux côtés
+    function centerOn(i) {
+      var vis = items.filter(function (it) { return !it.hidden; });
+      var it = vis[Math.min(i, vis.length - 1)]; if (!it) return;
+      shelf.scrollLeft = it.offsetLeft + it.offsetWidth / 2 - shelf.clientWidth / 2;
+    }
+    if (window.innerWidth >= 900) centerOn(2);
+    flow();
+    // Filtres
+    var chips = doc.querySelectorAll(".shelf-filters .chip");
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        var f = c.getAttribute("data-filter");
+        chips.forEach(function (o) { o.setAttribute("aria-pressed", o === c ? "true" : "false"); });
+        items.forEach(function (it) { it.hidden = !(f === "all" || it.getAttribute("data-cat") === f); });
+        if (window.innerWidth >= 900) centerOn(1); else shelf.scrollTo({ left: 0, behavior: "auto" });
+        requestAnimationFrame(function () { flow(); shelf.dispatchEvent(new Event("scroll")); });
+      });
+    });
+    // Aperçu
+    var qv = doc.getElementById("quickview");
+    if (qv && typeof qv.showModal === "function") {
+      var qvBody = qv.querySelector(".qv__body"), qvImg = qv.querySelector(".qv__media img"), qvBook = qv.querySelector(".book--big"), opener = null;
+      function fill(it) {
+        var tpl = it.querySelector("template.qv-data");
+        qvBody.innerHTML = "";
+        qvBody.appendChild(tpl.content.cloneNode(true));
+        var src = it.querySelector(".book__cover img");
+        qvImg.src = src.currentSrc || src.src;
+        qvImg.alt = "Couverture : " + it.querySelector(".shelf__title").textContent;
+        var jump = qvBody.querySelector("[data-jump]");
+        if (jump) jump.addEventListener("click", function () {
+          var target = shelf.querySelector('[data-product="' + jump.getAttribute("data-jump") + '"]');
+          if (target) { fill(target); qv.querySelector(".qv__in").scrollTop = 0; }
+        });
+        qvBody.querySelectorAll('a[href^="#"]').forEach(function (a) { a.addEventListener("click", function () { qv.close(); }); });
+      }
+      items.forEach(function (it) {
+        it.querySelector(".shelf__open").addEventListener("click", function () {
+          opener = this; fill(it);
+          qv.showModal();
+          doc.documentElement.classList.add("lb-open");
+          if (window.__lenis) window.__lenis.stop();
+          qv.querySelector(".qv__close").focus({ focusVisible: false });
+        });
+      });
+      qv.addEventListener("close", function () {
+        doc.documentElement.classList.remove("lb-open");
+        if (window.__lenis) window.__lenis.start();
+        qv.style.transform = "";
+        if (opener) opener.focus({ focusVisible: false });
+      });
+      qv.querySelector(".qv__close").addEventListener("click", function () { qv.close(); });
+      qv.addEventListener("click", function (e) { if (e.target === qv) qv.close(); }); // clic sur le fond
+      // Le grand livre suit la souris (PC)
+      if (fine) qv.querySelector(".qv__media").addEventListener("pointermove", function (e) {
+        var r = this.getBoundingClientRect();
+        qvBook.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 40 - 10).toFixed(1) + "deg");
+        qvBook.style.setProperty("--rx", (-((e.clientY - r.top) / r.height - 0.5) * 16).toFixed(1) + "deg");
+      });
+      // Glisser vers le bas pour fermer (téléphone)
+      var sy = 0, dy = 0, inner = qv.querySelector(".qv__in");
+      qv.addEventListener("touchstart", function (e) { sy = e.touches[0].clientY; dy = 0; }, { passive: true });
+      qv.addEventListener("touchmove", function (e) {
+        dy = e.touches[0].clientY - sy;
+        if (inner.scrollTop <= 0 && dy > 0 && window.innerWidth < 760) qv.style.transform = "translateY(" + dy + "px)";
+      }, { passive: true });
+      qv.addEventListener("touchend", function () {
+        if (inner.scrollTop <= 0 && dy > 110 && window.innerWidth < 760) qv.close();
+        else qv.style.transform = "";
+      });
+    }
+  }
+
   /* ---------- 5. Curseur personnalisé (PC) ---------- */
   if (fine && !reduce) {
     var cur = el("div", "cursor"); cur.setAttribute("aria-hidden", "true");
@@ -224,7 +319,8 @@
       var txt = "";
       if (t && t.closest("[data-m3d]")) txt = "Tourner";
       else if (t && t.closest(".zoomable")) txt = "Voir";
-      else if (t && t.closest(".quotes, .reel")) txt = "Glisser";
+      else if (t && t.closest(".shelf__open")) txt = "Aperçu";
+      else if (t && t.closest(".quotes, .reel, .shelf")) txt = "Glisser";
       label.textContent = txt;
       cur.classList.toggle("is-label", !!txt);
       cur.classList.toggle("is-link", !txt && !!(t && t.closest("a, button, label, select, input, textarea, summary, [role=tab]")));
