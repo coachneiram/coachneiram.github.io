@@ -30,8 +30,8 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero/hero-1280.webp" imagesrcset="assets/img/hero/hero-828.webp 828w, assets/img/hero/hero-1280.webp 1280w, assets/img/hero/hero-1920.webp 1920w" imagesizes="(max-aspect-ratio: 16/9) 178vh, 100vw" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/apple.css">
-<link rel="stylesheet" href="assets/css/plateforme.css">
+<link rel="preload" href="assets/fonts/inter/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.min.css">
 <script>document.documentElement.classList.add('js');</script>
 <!-- Mesure d'audience : Google Analytics n'est chargé qu'après accord explicite (assets/js/consent.js). -->
 <script type="application/ld+json">
@@ -301,7 +301,7 @@
         <h1 class="hero__title" id="hero-titre">
           <span class="hero__where">Coach sportif à Clermont-Ferrand et en ligne</span>
           <span data-hero-l1>Entraîne-toi avec méthode.</span>
-          <span class="hero__l2" data-hero-l2>Progresse pour de bon.</span>
+          <span class="hero__l2" data-hero-l2>Progresse sans te blesser.</span>
         </h1>
         <p class="hero__sub">Un coach diplômé, un programme écrit pour toi, une communauté qui avance avec toi. Tu sais quoi faire, et pourquoi.</p>
         <div class="actions">
@@ -418,7 +418,7 @@
           <button class="sc-tab" role="tab" id="esp-t1" aria-controls="esp-p1" aria-selected="false"><span class="sc-tab__n">02</span><span class="sc-tab__t">Ton coach, en direct.</span><span class="sc-tab__d"><span>Une question, une douleur, un créneau à décaler ? Tu m'écris en privé. Pour la technique, tu envoies ta vidéo et je te corrige sous 24 à 48 h.</span></span><span class="sc-tab__bar"><i></i></span></button>
           <button class="sc-tab" role="tab" id="esp-t2" aria-controls="esp-p2" aria-selected="false"><span class="sc-tab__n">03</span><span class="sc-tab__t">Tes progrès, en chiffres.</span><span class="sc-tab__d"><span>Poids, tour de taille, énergie, régularité des séances : tout se met à jour à chaque bilan. Tu vois le chemin parcouru, même les semaines où le miroir ne dit rien.</span></span><span class="sc-tab__bar"><i></i></span></button>
           <button class="sc-tab" role="tab" id="esp-t3" aria-controls="esp-p3" aria-selected="false"><span class="sc-tab__n">04</span><span class="sc-tab__t">Des modules pour comprendre.</span><span class="sc-tab__d"><span>Entraînement, nutrition, récupération, habitudes. Des leçons courtes, à ton rythme. À la fin, tu sais t'entraîner seul.</span></span><span class="sc-tab__bar"><i></i></span></button>
-          <button class="sc-tab" role="tab" id="esp-t4" aria-controls="esp-p4" aria-selected="false"><span class="sc-tab__n">05</span><span class="sc-tab__t">Une communauté qui pousse.</span><span class="sc-tab__d"><span>Records, victoires, séances à plusieurs à Fitness Park. Le groupe te porte les jours sans motivation.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" role="tab" id="esp-t4" aria-controls="esp-p4" aria-selected="false"><span class="sc-tab__n">05</span><span class="sc-tab__t">Une communauté de membres.</span><span class="sc-tab__d"><span>Records, victoires, séances à plusieurs à Fitness Park. Le groupe te porte les jours sans motivation.</span></span><span class="sc-tab__bar"><i></i></span></button>
         </div>
       </div>
       <div class="showcase__device">
@@ -440,7 +440,7 @@
         <div class="sc-tabs" role="tablist" aria-label="Ton appli de suivi">
           <button class="sc-tab" role="tab" id="app-t0" aria-controls="app-p0" aria-selected="true"><span class="sc-tab__n">01</span><span class="sc-tab__t">Ta journée en un coup d'œil.</span><span class="sc-tab__d"><span>Un score qui résume nutrition, hydratation, pas, sommeil et entraînement. Tu sais ce qui reste à faire avant ce soir.</span></span><span class="sc-tab__bar"><i></i></span></button>
           <button class="sc-tab" role="tab" id="app-t1" aria-controls="app-p1" aria-selected="false"><span class="sc-tab__n">02</span><span class="sc-tab__t">Tes séances dans la poche.</span><span class="sc-tab__d"><span>Ton programme, tes créneaux, et un plan B quand la semaine déraille : séances sans matériel de 15, 30 ou 45 minutes.</span></span><span class="sc-tab__bar"><i></i></span></button>
-          <button class="sc-tab" role="tab" id="app-t2" aria-controls="app-p2" aria-selected="false"><span class="sc-tab__n">03</span><span class="sc-tab__t">Sommeil et stress, enfin suivis.</span><span class="sc-tab__d"><span>Tes nuits, ta qualité de sommeil, ton niveau de stress. Et des conseils concrets quand ça coince.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" role="tab" id="app-t2" aria-controls="app-p2" aria-selected="false"><span class="sc-tab__n">03</span><span class="sc-tab__t">Ton sommeil et ton stress, notés chaque jour.</span><span class="sc-tab__d"><span>Tes nuits, ta qualité de sommeil, ton niveau de stress. Et des conseils concrets quand ça coince.</span></span><span class="sc-tab__bar"><i></i></span></button>
           <button class="sc-tab" role="tab" id="app-t3" aria-controls="app-p3" aria-selected="false"><span class="sc-tab__n">04</span><span class="sc-tab__t">Ton bilan de la semaine, tout seul.</span><span class="sc-tab__d"><span>Séances, poids, calories, pas, hydratation : ton bilan se prépare automatiquement. Tu l'envoies, je l'analyse et j'ajuste.</span></span><span class="sc-tab__bar"><i></i></span></button>
         </div>
       </div>
@@ -504,7 +504,7 @@
   <span id="services" aria-hidden="true"></span>
   <div class="wrap">
     <header class="head">
-      <p class="kicker">Coaching premium</p>
+      <p class="kicker">Tarifs du coaching à Clermont-Ferrand et en ligne</p>
       <h2 class="h2" id="formules-titre">Choisis ton<br>accompagnement.</h2>
       <p class="lead">En salle à Clermont-Ferrand ou en ligne partout en France. Chaque suivi inclut la plateforme Coach Neiram, sa communauté et mon application de suivi. Des prix affichés.</p>
     </header>
@@ -521,7 +521,6 @@
           <li>Programme en autonomie entre les séances</li>
           <li>Recommandations alimentaires adaptées à ton objectif</li>
           <li>Préparation compétition incluse</li>
-          <li><strong>Plateforme, communauté et appli de suivi incluses</strong></li>
         </ul>
         <table class="rates" aria-label="Tarifs du Suivi Hebdomadaire selon l'engagement">
           <tr><td>Engagement 3 mois</td><td>280 € / mois</td></tr>
@@ -539,7 +538,6 @@
           <li>1 séance individuelle par mois : bilan, technique, ajustements</li>
           <li>Programme en autonomie</li>
           <li>Recommandations alimentaires adaptées à ton objectif</li>
-          <li><strong>Plateforme, communauté et appli de suivi incluses</strong></li>
         </ul>
         <p class="plan__price">210 € <small>par mois</small></p>
         <a class="btn btn--line" href="#contact" data-formule="Suivi Mensuel — autonomie" data-format="En salle">Demander le Suivi Mensuel</a>
@@ -559,10 +557,9 @@
             <li>Recommandations alimentaires adaptées à ton objectif</li>
             <li>Correction technique par vidéo, retour sous 48 h</li>
             <li>Visio chaque semaine si besoin</li>
-            <li><strong>Plateforme, communauté et appli de suivi incluses</strong></li>
           </ul>
           <p class="plan__price">150 € <small>par mois</small></p>
-          <a class="btn btn--line" href="#contact" data-format="En ligne">Demander le coaching en ligne</a>
+          <a class="btn btn--line" href="#contact" data-format="En ligne">Demander ce suivi</a>
         </article>
         <article class="plan" id="f-feuvert" style="background:var(--mist)">
           <p class="plan__tag">En petit groupe · Nouveau</p>
@@ -574,7 +571,7 @@
             <li>Corrections vidéo de ton coach, en privé</li>
             <li>4 missions à réaliser dans ta salle</li>
             <li>Première cohorte le lundi 18 janvier 2027</li>
-            <li><strong>Plateforme, communauté privée et appli incluses</strong></li>
+            <li>Plateforme, communauté privée et appli incluses</li>
           </ul>
           <p class="plan__price">59 € <small>le cycle de 6 semaines. Ouverture à partir de 8 inscrits. <a class="link" href="cgv-feu-vert.html">CGV Feu Vert</a></small></p>
           <a class="btn btn--line" href="feu-vert.html">Découvrir Feu Vert</a>
@@ -603,7 +600,7 @@
 <section class="chapter chapter--mist" id="avis" aria-labelledby="avis-titre">
   <div class="wrap">
     <header class="head">
-      <h2 class="h2" id="avis-titre">51 avis. 5,0★.</h2>
+      <h2 class="h2" id="avis-titre">51 avis Google. 5,0★.</h2>
       <p class="lead">Ce que disent les personnes que j'accompagne.</p>
       <a class="link" href="https://www.google.com/maps/place/Marien+PELISSIER/@45.7803271,3.1253612,17z" target="_blank" rel="noopener">Lire tous les avis sur Google</a>
     </header>
@@ -680,7 +677,6 @@
       <p>Je monte aussi sur le plateau. En force athlétique, catégorie Open −74 kg : 170 kg au squat, 117,5 kg au développé couché, 220 kg au soulevé de terre. Je connais la barre chargée et le silence avant le signal.</p>
       <div class="facts">
         <div><strong>507,5 kg</strong><span>total en compétition</span></div>
-        <div><strong>5,0★</strong><span>51 avis Google</span></div>
       </div>
       <ul class="chips" aria-label="Spécialités">
         <li>Prise de masse</li><li>Perte de poids</li><li>Renforcement musculaire</li><li>Remise en forme</li><li>Préparation physique</li><li>Recommandations alimentaires</li><li>Préparation mentale</li><li>Pilates</li>
@@ -930,18 +926,18 @@
 </section>
 
 <!-- ===== PARRAINAGE ===== -->
-<section class="chapter chapter--dark chapter--tight" id="parrainage" aria-labelledby="parrainage-titre">
+<section class="chapter chapter--mist chapter--tight" id="parrainage" aria-labelledby="parrainage-titre">
   <div class="wrap">
     <header class="head">
-      <h2 class="h2" id="parrainage-titre">Tu recommandes.<br>Tu es récompensé.</h2>
-      <p class="lead">Quand une personne que tu recommandes signe un coaching, ton mois suivant baisse.</p>
+      <h2 class="h2" id="parrainage-titre">Recommande-moi,<br>ton mois suivant baisse.</h2>
+      <p class="lead">Ça marche dès qu'une personne que tu recommandes signe un coaching.</p>
     </header>
     <div class="refer">
       <div><em>Suivi Hebdomadaire</em><strong>1 séance</strong><span>Le prix d'une séance de ta formule, déduit de ton mois suivant.</span></div>
       <div><em>Suivi Mensuel</em><strong>55 €</strong><span>Déduits de ton mois suivant.</span></div>
       <div><em>Coaching en ligne</em><strong>−25 %</strong><span>Sur ton mois suivant.</span></div>
     </div>
-    <p class="note" style="color:var(--steel-dark)">Indique le prénom de la personne qui t'a recommandé dans le formulaire, ou préviens-moi directement.</p>
+    <p class="note" style="color:var(--steel)">Indique le prénom de la personne qui t'a recommandé dans le formulaire, ou préviens-moi directement.</p>
   </div>
 </section>
 
@@ -1028,7 +1024,7 @@
   <img src="assets/img/hero/finale.jpg" alt="" width="1717" height="966" loading="lazy" decoding="async">
   <div class="wrap">
     <h2 class="h2" id="final-titre">Prêt à commencer ?</h2>
-    <p class="lead">Ton objectif mérite un plan.<br>Ton plan mérite un accompagnement premium.</p>
+    <p class="lead">20 minutes au téléphone ou en visio, offertes et sans engagement. Je te réponds sous 48 h.</p>
     <div class="actions">
       <a class="btn btn--yellow" href="#contact">Réserver mon appel offert</a>
       <a class="btn btn--line" href="tel:+33675359069">Appeler le 06 75 35 90 69</a>
@@ -1085,9 +1081,9 @@
 <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/vendor/lenis.min.js" defer></script>
 <script src="assets/js/consent.js" defer></script>
-<script src="assets/js/apple.js" defer></script>
-<script src="assets/js/plateforme.js" defer></script>
-<script src="assets/js/motion3d.js" defer></script>
-<script src="assets/js/interactions.js" defer></script>
+<script src="assets/js/apple.min.js" defer></script>
+<script src="assets/js/plateforme.min.js" defer></script>
+<script src="assets/js/motion3d.min.js" defer></script>
+<script src="assets/js/interactions.min.js" defer></script>
 </body>
 </html>

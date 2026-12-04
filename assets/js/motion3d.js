@@ -84,9 +84,13 @@
       } });
     });
 
+    // Sur téléphone, aucune animation liée au défilement image par image (fluidité) :
+    // l'éventail est déjà ouvert en CSS, les écrans et photos restent fixes.
+    var mobile = window.matchMedia("(max-width: 899px)").matches;
+
     // Éventail de téléphones : empilés, puis ils s'ouvrent en 3D
     var deck = doc.querySelector("[data-deck]");
-    if (deck) {
+    if (deck && !mobile) {
       var L = deck.querySelector('[data-deck-card="l"]'), C = deck.querySelector('[data-deck-card="c"]'), R = deck.querySelector('[data-deck-card="r"]');
       var small = window.innerWidth < 600;
       var tl = gsap.timeline({ scrollTrigger: { trigger: deck, start: "top 85%", end: "center 45%", scrub: 0.8 } });
@@ -108,7 +112,7 @@
     }
 
     // Téléphones des vitrines : bascule 3D à l'entrée
-    doc.querySelectorAll(".showcase__device").forEach(function (d) {
+    if (!mobile) doc.querySelectorAll(".showcase__device").forEach(function (d) {
       gsap.fromTo(d, { rotateX: 24, y: 80, opacity: 0.2 }, {
         rotateX: 0, y: 0, opacity: 1, ease: "none",
         scrollTrigger: { trigger: d, start: "top 95%", end: "top 45%", scrub: 0.6 }
@@ -117,13 +121,13 @@
 
     // Écran d'ordinateur : il se redresse comme un capot qu'on ouvre
     var br = doc.querySelector("[data-tilt-in]");
-    if (br) gsap.fromTo(br, { rotateX: 34, scale: 0.9, y: 40 }, {
+    if (br && !mobile) gsap.fromTo(br, { rotateX: 34, scale: 0.9, y: 40 }, {
       rotateX: 0, scale: 1, y: 0, ease: "none",
       scrollTrigger: { trigger: br, start: "top 95%", end: "top 40%", scrub: 0.6 }
     });
 
     // Résultats et galerie : légère parallaxe
-    doc.querySelectorAll(".result img, .gallery img, .about__photo img").forEach(function (img) {
+    if (!mobile) doc.querySelectorAll(".result img, .gallery img, .about__photo img").forEach(function (img) {
       gsap.fromTo(img, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none",
         scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } });
     });

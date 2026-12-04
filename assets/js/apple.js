@@ -112,15 +112,15 @@
       var l2 = stage.querySelector("[data-hero-l2]");
       var inset = window.innerWidth < 700 ? 4 : 7;
 
-      gsap.from(".hero__copy > *", { y: 28, opacity: 0, duration: 1.1, ease: "power3.out", stagger: 0.09, delay: 0.1 });
+      // Texte visible dès le premier affichage (pas d'opacité à 0 : le contenu principal s'affiche tout de suite)
+      /* L'entrée du texte est faite en CSS (immédiate, sans attendre le chargement des scripts) */
 
       var tl = gsap.timeline({
         scrollTrigger: { trigger: stage, start: "top top", end: "bottom bottom", scrub: 0.6 }
       });
       tl.to(frame, { clipPath: "inset(" + inset + "% " + inset + "% " + inset + "% " + inset + "% round 32px)", ease: "none" }, 0)
         .to(img, { scale: 1, ease: "none" }, 0)
-        .to(l2, { opacity: 1, ease: "none", duration: 0.5 }, 0)
-        .to(".hero__hint", { opacity: 0, duration: 0.15 }, 0);
+                .to(".hero__hint", { opacity: 0, duration: 0.15 }, 0);
     }
 
     /* Méthode : l'étape au centre de l'écran s'allume (bureau) */
