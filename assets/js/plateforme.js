@@ -93,7 +93,7 @@
       hebdo: { k: "Ta formule", name: "Suivi Hebdomadaire", price: "Dès 220 € / mois", desc: "Une séance par semaine avec moi à Fitness Park Le Brezet, ton programme entre les séances, tes recommandations alimentaires. Plateforme, communauté et appli de suivi incluses.", href: "#f-hebdo", format: "En salle", formule: "Suivi Hebdomadaire — intensif" },
       mensuel: { k: "Ta formule", name: "Suivi Mensuel", price: "210 € / mois, sans engagement", desc: "Une séance par mois pour faire le bilan, corriger ta technique et ajuster ton programme. Tu t'entraînes seul le reste du temps, avec la plateforme et l'appli de suivi.", href: "#f-mensuel", format: "En salle", formule: "Suivi Mensuel — autonomie" },
       ligne: { k: "Ta formule", name: "Coaching en ligne", price: "150 € / mois", desc: "Programme personnalisé, corrections vidéo sous 24 à 48 h, visio chaque semaine si besoin. La même méthode qu'en salle, où que tu sois. Plateforme et appli incluses.", href: "#f-ligne", format: "En ligne", formule: "" },
-      feuvert: { k: "Pour démarrer", name: "Feu Vert", price: "59 € le cycle de 6 semaines", desc: "Les 8 gestes de base appris un par un, en petit groupe, avec mes corrections vidéo en privé. Première cohorte le lundi 18 janvier 2027.", href: "feu-vert.html", format: "Feu Vert (débutants, en groupe, en ligne)", formule: "" }
+      feuvert: { k: "Pour démarrer", name: "Feu Vert", price: "59 € le cycle de 6 semaines", desc: "Les 8 gestes de base appris un par un, en petit groupe, avec mes corrections vidéo en privé. Première cohorte le lundi 18 janvier 2027. Plateforme, communauté privée et appli incluses.", href: "feu-vert.html", format: "Feu Vert (débutants, en groupe, en ligne)", formule: "" }
     };
     function val(name) { var c = quiz.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : ""; }
     function go(n) {
@@ -116,7 +116,8 @@
         '<p class="result-card__price">' + o.price + "</p>" +
         "<p>" + o.desc + "</p>" +
         '<div class="actions"><a class="btn btn--yellow" href="#contact" data-pick>Je demande cette formule</a>' +
-        '<a class="btn btn--line" href="' + o.href + '">Voir le détail</a></div></div>' +
+        '<a class="btn btn--line" href="' + o.href + '">Voir le détail</a></div>' +
+        '<p class="result-card__note">On commence par un appel découverte offert de 20 min, sans engagement.</p></div>' +
         '<button type="button" class="quiz__restart">Recommencer</button>';
       result.querySelector("[data-pick]").addEventListener("click", function () {
         var f = doc.getElementById("format"), fo = doc.getElementById("formule"), ob = doc.getElementById("objectif");
