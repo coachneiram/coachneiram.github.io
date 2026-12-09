@@ -58,6 +58,26 @@
   },
   {"@type": "City", "name": "Châtel-Guyon"}
  ],
+ "address": {
+  "@type": "PostalAddress",
+  "addressLocality": "Clermont-Ferrand",
+  "addressRegion": "Auvergne-Rhône-Alpes",
+  "addressCountry": "FR"
+ },
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Friday"],
+   "opens": "09:00",
+   "closes": "20:30"
+  },
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": "Saturday",
+   "opens": "09:00",
+   "closes": "17:00"
+  }
+ ],
  "logo": "https://coachneiram.github.io/assets/img/favicon.svg",
  "sameAs": [
   "https://instagram.com/coachneiram",
@@ -287,7 +307,7 @@
           <a class="btn btn--line" href="#plateforme">Voir la plateforme</a>
         </div>
         <ul class="hero__trust" aria-label="En bref">
-          <li>5,0★ sur 51 avis Google</li>
+          <li>5,0★ sur Google</li>
           <li>Coach diplômé, 5 ans d'expérience</li>
           <li>Appel découverte offert</li>
         </ul>
@@ -301,7 +321,7 @@
 <section class="chapter chapter--dark chapter--tight" aria-label="Chiffres clés">
   <div class="wrap">
     <ul class="proof">
-      <li><p class="proof__v">5,0★</p><p class="proof__l">51 avis Google</p></li>
+      <li><p class="proof__v">5,0★</p><p class="proof__l">avis Google</p></li>
       <li><p class="proof__v">5 ans</p><p class="proof__l">de coaching indépendant</p></li>
       <li><p class="proof__v">≈ 100</p><p class="proof__l">personnes accompagnées</p></li>
       <li><p class="proof__v">507,5 kg</p><p class="proof__l">mon total en force athlétique</p></li>
@@ -592,7 +612,7 @@
 <section class="chapter chapter--mist" id="avis" aria-labelledby="avis-titre">
   <div class="wrap">
     <header class="head">
-      <h2 class="h2" id="avis-titre">51 avis Google. 5,0★.</h2>
+      <h2 class="h2" id="avis-titre">5,0★ sur Google.</h2>
       <p class="lead">Ce que disent les personnes que j'accompagne.</p>
       <a class="link" href="https://www.google.com/maps/place/Marien+PELISSIER/@45.7803271,3.1253612,17z" target="_blank" rel="noopener">Lire tous les avis sur Google</a>
     </header>
@@ -707,7 +727,7 @@
     <div class="shelf" tabindex="0" role="region" aria-label="Programmes à télécharger, défilement horizontal" data-shelf>
       <article class="shelf__item" data-cat="entrainement" data-product="debutant">
         <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Programme Débutant">
-          <span class="book"><span class="book__cover"><img src="assets/img/boutique/programme-debutant.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/programme-debutant.webp" alt="Couverture du Programme Débutant — 3 séances par semaine en salle, fiches d'exercices en vidéo" width="600" height="800" loading="lazy" decoding="async"></span></span>
         </button>
         <div class="shelf__meta">
           <p class="shelf__tag">Le plus vendu pour démarrer</p>
@@ -729,7 +749,7 @@
       </article>
       <article class="shelf__item" data-cat="entrainement" data-product="maison">
         <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Programme Maison">
-          <span class="book"><span class="book__cover"><img src="assets/img/boutique/programme-maison.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/programme-maison.webp" alt="Couverture du Programme Maison — 4 séances par semaine chez toi, sans matériel" width="600" height="800" loading="lazy" decoding="async"></span></span>
         </button>
         <div class="shelf__meta">
           <p class="shelf__tag">Sans matériel</p>
@@ -751,7 +771,7 @@
       </article>
       <article class="shelf__item" data-cat="entrainement" data-product="papa">
         <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : « Papa, tu cours pas vite »">
-          <span class="book"><span class="book__cover"><img src="assets/img/boutique/papa-tu-cours-pas-vite.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/papa-tu-cours-pas-vite.webp" alt="Couverture du guide « Papa, tu cours pas vite » — 6 semaines pour jouer au parc avec tes enfants" width="600" height="800" loading="lazy" decoding="async"></span></span>
         </button>
         <div class="shelf__meta">
           <p class="shelf__tag">Spécial papas</p>
@@ -773,7 +793,7 @@
       </article>
       <article class="shelf__item" data-cat="mental" data-product="pack">
         <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Pack Mental Complet">
-          <span class="book"><span class="book__cover"><img src="assets/img/boutique/pack-mental.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/pack-mental.webp" alt="Couverture du Pack Mental — 3 outils de préparation mentale" width="600" height="800" loading="lazy" decoding="async"></span></span>
         </button>
         <div class="shelf__meta">
           <p class="shelf__tag">Le plus complet</p>
@@ -795,7 +815,7 @@
       </article>
       <article class="shelf__item" data-cat="mental" data-product="reprogrammer">
         <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Reprogrammer son mental">
-          <span class="book"><span class="book__cover"><img src="assets/img/boutique/reprogrammer-son-mental.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/reprogrammer-son-mental.webp" alt="Couverture de l'ebook Reprogrammer son mental pour atteindre ses objectifs" width="600" height="800" loading="lazy" decoding="async"></span></span>
         </button>
         <div class="shelf__meta">
           <p class="shelf__tag">Ebook</p>
@@ -817,7 +837,7 @@
       </article>
       <article class="shelf__item" data-cat="mental" data-product="routines">
         <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Routines pour un mental solide">
-          <span class="book"><span class="book__cover"><img src="assets/img/boutique/routines-mental-solide.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/routines-mental-solide.webp" alt="Couverture de l'ebook Routines simples pour un mental solide" width="600" height="800" loading="lazy" decoding="async"></span></span>
         </button>
         <div class="shelf__meta">
           <p class="shelf__tag">Guide</p>
@@ -839,7 +859,7 @@
       </article>
       <article class="shelf__item" data-cat="mental" data-product="workbook">
         <button type="button" class="shelf__open" aria-haspopup="dialog" aria-label="Aperçu : Workbook : Clarté et objectifs">
-          <span class="book"><span class="book__cover"><img src="assets/img/boutique/workbook-clarte-objectifs.webp" alt="" width="600" height="800" loading="lazy" decoding="async"></span></span>
+          <span class="book"><span class="book__cover"><img src="assets/img/boutique/workbook-clarte-objectifs.webp" alt="Couverture du Workbook Clarté &amp; Objectifs" width="600" height="800" loading="lazy" decoding="async"></span></span>
         </button>
         <div class="shelf__meta">
           <p class="shelf__tag">Workbook</p>
@@ -968,7 +988,7 @@
 
 <!-- ===== FINAL ===== -->
 <section class="final" aria-labelledby="final-titre">
-  <img src="assets/img/hero/finale.jpg" alt="" width="1717" height="966" loading="lazy" decoding="async">
+  <img src="assets/img/hero/finale.jpg" alt="Coach Neiram en séance de coaching à Clermont-Ferrand" width="1717" height="966" loading="lazy" decoding="async">
   <div class="wrap">
     <h2 class="h2" id="final-titre">Ton premier pas : 20 minutes au téléphone.</h2>
     <p class="lead">Tu me dis où tu en es, je te dis par où commencer. Offert, sans engagement, réponse sous 48 h.</p>
