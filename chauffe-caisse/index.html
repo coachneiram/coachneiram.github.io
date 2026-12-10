@@ -118,9 +118,9 @@ input[type=range]{width:100%;accent-color:#1f7a5a;height:28px}
       <p class="small" style="margin:6px 0 0">Valeurs d'exemple : réglez les vôtres. Hypothèses : une relance fait signer 1 devis oublié sur 10, un rappel fait revenir 1 client d'entretien sur 2 à 150&nbsp;€, et l'argent des factures rentre plus tôt, ce qui équivaut à 5 % de leur montant annuel en trésorerie.</p>
     </div>
     <div class="total" aria-live="polite">
-      <span>Laissé sur la table, chaque année (estimation)</span>
+      <span>Chiffre d'affaires et trésorerie en jeu chaque année (estimation)</span>
       <div class="big" id="tot">0&nbsp;€</div>
-      <div id="bars"></div>
+      <div id="bars"></div><p class="small" style="color:#cfe0d9;margin:12px 0 0">Ce total n'est pas un bénéfice : les devis signés sont du chiffre d'affaires, avant vos achats et votre main-d'œuvre, et les factures relancées rentrent plus tôt sans s'ajouter à votre chiffre.</p>
       <a class="btn" href="#questionnaire" style="margin-top:20px;align-self:flex-start">Récupérer cet argent</a>
     </div>
   </form>
@@ -151,10 +151,9 @@ input[type=range]{width:100%;accent-color:#1f7a5a;height:28px}
 
 <style>.offer .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}.price{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 30px 60px -30px rgba(15,46,37,.35)}.price .p{font:800 48px Sora,sans-serif;white-space:nowrap}.price ul{padding-left:0;list-style:none}.price li{padding:6px 0 6px 28px;position:relative}.price li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:9px;border-left:3px solid #1f7a5a;border-bottom:3px solid #1f7a5a;transform:rotate(-45deg)}.guar{display:flex;gap:14px;align-items:flex-start;background:#fff6d9;color:#4a3a00;border-radius:14px;padding:16px;margin-top:18px}@media(max-width:820px){.offer .grid{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="band offer" id="pilote"><div class="wrap grid">
-  <div class="rv"><h2>Le pilote : 3 entreprises, 3 mois, résultat en euros</h2><p style="color:var(--mut)">On démarre avec 3 entreprises seulement, pour régler le service avec elles. Elles paient moitié prix en échange de leurs retours.</p>
-    <div class="guar"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3l11 4v9c0 7-5 12-11 15C11 28 6 23 6 16V7z" fill="#ffcf3a"/><path d="M12 17l4 4 7-8" fill="none" stroke="#0f2e25" stroke-width="3" stroke-linecap="round"/></svg><div><strong>Garantie résultat.</strong> Si le tableau de bord n'affiche pas au moins 490&nbsp;€ récupérés au bout de 3 mois, votre dernier mois est remboursé.</div></div></div>
+  <div class="rv"><h2>Le pilote : 3 entreprises, 3 mois, résultat mesuré en euros</h2><p style="color:var(--mut)">On démarre avec 3 entreprises seulement, pour régler le service avec elles. Elles bénéficient d'un tarif réduit en échange de leurs retours.</p></div>
   <div class="price rv"><span class="small">Tarif pilote, hors taxes</span><div class="p">245&nbsp;€<span style="font-size:18px;font-weight:600"> / mois</span></div><p style="margin:0 0 10px">pendant 3 mois, + 490&nbsp;€ de mise en place au lieu de 1&nbsp;490&nbsp;€</p>
-    <ul><li>Mise en service en 21 jours</li><li>Branché sur vos outils quand ils le permettent</li><li>Vous validez chaque message</li><li>Sans engagement après le pilote</li></ul>
+    <ul><li>Date de mise en service fixée ensemble avant le démarrage</li><li>Branché sur vos outils quand ils le permettent</li><li>Vous validez chaque message</li><li>Sans engagement après le pilote</li></ul>
     <a class="btn" href="#questionnaire">Réserver une des 3 places</a></div>
 </div></section>
 
@@ -162,14 +161,14 @@ input[type=range]{width:100%;accent-color:#1f7a5a;height:28px}
 <section class="band" id="questionnaire" style="background:light-dark(#f1f6f3,#0e231d)"><div class="wrap q rv">
   <h2>Diagnostic gratuit : 5 questions, 2 minutes</h2>
   <form id="qf">
-    <label for="q1">Combien de salariés dans votre entreprise ?</label><select id="q1"><option>1 à 2</option><option selected>3 à 9</option><option>10 à 20</option><option>Plus de 20</option></select>
-    <label for="q2">Ce qui vous coûte le plus aujourd'hui</label><select id="q2"><option>Relancer les devis</option><option>Faire payer les factures</option><option>Rappeler les entretiens</option><option>Répondre au téléphone et aux messages</option></select>
+    <label for="q1">Combien de salariés dans votre entreprise ?</label><select id="q1" required><option value="" selected disabled>Choisir</option><option>1 à 2</option><option>3 à 9</option><option>10 à 20</option><option>Plus de 20</option></select>
+    <label for="q2">Ce qui vous coûte le plus aujourd'hui</label><select id="q2" required><option value="" selected disabled>Choisir</option><option>Relancer les devis</option><option>Faire payer les factures</option><option>Rappeler les entretiens</option><option>Répondre au téléphone et aux messages</option></select>
     <label for="q3">Votre logiciel de devis et factures</label><input id="q3" placeholder="Par exemple : Obat, Batappli, Excel">
-    <label for="q4">Ce que vous paieriez par mois pour récupérer cet argent sans y penser</label><select id="q4"><option>Moins de 150&nbsp;€</option><option>150 à 300&nbsp;€</option><option selected>300 à 500&nbsp;€</option><option>Plus de 500&nbsp;€</option></select>
-    <label for="q5">Une place de pilote vous intéresse ?</label><select id="q5"><option>Oui, appelez-moi</option><option>Peut-être, envoyez-moi les détails</option><option>Non, pas pour l'instant</option></select>
+    <label for="q4">Ce que vous paieriez par mois pour récupérer cet argent sans y penser</label><select id="q4" required><option value="" selected disabled>Choisir</option><option>Moins de 150&nbsp;€</option><option>150 à 300&nbsp;€</option><option>300 à 500&nbsp;€</option><option>Plus de 500&nbsp;€</option></select>
+    <label for="q5">Une place de pilote vous intéresse ?</label><select id="q5" required><option value="" selected disabled>Choisir</option><option>Oui, appelez-moi</option><option>Peut-être, envoyez-moi les détails</option><option>Non, pas pour l'instant</option></select>
     <p style="margin-top:20px"><button class="btn" type="submit">Voir mon récapitulatif</button></p>
   </form>
-  <div id="done" aria-live="polite"><p><strong>Merci.</strong> Copiez ce récapitulatif et répondez avec lui à l'e-mail qui vous a amené ici : nous vous rappelons sous 48&nbsp;h ouvrées.</p><pre id="sum" style="white-space:pre-wrap;font:14px/1.6 Inter,sans-serif"></pre><button type="button" class="btn" id="cp">Copier le récapitulatif</button> <span id="cpm" class="small"></span></div>
+  <div id="done" aria-live="polite"><p><strong>Merci.</strong> Copiez ce récapitulatif et répondez avec lui à l'e-mail qui vous a amené ici : nous vous répondons par e-mail.</p><pre id="sum" style="white-space:pre-wrap;font:14px/1.6 Inter,sans-serif"></pre><button type="button" class="btn" id="cp">Copier le récapitulatif</button> <span id="cpm" class="small"></span></div>
 </div></section>
 
 <footer class="band small" style="border-top:1px solid var(--line);padding-block:28px"><div class="wrap">
@@ -186,7 +185,7 @@ let shown=0,target=0,raf=0;
 function tween(){shown+=(target-shown)*0.12;if(Math.abs(target-shown)<1)shown=target;$('tot').textContent=eur(shown);$('sceneVal').textContent=eur(shown/12);if(shown!==target)raf=requestAnimationFrame(tween)}
 function calc(){
   for(const k in fmt)$(k).previousElementSibling.querySelector('output').textContent=fmt[k](v(k));
-  const parts=[['Devis relancés',v('dv')*12*v('vm')*v('nr')/100*0.10],['Factures plus tôt',v('fr')*12*0.05],['Entretiens rappelés',v('ec')*0.5*150]];
+  const parts=[['Devis signés en plus (CA)',v('dv')*12*v('vm')*v('nr')/100*0.10],['Trésorerie avancée',v('fr')*12*0.05],['Entretiens rappelés',v('ec')*0.5*150]];
   target=parts.reduce((a,p)=>a+p[1],0);const max=Math.max(...parts.map(p=>p[1]),1);
   $('bars').innerHTML=parts.map(p=>'<div class="bar"><span>'+p[0]+'</span><i style="width:'+(p[1]/max*100).toFixed(1)+'%"></i><span>'+eur(p[1])+'</span></div>').join('');
   cancelAnimationFrame(raf);raf=requestAnimationFrame(tween);
