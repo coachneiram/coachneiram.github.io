@@ -82,7 +82,7 @@ h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:19px;font-weight:700}
         <circle cx="516" cy="370" r="30" fill="#cfd8db"/><g class="fan"><path d="M516 344 Q528 360 516 370 Q504 360 516 344Z M542 370 Q526 382 516 370 Q526 358 542 370Z M516 396 Q504 380 516 370 Q528 380 516 396Z M490 370 Q506 358 516 370 Q506 382 490 370Z" fill="#7f8d92"/></g><circle cx="516" cy="370" r="5" fill="#4b5a60"/>
         <rect x="470" y="416" width="14" height="14" fill="#9aa6aa"/><rect x="550" y="416" width="14" height="14" fill="#9aa6aa"/></g>
       <g stroke="#ffcf3a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"><path class="wave" d="M490 310 q8 -8 0 -16 q-8 -8 0 -16"/><path class="wave" d="M516 306 q8 -8 0 -16 q-8 -8 0 -16"/><path class="wave" d="M542 310 q8 -8 0 -16 q-8 -8 0 -16"/></g>
-      <g transform="translate(470 40)"><rect width="150" height="120" rx="14" fill="url(#dash)" stroke="#d6e1dc"/><text x="14" y="26" font-family="Inter,sans-serif" font-size="11" fill="#53635c">Récupéré ce mois-ci</text><text x="14" y="54" font-family="Sora,sans-serif" font-weight="800" font-size="24" fill="#0f2e25" id="sceneVal">0&nbsp;€</text>
+      <g transform="translate(470 40)"><rect width="150" height="120" rx="14" fill="url(#dash)" stroke="#d6e1dc"/><text x="14" y="26" font-family="Inter,sans-serif" font-size="11" fill="#53635c">Exemple : récupéré ce mois-ci</text><text x="14" y="54" font-family="Sora,sans-serif" font-weight="800" font-size="24" fill="#0f2e25" id="sceneVal">0&nbsp;€</text>
         <polyline points="14,104 40,96 62,100 86,84 108,78 136,60" fill="none" stroke="#1f7a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="60" r="5" fill="#ffcf3a" class="kpi"/></g>
       <g font-family="Sora,sans-serif" font-weight="800" font-size="12" text-anchor="middle">
         <g class="coin" style="offset-path:path('M470 330 C 470 250, 560 230, 560 150')"><circle r="12" fill="url(#gold)"/><text y="4" fill="#6b4a00">€</text></g>
@@ -109,13 +109,13 @@ input[type=range]{width:100%;accent-color:#1f7a5a;height:28px}
 <section class="band calcband" id="calcul" style="padding-top:0"><div class="wrap">
   <form class="calc rv" id="calc" aria-label="Calculateur des euros perdus">
     <div>
-      <h2 style="font-size:clamp(24px,2.8vw,34px)">Combien vous perdez, à l'euro près</h2>
+      <h2 style="font-size:clamp(24px,2.8vw,34px)">Combien vous perdez, en 2 minutes</h2>
       <div class="fld"><div class="top"><label for="dv">Devis envoyés par mois</label><output for="dv"></output></div><input id="dv" type="range" min="2" max="80" value="20"></div>
       <div class="fld"><div class="top"><label for="vm">Montant moyen d'un devis</label><output for="vm"></output></div><input id="vm" type="range" min="500" max="18000" step="250" value="4000"></div>
       <div class="fld"><div class="top"><label for="nr">Devis jamais relancés</label><output for="nr"></output></div><input id="nr" type="range" min="0" max="100" value="40"></div>
       <div class="fld"><div class="top"><label for="fr">Factures en retard chaque mois</label><output for="fr"></output></div><input id="fr" type="range" min="0" max="40000" step="500" value="6000"></div>
       <div class="fld"><div class="top"><label for="ec">Clients d'entretien non rappelés par an</label><output for="ec"></output></div><input id="ec" type="range" min="0" max="300" value="60"></div>
-      <p class="small" style="margin:6px 0 0">Valeurs d'exemple : réglez les vôtres. Hypothèses : une relance fait signer 1 devis oublié sur 10, un rappel fait revenir 1 client d'entretien sur 2 à 150&nbsp;€, et l'argent des factures rentre 5 % plus tôt sur l'année.</p>
+      <p class="small" style="margin:6px 0 0">Valeurs d'exemple : réglez les vôtres. Hypothèses : une relance fait signer 1 devis oublié sur 10, un rappel fait revenir 1 client d'entretien sur 2 à 150&nbsp;€, et l'argent des factures rentre plus tôt, ce qui équivaut à 5 % de leur montant annuel en trésorerie.</p>
     </div>
     <div class="total" aria-live="polite">
       <span>Laissé sur la table, chaque année (estimation)</span>
