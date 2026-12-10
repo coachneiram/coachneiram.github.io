@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chauffe-Caisse : pilote chauffagistes</title>
+<meta name="claude:search" content="Page de vente premium de Chauffe-Caisse, un pilote pour entreprises de plomberie, chauffage et climatisation. Une scène illustrée animée montre une maison avec pompe à chaleur et des euros qui reviennent vers un tableau de bord ; un calculateur estime l'argent perdu en devis non relancés, factures en retard et entretiens oubliés ; offre pilote, garantie et questionnaire. Vert chantier profond, jaune signalisation, cuivre.">
+<style>
+/* VOICE: artisan à artisan, chiffré, sobre, assuré. Aucun mot « IA » en vitrine.
+   IDEA: la fiche d'intervention qui fait le total ; l'argent revient au dépôt.
+   PICTURE: maison en coupe avec pompe à chaleur, tuyaux cuivre, euros qui remontent vers un tableau de bord animé.
+   COLOUR and TYPE: vert chantier #0f2e25, jaune signal #ffcf3a, cuivre #c8794a, blanc ; Sora 700/800 + Inter.
+   LAYOUT: héros plein cadre (titre + scène), bandeau calculateur, 4 assistants, tableau de bord, pilote, questionnaire. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfb,#0b1c17);--ink:light-dark(#13201b,#edf3f0);--deep:#0f2e25;--deep2:#163d31;--sig:#ffcf3a;--cu:#c8794a;--mut:light-dark(#53635c,#a8b8b1);--line:light-dark(#dde5e1,#244137);--card:light-dark(#ffffff,#10261f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0 0 .45em;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:19px;font-weight:700}
+.band{padding:clamp(40px,6vw,96px) max(5vw,18px)}.wrap{max-width:1240px;margin:0 auto}
+.small{font-size:13px;color:var(--mut)}
+.btn{font:600 16px Inter,sans-serif;min-height:48px;padding:13px 24px;border-radius:999px;border:0;cursor:pointer;background:var(--sig);color:#0f2e25;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,207,58,.35)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;600&display=swap">
+</head>
+<body>
+
+<style>
+.nav{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:18px max(5vw,18px);color:#fff}
+.logo{font:800 18px Sora,sans-serif;display:flex;align-items:center;gap:10px}.logo i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--sig),var(--cu));display:block}
+.hero{position:relative;background:radial-gradient(120% 90% at 85% 20%,#1d4a3c 0%,var(--deep) 55%,#0a221b 100%);color:#fff;padding-top:110px;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.8vw,58px);color:#fff}
+.hero p.lead{color:#cfe0d9;font-size:18px;max-width:52ch}
+.tag{display:inline-block;font-size:13px;color:#0f2e25;background:#d9f0e6;border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.scene{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+.wave{animation:wave 3.2s ease-in-out infinite}.wave:nth-of-type(2){animation-delay:.6s}.wave:nth-of-type(3){animation-delay:1.2s}
+@keyframes wave{0%{opacity:0;transform:translateY(8px)}40%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+.coin{animation:coin 4.2s cubic-bezier(.5,0,.3,1) infinite;offset-rotate:0deg}
+.coin.c2{animation-delay:1.4s}.coin.c3{animation-delay:2.8s}
+@keyframes coin{0%{offset-distance:0%;opacity:0}10%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.fan{transform-origin:516px 352px;animation:spin 2.4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.flow{stroke-dasharray:6 10;animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-32}}
+.kpi{animation:pulse 2.8s ease-in-out infinite}@keyframes pulse{50%{opacity:.6}}
+@media(max-width:820px){.hero .grid{grid-template-columns:minmax(0,1fr)}.hero{padding-top:90px}}
+</style>
+<header class="hero">
+  <nav class="nav"><div class="logo"><i></i>Chauffe-Caisse</div><a class="btn ghost" href="#pilote" style="min-height:40px;padding:8px 18px">Le pilote</a></nav>
+  <div class="band wrap grid" style="padding-top:20px">
+    <div>
+      <span class="tag">Pour les pros de la plomberie, du chauffage et de la clim</span>
+      <h1>Vos devis dorment. Chauffe-Caisse les réveille.</h1>
+      <p class="lead">Devis de pompe à chaleur jamais relancés, factures payées à 60 jours, clients d'entretien qu'on oublie de rappeler. On s'en occupe pour vous, vous validez d'un geste, et chaque euro récupéré s'affiche.</p>
+      <div class="cta"><a class="btn" href="#calcul">Calculer ce que je perds</a><a class="btn ghost" href="#questionnaire">Diagnostic gratuit</a></div>
+    </div>
+    <svg class="scene" viewBox="0 0 640 480" role="img" aria-label="Maison en coupe avec pompe à chaleur ; des pièces reviennent vers un tableau de bord qui affiche les euros récupérés">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e2d9ca"/></linearGradient>
+        <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4a45"/><stop offset="1" stop-color="#22302b"/></linearGradient>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe17a"/><stop offset="1" stop-color="#e3a91b"/></linearGradient>
+        <linearGradient id="dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef4f1"/></linearGradient>
+        <path id="p1" d="M470 330 C 470 250, 560 230, 560 150"/><path id="p2" d="M330 360 C 390 300, 470 260, 540 160"/><path id="p3" d="M220 300 C 330 230, 450 200, 530 140"/>
+      </defs>
+      <ellipse cx="320" cy="448" rx="300" ry="22" fill="#000" opacity=".22"/>
+      <rect x="60" y="430" width="520" height="14" rx="4" fill="#2d4a40"/>
+      <path d="M70 230 L250 110 L430 230 Z" fill="url(#roof)"/><path d="M250 110 L430 230 L420 230 L250 120 Z" fill="#fff" opacity=".06"/>
+      <rect x="95" y="228" width="310" height="202" fill="url(#wall)"/>
+      <rect x="95" y="228" width="310" height="10" fill="#000" opacity=".08"/>
+      <rect x="125" y="268" width="70" height="60" rx="4" fill="#bfe2f0"/><rect x="125" y="268" width="70" height="60" rx="4" fill="none" stroke="#7a6a55" stroke-width="5"/><line x1="160" y1="268" x2="160" y2="328" stroke="#7a6a55" stroke-width="4"/>
+      <rect x="230" y="330" width="56" height="100" rx="4" fill="#7a5638"/><circle cx="276" cy="382" r="3.5" fill="#ffcf3a"/>
+      <rect x="318" y="278" width="58" height="92" rx="6" fill="#ffffff" stroke="#c9c1b3" stroke-width="2"/><rect x="330" y="292" width="34" height="8" rx="2" fill="#0f2e25"/><circle cx="347" cy="322" r="11" fill="none" stroke="#c8794a" stroke-width="3"/>
+      <path d="M347 370 L347 396 L460 396" fill="none" stroke="#c8794a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M347 370 L347 396 L460 396" fill="none" stroke="#ffd9b8" stroke-width="2" class="flow"/>
+      <g><rect x="458" y="320" width="118" height="96" rx="10" fill="#e9eef0"/><rect x="458" y="320" width="118" height="12" rx="6" fill="#fff" opacity=".7"/>
+        <circle cx="516" cy="370" r="30" fill="#cfd8db"/><g class="fan"><path d="M516 344 Q528 360 516 370 Q504 360 516 344Z M542 370 Q526 382 516 370 Q526 358 542 370Z M516 396 Q504 380 516 370 Q528 380 516 396Z M490 370 Q506 358 516 370 Q506 382 490 370Z" fill="#7f8d92"/></g><circle cx="516" cy="370" r="5" fill="#4b5a60"/>
+        <rect x="470" y="416" width="14" height="14" fill="#9aa6aa"/><rect x="550" y="416" width="14" height="14" fill="#9aa6aa"/></g>
+      <g stroke="#ffcf3a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"><path class="wave" d="M490 310 q8 -8 0 -16 q-8 -8 0 -16"/><path class="wave" d="M516 306 q8 -8 0 -16 q-8 -8 0 -16"/><path class="wave" d="M542 310 q8 -8 0 -16 q-8 -8 0 -16"/></g>
+      <g transform="translate(470 40)"><rect width="150" height="120" rx="14" fill="url(#dash)" stroke="#d6e1dc"/><text x="14" y="26" font-family="Inter,sans-serif" font-size="11" fill="#53635c">Exemple : récupéré ce mois-ci</text><text x="14" y="54" font-family="Sora,sans-serif" font-weight="800" font-size="24" fill="#0f2e25" id="sceneVal">0&nbsp;€</text>
+        <polyline points="14,104 40,96 62,100 86,84 108,78 136,60" fill="none" stroke="#1f7a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="60" r="5" fill="#ffcf3a" class="kpi"/></g>
+      <g font-family="Sora,sans-serif" font-weight="800" font-size="12" text-anchor="middle">
+        <g class="coin" style="offset-path:path('M470 330 C 470 250, 560 230, 560 150')"><circle r="12" fill="url(#gold)"/><text y="4" fill="#6b4a00">€</text></g>
+        <g class="coin c2" style="offset-path:path('M330 360 C 390 300, 470 260, 540 160')"><circle r="12" fill="url(#gold)"/><text y="4" fill="#6b4a00">€</text></g>
+        <g class="coin c3" style="offset-path:path('M220 300 C 330 230, 450 200, 530 140')"><circle r="12" fill="url(#gold)"/><text y="4" fill="#6b4a00">€</text></g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.calcband{background:var(--bg)}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,40px);box-shadow:0 30px 60px -30px rgba(15,46,37,.35);margin-top:-70px;position:relative;z-index:1}
+.calc label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.fld{margin-bottom:14px}.fld .top{display:flex;justify-content:space-between;gap:10px;font-size:14px}.fld output{font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;accent-color:#1f7a5a;height:28px}
+.total{background:var(--deep);color:#fff;border-radius:16px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:center}
+.total .big{font:800 clamp(38px,6vw,64px)/1 Sora,sans-serif;color:var(--sig);white-space:nowrap;margin:8px 0 18px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.bar i{display:block;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--cu),var(--sig));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar span:last-child{text-align:right;white-space:nowrap}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr);margin-top:-40px}.bar{grid-template-columns:7.5em minmax(0,1fr) 6em}}
+</style>
+<section class="band calcband" id="calcul" style="padding-top:0"><div class="wrap">
+  <form class="calc rv" id="calc" aria-label="Calculateur des euros perdus">
+    <div>
+      <h2 style="font-size:clamp(24px,2.8vw,34px)">Combien vous perdez, en 2 minutes</h2>
+      <div class="fld"><div class="top"><label for="dv">Devis envoyés par mois</label><output for="dv"></output></div><input id="dv" type="range" min="2" max="80" value="20"></div>
+      <div class="fld"><div class="top"><label for="vm">Montant moyen d'un devis</label><output for="vm"></output></div><input id="vm" type="range" min="500" max="18000" step="250" value="4000"></div>
+      <div class="fld"><div class="top"><label for="nr">Devis jamais relancés</label><output for="nr"></output></div><input id="nr" type="range" min="0" max="100" value="40"></div>
+      <div class="fld"><div class="top"><label for="fr">Factures en retard chaque mois</label><output for="fr"></output></div><input id="fr" type="range" min="0" max="40000" step="500" value="6000"></div>
+      <div class="fld"><div class="top"><label for="ec">Clients d'entretien non rappelés par an</label><output for="ec"></output></div><input id="ec" type="range" min="0" max="300" value="60"></div>
+      <p class="small" style="margin:6px 0 0">Valeurs d'exemple : réglez les vôtres. Hypothèses : une relance fait signer 1 devis oublié sur 10, un rappel fait revenir 1 client d'entretien sur 2 à 150&nbsp;€, et l'argent des factures rentre plus tôt, ce qui équivaut à 5 % de leur montant annuel en trésorerie.</p>
+    </div>
+    <div class="total" aria-live="polite">
+      <span>Laissé sur la table, chaque année (estimation)</span>
+      <div class="big" id="tot">0&nbsp;€</div>
+      <div id="bars"></div>
+      <a class="btn" href="#questionnaire" style="margin-top:20px;align-self:flex-start">Récupérer cet argent</a>
+    </div>
+  </form>
+</div></section>
+
+<style>.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:28px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(15,46,37,.4)}.card svg{width:52px;height:52px;margin-bottom:14px}</style>
+<section class="band"><div class="wrap">
+  <h2 class="rv">Quatre assistants qui travaillent pendant que vous êtes sur le chantier</h2>
+  <p class="rv" style="color:var(--mut);max-width:62ch">Vous gardez la main : chaque message est validé par vous, ou par la personne que vous désignez, avant de partir.</p>
+  <div class="cards">
+    <div class="card rv"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#e6f3ed"/><path d="M18 16c0 10 8 18 18 18l3-4-5-3-3 2c-3-1-5-3-6-6l2-3-3-5z" fill="#1f7a5a"/></svg><h3>Accueil</h3><p>Chaque appel manqué ou message devient une fiche claire : qui, quoi, quelle urgence. Rien ne se perd entre deux interventions.</p></div>
+    <div class="card rv"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#fff3d6"/><rect x="16" y="13" width="20" height="26" rx="3" fill="none" stroke="#c8794a" stroke-width="3"/><path d="M20 21h12M20 26h12M20 31h7" stroke="#c8794a" stroke-width="3" stroke-linecap="round"/></svg><h3>Devis</h3><p>Les devis que vos clients vous ont demandés sont relancés au bon moment, avec vos mots. Vous signez plus, sans y penser.</p></div>
+    <div class="card rv"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#e6f3ed"/><circle cx="26" cy="26" r="11" fill="none" stroke="#1f7a5a" stroke-width="3"/><path d="M26 20v7l5 3" stroke="#1f7a5a" stroke-width="3" stroke-linecap="round" fill="none"/></svg><h3>Factures</h3><p>Un rappel courtois avant l'échéance, puis après. Vous voyez d'un coup d'œil qui doit combien, depuis quand.</p></div>
+    <div class="card rv"><svg viewBox="0 0 52 52"><rect width="52" height="52" rx="14" fill="#fff3d6"/><path d="M15 34l9-9 4 4 9-11" fill="none" stroke="#c8794a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Entretien</h3><p>Vos clients de chaudière et de pompe à chaleur sont rappelés quand leur entretien tombe. Le planning se remplit.</p></div>
+  </div>
+  <p class="small rv" style="margin-top:18px">Aucun démarchage de particuliers : on ne contacte que vos propres clients, sur des demandes qu'ils vous ont faites.</p>
+</div></section>
+
+<style>.dash{background:var(--deep);color:#fff}.dash .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}.dash h2{color:#fff}.mock{background:#fff;color:#13201b;border-radius:18px;padding:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}.mrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.m{background:#f2f6f4;border-radius:12px;padding:12px}.m b{display:block;font:800 22px Sora,sans-serif;white-space:nowrap}.fig{position:relative;height:180px;margin-top:14px}.fig svg{position:absolute;inset:0;width:100%;height:100%}#ln{stroke-dasharray:900;stroke-dashoffset:900;transition:stroke-dashoffset 2.2s ease}.in #ln{stroke-dashoffset:0}@media(max-width:820px){.dash .grid{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band dash"><div class="wrap grid">
+  <div class="rv"><h2>Un seul écran : l'argent qui revient</h2><p style="color:#cfe0d9">Devis relancés, signés, factures encaissées, entretiens réservés. Chaque mois, vous voyez ce que le service vous a rapporté, comparé à ce qu'il vous coûte.</p></div>
+  <div class="mock rv" id="mock">
+    <p class="small" style="margin:0 0 10px;color:#53635c">Exemple d'écran, chiffres fictifs</p>
+    <div class="mrow"><div class="m"><span class="small" style="color:#53635c">Devis signés après relance</span><b>4</b></div><div class="m"><span class="small" style="color:#53635c">Factures encaissées</span><b>7&nbsp;200&nbsp;€</b></div><div class="m"><span class="small" style="color:#53635c">Entretiens réservés</span><b>11</b></div></div>
+    <div class="fig"><svg viewBox="0 0 600 180" preserveAspectRatio="none"><path d="M0 170 H600" stroke="#dde5e1"/><path id="ln" d="M10 160 C 90 150, 140 140, 200 118 S 320 100, 380 76 S 500 40, 590 22" fill="none" stroke="#1f7a5a" stroke-width="4" stroke-linecap="round"/></svg></div>
+  </div>
+</div></section>
+
+<style>.offer .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}.price{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 30px 60px -30px rgba(15,46,37,.35)}.price .p{font:800 48px Sora,sans-serif;white-space:nowrap}.price ul{padding-left:0;list-style:none}.price li{padding:6px 0 6px 28px;position:relative}.price li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:9px;border-left:3px solid #1f7a5a;border-bottom:3px solid #1f7a5a;transform:rotate(-45deg)}.guar{display:flex;gap:14px;align-items:flex-start;background:#fff6d9;color:#4a3a00;border-radius:14px;padding:16px;margin-top:18px}@media(max-width:820px){.offer .grid{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band offer" id="pilote"><div class="wrap grid">
+  <div class="rv"><h2>Le pilote : 3 entreprises, 3 mois, résultat en euros</h2><p style="color:var(--mut)">On démarre avec 3 entreprises seulement, pour régler le service avec elles. Elles paient moitié prix en échange de leurs retours.</p>
+    <div class="guar"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3l11 4v9c0 7-5 12-11 15C11 28 6 23 6 16V7z" fill="#ffcf3a"/><path d="M12 17l4 4 7-8" fill="none" stroke="#0f2e25" stroke-width="3" stroke-linecap="round"/></svg><div><strong>Garantie résultat.</strong> Si le tableau de bord n'affiche pas au moins 490&nbsp;€ récupérés au bout de 3 mois, votre dernier mois est remboursé.</div></div></div>
+  <div class="price rv"><span class="small">Tarif pilote, hors taxes</span><div class="p">245&nbsp;€<span style="font-size:18px;font-weight:600"> / mois</span></div><p style="margin:0 0 10px">pendant 3 mois, + 490&nbsp;€ de mise en place au lieu de 1&nbsp;490&nbsp;€</p>
+    <ul><li>Mise en service en 21 jours</li><li>Branché sur vos outils quand ils le permettent</li><li>Vous validez chaque message</li><li>Sans engagement après le pilote</li></ul>
+    <a class="btn" href="#questionnaire">Réserver une des 3 places</a></div>
+</div></section>
+
+<style>.q{max-width:720px}.q label{display:block;font-weight:600;margin:16px 0 6px}.q input,.q select{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:48px}#done{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}</style>
+<section class="band" id="questionnaire" style="background:light-dark(#f1f6f3,#0e231d)"><div class="wrap q rv">
+  <h2>Diagnostic gratuit : 5 questions, 2 minutes</h2>
+  <form id="qf">
+    <label for="q1">Combien de salariés dans votre entreprise ?</label><select id="q1"><option>1 à 2</option><option selected>3 à 9</option><option>10 à 20</option><option>Plus de 20</option></select>
+    <label for="q2">Ce qui vous coûte le plus aujourd'hui</label><select id="q2"><option>Relancer les devis</option><option>Faire payer les factures</option><option>Rappeler les entretiens</option><option>Répondre au téléphone et aux messages</option></select>
+    <label for="q3">Votre logiciel de devis et factures</label><input id="q3" placeholder="Par exemple : Obat, Batappli, Excel">
+    <label for="q4">Ce que vous paieriez par mois pour récupérer cet argent sans y penser</label><select id="q4"><option>Moins de 150&nbsp;€</option><option>150 à 300&nbsp;€</option><option selected>300 à 500&nbsp;€</option><option>Plus de 500&nbsp;€</option></select>
+    <label for="q5">Une place de pilote vous intéresse ?</label><select id="q5"><option>Oui, appelez-moi</option><option>Peut-être, envoyez-moi les détails</option><option>Non, pas pour l'instant</option></select>
+    <p style="margin-top:20px"><button class="btn" type="submit">Voir mon récapitulatif</button></p>
+  </form>
+  <div id="done" aria-live="polite"><p><strong>Merci.</strong> Copiez ce récapitulatif et répondez avec lui à l'e-mail qui vous a amené ici : nous vous rappelons sous 48&nbsp;h ouvrées.</p><pre id="sum" style="white-space:pre-wrap;font:14px/1.6 Inter,sans-serif"></pre><button type="button" class="btn" id="cp">Copier le récapitulatif</button> <span id="cpm" class="small"></span></div>
+</div></section>
+
+<footer class="band small" style="border-top:1px solid var(--line);padding-block:28px"><div class="wrap">
+<p><strong>Chauffe-Caisse</strong> : page de pré-lancement d'un service en préparation. Aucun engagement n'est pris par le questionnaire.</p>
+<p><strong>Mentions légales.</strong> Éditeur : Marien Pelissier, entrepreneur individuel, SIRET 907 937 486 00021, 24 avenue de Russie, 63140 Châtel-Guyon. Contact : coachingbymarien@gmail.com. Directeur de la publication : Marien Pelissier. Hébergement : GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+<p><strong>Données.</strong> Le questionnaire ne transmet rien : il affiche un récapitulatif que vous choisissez d'envoyer par e-mail. Les réponses reçues servent uniquement à vous recontacter au sujet du pilote et sont supprimées sur simple demande à l'adresse ci-dessus.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),v=id=>Number($(id).value)||0,eur=x=>Math.round(x).toLocaleString('fr-FR')+'\u00a0€';
+const fmt={dv:x=>x+' / mois',vm:x=>eur(x),nr:x=>x+' %',fr:x=>eur(x),ec:x=>x+' clients'};
+let shown=0,target=0,raf=0;
+function tween(){shown+=(target-shown)*0.12;if(Math.abs(target-shown)<1)shown=target;$('tot').textContent=eur(shown);$('sceneVal').textContent=eur(shown/12);if(shown!==target)raf=requestAnimationFrame(tween)}
+function calc(){
+  for(const k in fmt)$(k).previousElementSibling.querySelector('output').textContent=fmt[k](v(k));
+  const parts=[['Devis relancés',v('dv')*12*v('vm')*v('nr')/100*0.10],['Factures plus tôt',v('fr')*12*0.05],['Entretiens rappelés',v('ec')*0.5*150]];
+  target=parts.reduce((a,p)=>a+p[1],0);const max=Math.max(...parts.map(p=>p[1]),1);
+  $('bars').innerHTML=parts.map(p=>'<div class="bar"><span>'+p[0]+'</span><i style="width:'+(p[1]/max*100).toFixed(1)+'%"></i><span>'+eur(p[1])+'</span></div>').join('');
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(tween);
+}
+$('calc').addEventListener('input',calc);$('calc').addEventListener('submit',e=>e.preventDefault());calc();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+$('qf').addEventListener('submit',e=>{e.preventDefault();
+  const L=['Salariés','Ce qui coûte le plus','Logiciel','Budget mensuel','Pilote'];
+  $('sum').textContent=['q1','q2','q3','q4','q5'].map((id,i)=>L[i]+' : '+($(id).value||'non renseigné')).join('\n')+'\nEstimation du calculateur : '+$('tot').textContent+' par an';
+  $('done').style.display='block';$('done').scrollIntoView({behavior:'smooth',block:'nearest'});});
+$('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sum').textContent);$('cpm').textContent='Copié.'}catch(_){$('cpm').textContent='Sélectionnez le texte puis copiez-le.'}});
+}
+</script>
+</body>
+</html>
