@@ -82,7 +82,7 @@ h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:19px;font-weight:700}
         <circle cx="516" cy="370" r="30" fill="#cfd8db"/><g class="fan"><path d="M516 344 Q528 360 516 370 Q504 360 516 344Z M542 370 Q526 382 516 370 Q526 358 542 370Z M516 396 Q504 380 516 370 Q528 380 516 396Z M490 370 Q506 358 516 370 Q506 382 490 370Z" fill="#7f8d92"/></g><circle cx="516" cy="370" r="5" fill="#4b5a60"/>
         <rect x="470" y="416" width="14" height="14" fill="#9aa6aa"/><rect x="550" y="416" width="14" height="14" fill="#9aa6aa"/></g>
       <g stroke="#ffcf3a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"><path class="wave" d="M490 310 q8 -8 0 -16 q-8 -8 0 -16"/><path class="wave" d="M516 306 q8 -8 0 -16 q-8 -8 0 -16"/><path class="wave" d="M542 310 q8 -8 0 -16 q-8 -8 0 -16"/></g>
-      <g transform="translate(470 40)"><rect width="150" height="120" rx="14" fill="url(#dash)" stroke="#d6e1dc"/><text x="14" y="26" font-family="Inter,sans-serif" font-size="11" fill="#53635c">Récupéré ce mois-ci</text><text x="14" y="54" font-family="Sora,sans-serif" font-weight="800" font-size="24" fill="#0f2e25" id="sceneVal">0 €</text>
+      <g transform="translate(470 40)"><rect width="150" height="120" rx="14" fill="url(#dash)" stroke="#d6e1dc"/><text x="14" y="26" font-family="Inter,sans-serif" font-size="11" fill="#53635c">Récupéré ce mois-ci</text><text x="14" y="54" font-family="Sora,sans-serif" font-weight="800" font-size="24" fill="#0f2e25" id="sceneVal">0&nbsp;€</text>
         <polyline points="14,104 40,96 62,100 86,84 108,78 136,60" fill="none" stroke="#1f7a5a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="60" r="5" fill="#ffcf3a" class="kpi"/></g>
       <g font-family="Sora,sans-serif" font-weight="800" font-size="12" text-anchor="middle">
         <g class="coin" style="offset-path:path('M470 330 C 470 250, 560 230, 560 150')"><circle r="12" fill="url(#gold)"/><text y="4" fill="#6b4a00">€</text></g>
@@ -115,11 +115,11 @@ input[type=range]{width:100%;accent-color:#1f7a5a;height:28px}
       <div class="fld"><div class="top"><label for="nr">Devis jamais relancés</label><output for="nr"></output></div><input id="nr" type="range" min="0" max="100" value="40"></div>
       <div class="fld"><div class="top"><label for="fr">Factures en retard chaque mois</label><output for="fr"></output></div><input id="fr" type="range" min="0" max="40000" step="500" value="6000"></div>
       <div class="fld"><div class="top"><label for="ec">Clients d'entretien non rappelés par an</label><output for="ec"></output></div><input id="ec" type="range" min="0" max="300" value="60"></div>
-      <p class="small" style="margin:6px 0 0">Valeurs d'exemple : réglez les vôtres. Hypothèses : une relance fait signer 1 devis oublié sur 10, un rappel fait revenir 1 client d'entretien sur 2 à 150 €, et l'argent des factures rentre 5 % plus tôt sur l'année.</p>
+      <p class="small" style="margin:6px 0 0">Valeurs d'exemple : réglez les vôtres. Hypothèses : une relance fait signer 1 devis oublié sur 10, un rappel fait revenir 1 client d'entretien sur 2 à 150&nbsp;€, et l'argent des factures rentre 5 % plus tôt sur l'année.</p>
     </div>
     <div class="total" aria-live="polite">
       <span>Laissé sur la table, chaque année (estimation)</span>
-      <div class="big" id="tot">0 €</div>
+      <div class="big" id="tot">0&nbsp;€</div>
       <div id="bars"></div>
       <a class="btn" href="#questionnaire" style="margin-top:20px;align-self:flex-start">Récupérer cet argent</a>
     </div>
@@ -144,7 +144,7 @@ input[type=range]{width:100%;accent-color:#1f7a5a;height:28px}
   <div class="rv"><h2>Un seul écran : l'argent qui revient</h2><p style="color:#cfe0d9">Devis relancés, signés, factures encaissées, entretiens réservés. Chaque mois, vous voyez ce que le service vous a rapporté, comparé à ce qu'il vous coûte.</p></div>
   <div class="mock rv" id="mock">
     <p class="small" style="margin:0 0 10px;color:#53635c">Exemple d'écran, chiffres fictifs</p>
-    <div class="mrow"><div class="m"><span class="small" style="color:#53635c">Devis signés après relance</span><b>4</b></div><div class="m"><span class="small" style="color:#53635c">Factures encaissées</span><b>7 200 €</b></div><div class="m"><span class="small" style="color:#53635c">Entretiens réservés</span><b>11</b></div></div>
+    <div class="mrow"><div class="m"><span class="small" style="color:#53635c">Devis signés après relance</span><b>4</b></div><div class="m"><span class="small" style="color:#53635c">Factures encaissées</span><b>7&nbsp;200&nbsp;€</b></div><div class="m"><span class="small" style="color:#53635c">Entretiens réservés</span><b>11</b></div></div>
     <div class="fig"><svg viewBox="0 0 600 180" preserveAspectRatio="none"><path d="M0 170 H600" stroke="#dde5e1"/><path id="ln" d="M10 160 C 90 150, 140 140, 200 118 S 320 100, 380 76 S 500 40, 590 22" fill="none" stroke="#1f7a5a" stroke-width="4" stroke-linecap="round"/></svg></div>
   </div>
 </div></section>
@@ -152,8 +152,8 @@ input[type=range]{width:100%;accent-color:#1f7a5a;height:28px}
 <style>.offer .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}.price{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 30px 60px -30px rgba(15,46,37,.35)}.price .p{font:800 48px Sora,sans-serif;white-space:nowrap}.price ul{padding-left:0;list-style:none}.price li{padding:6px 0 6px 28px;position:relative}.price li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:9px;border-left:3px solid #1f7a5a;border-bottom:3px solid #1f7a5a;transform:rotate(-45deg)}.guar{display:flex;gap:14px;align-items:flex-start;background:#fff6d9;color:#4a3a00;border-radius:14px;padding:16px;margin-top:18px}@media(max-width:820px){.offer .grid{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="band offer" id="pilote"><div class="wrap grid">
   <div class="rv"><h2>Le pilote : 3 entreprises, 3 mois, résultat en euros</h2><p style="color:var(--mut)">On démarre avec 3 entreprises seulement, pour régler le service avec elles. Elles paient moitié prix en échange de leurs retours.</p>
-    <div class="guar"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3l11 4v9c0 7-5 12-11 15C11 28 6 23 6 16V7z" fill="#ffcf3a"/><path d="M12 17l4 4 7-8" fill="none" stroke="#0f2e25" stroke-width="3" stroke-linecap="round"/></svg><div><strong>Garantie résultat.</strong> Si le tableau de bord n'affiche pas au moins 490 € récupérés au bout de 3 mois, votre dernier mois est remboursé.</div></div></div>
-  <div class="price rv"><span class="small">Tarif pilote, hors taxes</span><div class="p">245 €<span style="font-size:18px;font-weight:600"> / mois</span></div><p style="margin:0 0 10px">pendant 3 mois, + 490 € de mise en place au lieu de 1 490 €</p>
+    <div class="guar"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3l11 4v9c0 7-5 12-11 15C11 28 6 23 6 16V7z" fill="#ffcf3a"/><path d="M12 17l4 4 7-8" fill="none" stroke="#0f2e25" stroke-width="3" stroke-linecap="round"/></svg><div><strong>Garantie résultat.</strong> Si le tableau de bord n'affiche pas au moins 490&nbsp;€ récupérés au bout de 3 mois, votre dernier mois est remboursé.</div></div></div>
+  <div class="price rv"><span class="small">Tarif pilote, hors taxes</span><div class="p">245&nbsp;€<span style="font-size:18px;font-weight:600"> / mois</span></div><p style="margin:0 0 10px">pendant 3 mois, + 490&nbsp;€ de mise en place au lieu de 1&nbsp;490&nbsp;€</p>
     <ul><li>Mise en service en 21 jours</li><li>Branché sur vos outils quand ils le permettent</li><li>Vous validez chaque message</li><li>Sans engagement après le pilote</li></ul>
     <a class="btn" href="#questionnaire">Réserver une des 3 places</a></div>
 </div></section>
@@ -165,11 +165,11 @@ input[type=range]{width:100%;accent-color:#1f7a5a;height:28px}
     <label for="q1">Combien de salariés dans votre entreprise ?</label><select id="q1"><option>1 à 2</option><option selected>3 à 9</option><option>10 à 20</option><option>Plus de 20</option></select>
     <label for="q2">Ce qui vous coûte le plus aujourd'hui</label><select id="q2"><option>Relancer les devis</option><option>Faire payer les factures</option><option>Rappeler les entretiens</option><option>Répondre au téléphone et aux messages</option></select>
     <label for="q3">Votre logiciel de devis et factures</label><input id="q3" placeholder="Par exemple : Obat, Batappli, Excel">
-    <label for="q4">Ce que vous paieriez par mois pour récupérer cet argent sans y penser</label><select id="q4"><option>Moins de 150 €</option><option>150 à 300 €</option><option selected>300 à 500 €</option><option>Plus de 500 €</option></select>
+    <label for="q4">Ce que vous paieriez par mois pour récupérer cet argent sans y penser</label><select id="q4"><option>Moins de 150&nbsp;€</option><option>150 à 300&nbsp;€</option><option selected>300 à 500&nbsp;€</option><option>Plus de 500&nbsp;€</option></select>
     <label for="q5">Une place de pilote vous intéresse ?</label><select id="q5"><option>Oui, appelez-moi</option><option>Peut-être, envoyez-moi les détails</option><option>Non, pas pour l'instant</option></select>
     <p style="margin-top:20px"><button class="btn" type="submit">Voir mon récapitulatif</button></p>
   </form>
-  <div id="done" aria-live="polite"><p><strong>Merci.</strong> Copiez ce récapitulatif et répondez avec lui à l'e-mail qui vous a amené ici : nous vous rappelons sous 48 h ouvrées.</p><pre id="sum" style="white-space:pre-wrap;font:14px/1.6 Inter,sans-serif"></pre><button type="button" class="btn" id="cp">Copier le récapitulatif</button> <span id="cpm" class="small"></span></div>
+  <div id="done" aria-live="polite"><p><strong>Merci.</strong> Copiez ce récapitulatif et répondez avec lui à l'e-mail qui vous a amené ici : nous vous rappelons sous 48&nbsp;h ouvrées.</p><pre id="sum" style="white-space:pre-wrap;font:14px/1.6 Inter,sans-serif"></pre><button type="button" class="btn" id="cp">Copier le récapitulatif</button> <span id="cpm" class="small"></span></div>
 </div></section>
 
 <footer class="band small" style="border-top:1px solid var(--line);padding-block:28px"><div class="wrap">
@@ -180,7 +180,7 @@ input[type=range]{width:100%;accent-color:#1f7a5a;height:28px}
 
 <script>
 {
-const $=id=>document.getElementById(id),v=id=>Number($(id).value)||0,eur=x=>Math.round(x).toLocaleString('fr-FR')+' €';
+const $=id=>document.getElementById(id),v=id=>Number($(id).value)||0,eur=x=>Math.round(x).toLocaleString('fr-FR')+'\u00a0€';
 const fmt={dv:x=>x+' / mois',vm:x=>eur(x),nr:x=>x+' %',fr:x=>eur(x),ec:x=>x+' clients'};
 let shown=0,target=0,raf=0;
 function tween(){shown+=(target-shown)*0.12;if(Math.abs(target-shown)<1)shown=target;$('tot').textContent=eur(shown);$('sceneVal').textContent=eur(shown/12);if(shown!==target)raf=requestAnimationFrame(tween)}
