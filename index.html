@@ -29,9 +29,10 @@
 <meta name="twitter:image" content="https://coachneiram.github.io/assets/img/og/partage.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo/archivo-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/hero/hero-1280.webp" imagesrcset="assets/img/hero/hero-828.webp 828w, assets/img/hero/hero-1280.webp 1280w, assets/img/hero/hero-1920.webp 1920w" imagesizes="(max-aspect-ratio: 16/9) 178vh, 100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" media="(max-width: 699px)" imagesrcset="assets/img/hero/r/hero-m-480.avif 480w, assets/img/hero/r/hero-m-750.avif 750w, assets/img/hero/r/hero-m-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 700px)" imagesrcset="assets/img/hero/hero-828.webp 828w, assets/img/hero/hero-1280.webp 1280w, assets/img/hero/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" href="assets/fonts/inter/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.min.css">
+<link rel="stylesheet" href="assets/css/site.v2.min.css">
 <script>document.documentElement.classList.add('js');</script>
 <!-- Mesure d'audience : Google Analytics n'est chargé qu'après accord explicite (assets/js/consent.js). -->
 <script type="application/ld+json">
@@ -45,7 +46,7 @@
  "telephone": "+33675359069",
  "email": "coachingbymarien@gmail.com",
  "image": "https://coachneiram.github.io/assets/img/og/partage.jpg",
- "priceRange": "59€ - 280€",
+ "priceRange": "59€ - 2640€",
  "identifier": {
   "@type": "PropertyValue",
   "name": "SIRET",
@@ -124,17 +125,34 @@
   "name": "Accompagnements Coach Neiram",
   "itemListElement": [
    {
+    "@type": "Offer",
+    "name": "AUTONOME 90 — 12 semaines pour être autonome en salle",
+    "price": "840",
+    "priceCurrency": "EUR",
+    "description": "840€ pour 12 semaines : Analyse 4 Gestes, 1 séance individuelle par semaine, parcours Académie, permis salle à la 12e séance, certificat d'autonomie, remise des diplômes chaque trimestre, garantie de présence (conditions sur la page).",
+    "url": "https://coachneiram.github.io/#f-autonome"
+   },
+   {
     "@type": "AggregateOffer",
-    "name": "Suivi Hebdomadaire — présentiel",
+    "name": "Binôme — suivi à deux, prix par personne",
+    "lowPrice": "150",
+    "highPrice": "590",
+    "priceCurrency": "EUR",
+    "description": "−30% par personne : AUTONOME 90 590€, hebdo 195/175/155€ par mois (3, 6, 12 mois), mensuel 150€ par mois.",
+    "url": "https://coachneiram.github.io/#binome"
+   },
+   {
+    "@type": "AggregateOffer",
+    "name": "Suivi Passeport Hebdomadaire — présentiel",
     "lowPrice": "220",
     "highPrice": "280",
     "priceCurrency": "EUR",
-    "description": "À partir de 220€/mois en engagement 12 mois. 1 séance individuelle par semaine, programme, recommandations alimentaires, plateforme, communauté et application de suivi.",
+    "description": "À partir de 220€/mois en engagement 12 mois. Analyse 4 Gestes au départ, re-test filmé toutes les 12 semaines, 1 séance individuelle par semaine, programme, recommandations alimentaires, plateforme, communauté et application de suivi.",
     "url": "https://coachneiram.github.io/#f-hebdo"
    },
    {
     "@type": "Offer",
-    "name": "Suivi Mensuel — présentiel",
+    "name": "Suivi Passeport Mensuel — présentiel",
     "price": "210",
     "priceCurrency": "EUR",
     "description": "210€/mois. 1 séance individuelle par mois, programme en autonomie, recommandations alimentaires, plateforme, communauté et application de suivi.",
@@ -158,11 +176,19 @@
    },
    {
     "@type": "Offer",
-    "name": "Consultation Experte",
+    "name": "Revue de programme (visio)",
     "price": "80",
     "priceCurrency": "EUR",
     "description": "80€ la consultation d'1h en visio ou par téléphone, sans engagement.",
     "url": "https://coachneiram.github.io/#f-consult"
+   },
+   {
+    "@type": "Offer",
+    "name": "Analyse 4 Gestes",
+    "price": "80",
+    "priceCurrency": "EUR",
+    "description": "80€ la séance d'1h en tête-à-tête à Fitness Park Clermont Le Brezet : squat, charnière de hanche, pousser et tirer filmés au ralenti, fiche PDF de 3 priorités, contrôle à J+30 par vidéo.",
+    "url": "https://coachneiram.github.io/#f-analyse"
    }
   ]
  },
@@ -208,7 +234,7 @@
    "name": "Combien ça coûte ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Tous les prix sont affichés plus haut : de 59 € le cycle Feu Vert à 280 € par mois pour le Suivi Hebdomadaire sur 3 mois. Le Suivi Mensuel est sans engagement."
+    "text": "Tous les prix sont affichés plus haut : de 59 € le cycle Feu Vert à 280 € par mois pour le Suivi Hebdomadaire sur 3 mois. AUTONOME 90 coûte 840 € pour 12 semaines. Le Suivi Mensuel est sans engagement. L'Analyse 4 Gestes coûte 80 €."
    }
   },
   {
@@ -222,7 +248,7 @@
   {
    "@type": "Question",
    "name": "Le premier échange est-il payant ?",
-   "acceptedAnswer": {"@type": "Answer", "text": "Non. L'appel découverte est offert : 20 minutes par téléphone ou en visio, sans engagement. On fait le point sur ton objectif et je te dis quelle formule te correspond. La consultation à 80 € est différente : une heure d'analyse complète de ton programme, sans suivi."}
+   "acceptedAnswer": {"@type": "Answer", "text": "Non. L'appel découverte est offert : 20 minutes par téléphone ou en visio, sans engagement. On fait le point sur ton objectif et je te dis quelle formule te correspond. La Revue de programme (visio) à 80 € est différente : une heure d'analyse complète de ton programme, sans suivi."}
   },
   {
    "@type": "Question",
@@ -238,6 +264,36 @@
    "@type": "Question",
    "name": "Comment je communique avec mon coach entre deux séances ?",
    "acceptedAnswer": {"@type": "Answer", "text": "Par messages privés dans ton espace. Pour la technique, tu m'envoies une vidéo et je te réponds sous 24 à 48 h."}
+  },
+  {
+   "@type": "Question",
+   "name": "Pourquoi un suivi plutôt que quelques séances ?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Parce que les progrès se jouent dans la durée. En suivi, ton programme s'ajuste chaque semaine, je corrige ta technique en continu et on fait le point régulièrement. Avec des séances isolées, tu repars seul jusqu'à la suivante. Le suivi commence par une Analyse 4 Gestes filmée, et le Suivi Hebdomadaire comprend un re-test filmé toutes les 12 semaines pour comparer ton geste. Si tu veux tester d'abord, l'Analyse 4 Gestes seule est faite pour ça."}
+  },
+  {
+   "@type": "Question",
+   "name": "Et si je veux juste essayer ?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Prends une Analyse 4 Gestes : 1 h en salle, 80 €. Tu repars avec la vidéo avant/après, une fiche de tes 3 priorités et un contrôle à J+30 par vidéo. Si tu signes un Suivi Hebdomadaire dans les 15 jours, les 80 € sont déduits en entier (40 € pour un Suivi Mensuel ou le coaching en ligne). Et si tu n'as rien appris d'utile, je te rembourse sous 48 h."}
+  },
+  {
+   "@type": "Question",
+   "name": "Je débute. Quelle formule choisir ?",
+   "acceptedAnswer": {"@type": "Answer", "text": "AUTONOME 90 : 12 semaines pour apprendre à t'entraîner seul en salle, avec le permis salle à la 12e séance, un certificat d'autonomie et la remise des diplômes de ta promo. 840 € pour les 12 semaines, avec une garantie de présence dont les conditions complètes sont écrites sous la formule. Ce n'est pas une garantie de résultat."}
+  },
+  {
+   "@type": "Question",
+   "name": "Je peux m'entraîner à deux ?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Oui, avec l'option Binôme : un créneau commun, un programme et un passeport pour chacun, et −30 % par personne. Chacun signe et paie pour soi."}
+  },
+  {
+   "@type": "Question",
+   "name": "Je peux venir avec un proche ?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Oui : c'est la Séance Invitée. Tu amènes un proche majeur à ta propre séance, il s'entraîne avec toi, c'est offert. Une invitation par trimestre."}
+  },
+  {
+   "@type": "Question",
+   "name": "Je peux offrir un coaching ?",
+   "acceptedAnswer": {"@type": "Answer", "text": "Oui. La carte BASE 30 (analyse filmée, 30 jours dans l'appli et re-test à J+30), une séance, un pack ou un suivi complet, en carte cadeau valable 12 mois."}
   },
   {
    "@type": "Question",
@@ -261,12 +317,11 @@
       Coach Neiram
     </a>
     <nav class="nav__links" aria-label="Navigation principale">
-      <a href="#trouver">Ta formule</a>
+      <a href="#formules">Formules</a>
       <a href="#plateforme">La plateforme</a>
-      <a href="#formules">Tarifs</a>
+      <a href="#offrir">Offrir</a>
       <a href="#avis">Avis</a>
       <a href="#apropos">Le coach</a>
-      <a href="cartes-cadeaux.html">Cartes cadeaux</a>
     </nav>
     <div class="nav__cta">
       <a class="btn btn--yellow btn--sm" href="#contact">Appel offert</a>
@@ -276,55 +331,53 @@
 </header>
 <div class="readbar" aria-hidden="true"></div>
 <div class="menu" id="menu" inert>
+  <a href="#formules">Formules</a>
   <a href="#trouver">Trouver ma formule</a>
   <a href="#plateforme">La plateforme</a>
-  <a href="#formules">Tarifs</a>
+  <a href="#offrir">Offrir</a>
   <a href="#avis">Avis</a>
   <a href="#apropos">Le coach</a>
-  <a href="cartes-cadeaux.html">Cartes cadeaux</a>
   <a href="#contact">Appel offert</a>
 </div>
 
 <main id="contenu">
 <span id="top"></span>
 
-<!-- ===== HERO ===== -->
+<!-- ===== ACCUEIL ===== -->
 <section class="hero" aria-labelledby="hero-titre">
-  <div class="hero__stage" data-hero>
-    <div class="hero__sticky">
-      <div class="hero__frame" data-hero-frame>
-        <img src="assets/img/hero/hero.jpg" srcset="assets/img/hero/hero-828.webp 828w, assets/img/hero/hero-1280.webp 1280w, assets/img/hero/hero-1920.webp 1920w" sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" alt="Marien Pelissier, Coach Neiram, en séance de coaching sportif à Clermont-Ferrand" width="2560" height="1440" fetchpriority="high" decoding="async" data-hero-img>
-      </div>
-      <div class="hero__copy">
-        <h1 class="hero__title" id="hero-titre">
-          <span class="hero__where">Coach sportif à Clermont-Ferrand et en ligne</span>
-          <span data-hero-l1>Entraîne-toi avec méthode.</span>
-          <span class="hero__l2" data-hero-l2>Progresse sans te blesser.</span>
-        </h1>
-        <p class="hero__sub">Un coach diplômé, un programme écrit pour toi, une communauté qui avance avec toi. Tu sais quoi faire, et pourquoi.</p>
-        <div class="actions">
-          <a class="btn btn--yellow" href="#trouver">Trouver ma formule</a>
-          <a class="btn btn--line" href="#plateforme">Voir la plateforme</a>
-        </div>
-        <ul class="hero__trust" aria-label="En bref">
-          <li>5,0★ sur Google</li>
-          <li>Coach diplômé, 5 ans d'expérience</li>
-          <li>Appel découverte offert</li>
-        </ul>
-      </div>
-      <p class="hero__hint" aria-hidden="true">Fais défiler</p>
+  <picture class="hero__media">
+    <source media="(max-width: 699px)" type="image/avif" srcset="assets/img/hero/r/hero-m-480.avif 480w, assets/img/hero/r/hero-m-750.avif 750w, assets/img/hero/r/hero-m-1080.avif 1080w" sizes="100vw">
+    <source media="(max-width: 699px)" type="image/webp" srcset="assets/img/hero/r/hero-m-480.webp 480w, assets/img/hero/r/hero-m-750.webp 750w, assets/img/hero/r/hero-m-1080.webp 1080w" sizes="100vw">
+    <img src="assets/img/hero/hero.jpg" srcset="assets/img/hero/hero-828.webp 828w, assets/img/hero/hero-1280.webp 1280w, assets/img/hero/hero-1920.webp 1920w" sizes="100vw" alt="Marien Pelissier, Coach Neiram, en séance de coaching sportif à Clermont-Ferrand" width="2560" height="1440" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="wrap hero__copy">
+    <h1 class="hero__title" id="hero-titre">
+      <span class="hero__where">Coach sportif à Clermont-Ferrand et en ligne</span>
+      <span class="hero__l1">Entraîne-toi avec méthode.</span>
+      <span class="hero__l2">Progresse sans te blesser.</span>
+    </h1>
+    <p class="hero__sub">Une séance de temps en temps, ça aide. Un suivi, ça change tout&nbsp;: un programme écrit pour toi, corrigé chaque semaine, et un coach qui te répond entre deux séances.</p>
+    <div class="actions">
+      <a class="btn btn--yellow" href="#contact">Réserver mon appel offert</a>
+      <a class="btn btn--line" href="#formules">Comparer les formules</a>
     </div>
+    <p class="hero__micro">20 min au téléphone ou en visio. Sans engagement.</p>
+    <ul class="hero__trust" aria-label="En bref">
+      <li><span class="hero__star" aria-hidden="true">★</span> 5,0★ sur Google</li>
+      <li>Coach diplômé</li>
+      <li>5 ans d'expérience</li>
+    </ul>
   </div>
 </section>
 
 <!-- ===== PREUVES ===== -->
-<section class="chapter chapter--dark chapter--tight" aria-label="Chiffres clés">
+<section class="chapter chapter--dark chapter--tight proofs" aria-label="Chiffres clés">
   <div class="wrap">
     <ul class="proof">
       <li><p class="proof__v">5,0★</p><p class="proof__l">avis Google</p></li>
-      <li><p class="proof__v">5 ans</p><p class="proof__l">de coaching indépendant</p></li>
-      <li><p class="proof__v">≈ 100</p><p class="proof__l">personnes accompagnées</p></li>
-      <li><p class="proof__v">507,5 kg</p><p class="proof__l">mon total en force athlétique</p></li>
+      <li><p class="proof__v"><span data-count-to="5">5</span>&nbsp;ans</p><p class="proof__l">de coaching indépendant</p></li>
+      <li><p class="proof__v">≈&nbsp;<span data-count-to="100">100</span></p><p class="proof__l">personnes accompagnées</p></li>
+      <li><p class="proof__v">DEUST</p><p class="proof__l">Métiers de la Forme</p></li>
     </ul>
     <div class="marquee" aria-hidden="true"><div class="marquee__track">
       <span>Fitness Park Clermont Le Brezet</span><span>DEUST Métiers de la Forme</span><span>Certifié Pilates</span><span>Formé en préparation mentale</span><span>Carte pro d'éducateur sportif</span><span>Retours vidéo sous 24 à 48 h</span><span>Clermont-Ferrand · Châtel-Guyon</span>
@@ -333,60 +386,41 @@
   </div>
 </section>
 
-<!-- ===== ORIENTATION : QUIZ ===== -->
-<section class="chapter" id="trouver" aria-labelledby="orientation-titre">
+<!-- ===== POURQUOI UN SUIVI ===== -->
+<section class="chapter" id="pourquoi" aria-labelledby="pourquoi-titre">
   <div class="wrap">
     <header class="head">
-      <p class="kicker kicker--new">30 secondes</p>
-      <h2 class="h2" id="orientation-titre">Trouve ta formule.</h2>
-      <p class="lead">Trois questions. Je te dis par où commencer.</p>
+      <p class="kicker kicker--new">Pourquoi un suivi</p>
+      <h2 class="h2" id="pourquoi-titre">Ce qui fait progresser, c'est ce qui se passe entre les séances.</h2>
+      <p class="lead">Une séance isolée te montre le bon geste. La semaine suivante, tu es seul devant la barre. Le suivi comble ce vide.</p>
     </header>
-    <form class="quiz reveal" data-quiz aria-label="Quiz d'orientation">
-      <div class="quiz__top"><span data-count aria-live="polite">Question 1 sur 3</span><div class="quiz__bar" aria-hidden="true"><span></span></div></div>
-      <fieldset class="quiz__step is-on">
-        <legend>Où veux-tu t'entraîner ?</legend>
-        <div class="quiz__opts">
-          <label class="opt"><input type="radio" name="q-lieu" value="salle"><span class="opt__card"><strong>En salle, à Clermont-Ferrand</strong><small>Avec moi à Fitness Park Le Brezet.</small></span></label>
-          <label class="opt"><input type="radio" name="q-lieu" value="distance"><span class="opt__card"><strong>À distance</strong><small>Chez toi ou dans ta salle, partout en France.</small></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="quiz__step">
-        <legend>Ton objectif principal ?</legend>
-        <div class="quiz__opts">
-          <label class="opt"><input type="radio" name="q-objectif" value="Perte de poids"><span class="opt__card"><strong>Perdre du poids</strong><small>Affiner, perdre du gras durablement.</small></span></label>
-          <label class="opt"><input type="radio" name="q-objectif" value="Reprendre une activité"><span class="opt__card"><strong>Reprendre le sport</strong><small>Après une longue pause, sans te blesser.</small></span></label>
-          <label class="opt"><input type="radio" name="q-objectif" value="Prise de masse"><span class="opt__card"><strong>Prendre du muscle</strong><small>Construire du muscle, avec méthode.</small></span></label>
-          <label class="opt"><input type="radio" name="q-objectif" value="Prise de force"><span class="opt__card"><strong>Devenir plus fort</strong><small>Squat, développé, soulevé de terre.</small></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="quiz__step">
-        <legend>De quel accompagnement as-tu besoin ?</legend>
-        <div class="quiz__opts quiz__opts--3">
-          <label class="opt"><input type="radio" name="q-rythme" value="semaine"><span class="opt__card"><strong>Un coach chaque semaine</strong><small>Le cadre le plus complet.</small></span></label>
-          <label class="opt"><input type="radio" name="q-rythme" value="mois"><span class="opt__card"><strong>Un point régulier</strong><small>Je m'entraîne seul, je veux un regard expert.</small></span></label>
-          <label class="opt"><input type="radio" name="q-rythme" value="groupe"><span class="opt__card"><strong>Apprendre les bases</strong><small>6 semaines en petit groupe, dès 59 €.</small></span></label>
-        </div>
-      </fieldset>
-      <div class="quiz__result" data-result tabindex="-1" hidden></div>
-      <div class="quiz__nav"><button type="button" class="quiz__back" hidden>← Retour</button><a class="link" href="#formules">Voir toutes les formules</a></div>
-    </form>
-    <noscript><div class="tiles">
-      <a class="tile tile--narrow" href="#f-hebdo" style="text-decoration:none;min-height:240px">
-        <h3 class="h3">Je peux venir en salle à Clermont-Ferrand.</h3>
-        <p>Coaching individuel à Fitness Park Le Brezet, chaque semaine ou chaque mois.</p>
-        <span class="link" style="margin-top:auto">Voir le suivi en salle</span>
-      </a>
-      <a class="tile tile--narrow" href="#f-ligne" style="text-decoration:none;min-height:240px">
-        <h3 class="h3">J'habite loin.</h3>
-        <p>La même méthode, à distance, partout en France.</p>
-        <span class="link" style="margin-top:auto">Voir le coaching en ligne</span>
-      </a>
-      <a class="tile tile--narrow" href="#f-feuvert" style="text-decoration:none;min-height:240px">
-        <h3 class="h3">Je débute en salle.</h3>
-        <p>Apprends les 8 gestes de base en 6 semaines, en petit groupe.</p>
-        <span class="link" style="margin-top:auto">Découvrir Feu Vert, dès 59 €</span>
-      </a>
-    </div></noscript>
+    <div class="why" tabindex="0" role="region" aria-label="Six raisons de choisir un suivi, défilement horizontal" data-rail>
+      <article class="why__item reveal"><span class="why__n">01</span><h3>La régularité, sans y penser.</h3><p>Ton créneau est posé dans ta semaine. Tu n'as plus à te demander si tu y vas&nbsp;: tu y vas.</p></article>
+      <article class="why__item reveal"><span class="why__n">02</span><h3>Un programme qui bouge avec toi.</h3><p>Tu progresses, tu fatigues, ta semaine déraille&nbsp;? Ton programme s'ajuste. Jamais le même plan figé pendant trois mois.</p></article>
+      <article class="why__item reveal"><span class="why__n">03</span><h3>Des corrections en continu.</h3><p>En séance, je corrige sur place. Entre deux séances, tu m'envoies ta vidéo et je te réponds sous 24 à 48&nbsp;h.</p></article>
+      <article class="why__item reveal"><span class="why__n">04</span><h3>Tout ton suivi au même endroit.</h3><p>Ton espace membre réunit ton tableau de bord, tes bilans, tes courbes et nos messages. Tu ouvres, tu sais quoi faire.</p></article>
+      <article class="why__item reveal"><span class="why__n">05</span><h3>Une communauté qui te porte.</h3><p>Records, victoires, séances à plusieurs à Fitness Park. Les jours sans motivation, le groupe est là.</p></article>
+      <article class="why__item reveal"><span class="why__n">06</span><h3>Tu comprends ce que tu fais.</h3><p>L'Académie&nbsp;: des leçons courtes sur l'entraînement, la nutrition et la récupération, chacune validée par un quiz.</p></article>
+    </div>
+    <div class="passport reveal">
+      <p class="passport__k">Le Passeport 4 Gestes</p>
+      <p class="passport__t">Tu vois ce que tu sais faire de plus que le trimestre dernier.</p>
+      <ol class="passport__steps"><li><span>1</span>Repères</li><li><span>2</span>Fondations</li><li><span>3</span>Autonomie</li><li><span>4</span>Solidité</li><li><span>5</span>Maîtrise</li></ol>
+      <p class="passport__d">5 paliers sur la technique, l'autonomie et la régularité, un certificat à chaque palier et un re-test filmé tous les 3 mois. Tu te compares à tes propres repères, jamais aux autres. Inclus dans les suivis hebdo et mensuel.</p>
+    </div>
+    <p class="why__app">Avec l'appli, ta journée tient sur un écran&nbsp;: nutrition, hydratation, pas, sommeil, entraînement. Ton bilan de la semaine se prépare tout seul. Tu l'envoies, je l'analyse, j'ajuste.</p>
+    <div class="door reveal" id="f-analyse">
+      <div>
+        <p class="door__k">Pas prêt à t'engager&nbsp;? Commence par l'Analyse 4 Gestes.</p>
+        <p>1&nbsp;h en tête-à-tête à Fitness Park Le Brezet&nbsp;: je filme au ralenti tes 4 gestes de base (squat, charnière de hanche, pousser, tirer), je corrige sur place, puis on refilme. Tu repars avec la vidéo avant/après, une fiche PDF de tes 3 priorités et un contrôle à J+30, à distance, par vidéo. Si tu signes un Suivi Hebdomadaire dans les 15 jours, les 80&nbsp;€ sont déduits en entier.</p>
+        <p class="door__g"><strong>Garantie</strong> « Si tu n'as rien appris d'utile, je te rembourse sous 48&nbsp;h. »</p>
+        <p class="door__micro">Accès à Fitness Park non inclus.</p>
+      </div>
+      <div class="door__side">
+        <p class="door__price">80&nbsp;€</p>
+        <a class="btn btn--yellow" href="#contact" data-format="Analyse 4 Gestes" data-choix="Analyse 4 Gestes">Réserver mon Analyse 4 Gestes</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -400,63 +434,24 @@
       <h2 class="h2" id="plateforme-titre">Ton coach.<br>Dans ta poche.</h2>
       <p class="lead">Entre deux séances, tu n'es jamais seul. Ton espace membre et ton appli de suivi, développés par moi pour les personnes que j'accompagne.</p>
     </header>
-    <div class="cf" data-cf role="region" aria-roledescription="carrousel" aria-label="Écrans de l'application">
-      <ul class="cf__track" data-cf-track>
-          <li class="cf__item" data-cf-item role="group" aria-roledescription="écran" aria-label="1 sur 5 : Ton tableau de bord"><div class="phone phone--deck"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/espace-accueil.webp" alt="Ton tableau de bord dans l'application Coach Neiram" width="600" height="1299" loading="lazy" decoding="async" draggable="false"></div></div></li>
-          <li class="cf__item" data-cf-item role="group" aria-roledescription="écran" aria-label="2 sur 5 : Tes progrès, en chiffres"><div class="phone phone--deck"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/espace-progression.webp" alt="Tes progrès, en chiffres dans l'application Coach Neiram" width="600" height="1299" loading="lazy" decoding="async" draggable="false"></div></div></li>
-          <li class="cf__item" data-cf-item role="group" aria-roledescription="écran" aria-label="3 sur 5 : Ta journée en un coup d'œil"><div class="phone phone--deck"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/appli-journal.webp" alt="Ta journée en un coup d'œil dans l'application Coach Neiram" width="600" height="1299" loading="lazy" decoding="async" draggable="false"></div></div></li>
-          <li class="cf__item" data-cf-item role="group" aria-roledescription="écran" aria-label="4 sur 5 : Ton coach, en direct"><div class="phone phone--deck"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/espace-messages.webp" alt="Ton coach, en direct dans l'application Coach Neiram" width="600" height="1299" loading="lazy" decoding="async" draggable="false"></div></div></li>
-          <li class="cf__item" data-cf-item role="group" aria-roledescription="écran" aria-label="5 sur 5 : Tes séances dans la poche"><div class="phone phone--deck"><div class="phone__screen"><img class="is-on" src="assets/img/plateforme/appli-seances.webp" alt="Tes séances dans la poche dans l'application Coach Neiram" width="600" height="1299" loading="lazy" decoding="async" draggable="false"></div></div></li>
-      </ul>
-      <div class="cf__ui">
-        <button class="cf__arrow" type="button" data-cf-prev aria-label="Écran précédent"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="cf__text" aria-live="polite"><p class="cf__cap" data-cf-cap hidden><strong>Ton tableau de bord.</strong> Ton bilan, ton prochain rendez-vous, mon dernier retour.</p><p class="cf__cap" data-cf-cap hidden><strong>Tes progrès, en chiffres.</strong> Poids, régularité, classement : tout se met à jour à chaque bilan.</p><p class="cf__cap" data-cf-cap hidden><strong>Ta journée en un coup d'œil.</strong> Un score qui résume nutrition, hydratation, pas, sommeil et entraînement.</p><p class="cf__cap" data-cf-cap hidden><strong>Ton coach, en direct.</strong> Une question, une vidéo de ta technique : je te réponds sous 24 à 48 h.</p><p class="cf__cap" data-cf-cap hidden><strong>Tes séances dans la poche.</strong> Chaque exercice, tes charges, tes répétitions. Tu sais quoi faire en arrivant.</p></div>
-        <button class="cf__arrow" type="button" data-cf-next aria-label="Écran suivant"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      </div>
-      <div class="cf__dots" data-cf-dots></div>
-    </div>
     <div class="showcase reveal" data-showcase>
       <div class="showcase__copy">
-        <p class="showcase__label">Ton espace membre</p>
+        <p class="showcase__label">Ton espace membre et ton appli</p>
         <h3 class="showcase__title">Tout ton suivi au même endroit.</h3>
-        <div class="sc-tabs" role="tablist" aria-label="Ton espace membre">
-          <button class="sc-tab" role="tab" id="esp-t0" aria-controls="esp-p0" aria-selected="true"><span class="sc-tab__n">01</span><span class="sc-tab__t">Ton tableau de bord.</span><span class="sc-tab__d"><span>Ton bilan de la semaine, ton prochain rendez-vous, le dernier retour de ton coach. Tu ouvres, tu sais quoi faire.</span></span><span class="sc-tab__bar"><i></i></span></button>
-          <button class="sc-tab" role="tab" id="esp-t1" aria-controls="esp-p1" aria-selected="false"><span class="sc-tab__n">02</span><span class="sc-tab__t">Ton coach, en direct.</span><span class="sc-tab__d"><span>Une question, une douleur, un créneau à décaler ? Tu m'écris en privé. Pour la technique, tu envoies ta vidéo et je te corrige sous 24 à 48 h.</span></span><span class="sc-tab__bar"><i></i></span></button>
-          <button class="sc-tab" role="tab" id="esp-t2" aria-controls="esp-p2" aria-selected="false"><span class="sc-tab__n">03</span><span class="sc-tab__t">Tes progrès, en chiffres.</span><span class="sc-tab__d"><span>Poids, tour de taille, énergie, régularité des séances : tout se met à jour à chaque bilan. Tu vois le chemin parcouru, même les semaines où le miroir ne dit rien.</span></span><span class="sc-tab__bar"><i></i></span></button>
-          <button class="sc-tab" role="tab" id="esp-t3" aria-controls="esp-p3" aria-selected="false"><span class="sc-tab__n">04</span><span class="sc-tab__t">Des modules pour comprendre.</span><span class="sc-tab__d"><span>Entraînement, nutrition, récupération, habitudes. Des leçons courtes, à ton rythme. À la fin, tu sais t'entraîner seul.</span></span><span class="sc-tab__bar"><i></i></span></button>
-          <button class="sc-tab" role="tab" id="esp-t4" aria-controls="esp-p4" aria-selected="false"><span class="sc-tab__n">05</span><span class="sc-tab__t">Une communauté de membres.</span><span class="sc-tab__d"><span>Records, victoires, séances à plusieurs à Fitness Park. Le groupe te porte les jours sans motivation.</span></span><span class="sc-tab__bar"><i></i></span></button>
+        <div class="sc-tabs" role="tablist" aria-label="La plateforme Coach Neiram">
+          <button class="sc-tab" type="button" role="tab" id="esp-t0" aria-controls="esp-p0" aria-selected="true" data-dock="Victoires"><span class="sc-tab__n">01</span><span class="sc-tab__t">Une communauté de membres.</span><span class="sc-tab__d"><span>Records, victoires, séances à plusieurs à Fitness Park. Le groupe te porte les jours sans motivation.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" type="button" role="tab" id="esp-t1" aria-controls="esp-p1" aria-selected="false" data-dock="Académie"><span class="sc-tab__n">02</span><span class="sc-tab__t">L'Académie, avec ses quiz.</span><span class="sc-tab__d"><span>Entraînement, nutrition, récupération, habitudes&nbsp;: des leçons courtes, chacune validée par un quiz. À la fin, tu sais t'entraîner seul.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" type="button" role="tab" id="esp-t2" aria-controls="esp-p2" aria-selected="false" data-dock="Journal"><span class="sc-tab__n">03</span><span class="sc-tab__t">Ton appli de suivi.</span><span class="sc-tab__d"><span>Un score qui résume nutrition, hydratation, pas, sommeil et entraînement. Ton bilan de la semaine se prépare tout seul.</span></span><span class="sc-tab__bar"><i></i></span></button>
+          <button class="sc-tab" type="button" role="tab" id="esp-t3" aria-controls="esp-p3" aria-selected="false" data-dock="Messages"><span class="sc-tab__n">04</span><span class="sc-tab__t">Ton coach, en direct.</span><span class="sc-tab__d"><span>Une question, un créneau à décaler&nbsp;? Tu m'écris en privé. Pour la technique, tu envoies ta vidéo et je te corrige sous 24 à 48&nbsp;h.</span></span><span class="sc-tab__bar"><i></i></span></button>
         </div>
       </div>
       <div class="showcase__device">
         <div class="phone">
           <div class="phone__screen">
-            <img role="tabpanel" tabindex="0" id="esp-p0" aria-labelledby="esp-t0" data-shot class="is-on" src="assets/img/plateforme/espace-accueil.webp" alt="Écran d'accueil de l'espace membre : bilan de la semaine envoyé, prochain rendez-vous et retour du coach" width="600" height="1299" loading="lazy" decoding="async">
-            <img role="tabpanel" tabindex="0" id="esp-p1" aria-labelledby="esp-t1" data-shot src="assets/img/plateforme/espace-messages.webp" alt="Messagerie privée entre un membre et Marien, avec une consigne d'ajustement du programme" width="600" height="1299" loading="lazy" decoding="async">
-            <img role="tabpanel" tabindex="0" id="esp-p2" aria-labelledby="esp-t2" data-shot src="assets/img/plateforme/espace-progression.webp" alt="Page Ma progression : bilans envoyés, régularité des séances, évolution du poids et courbes" width="600" height="1299" loading="lazy" decoding="async">
-            <img role="tabpanel" tabindex="0" id="esp-p3" aria-labelledby="esp-t3" data-shot src="assets/img/plateforme/espace-modules.webp" alt="Liste des modules d'apprentissage : bases de l'entraînement, nutrition simple, récupération" width="600" height="1299" loading="lazy" decoding="async">
-            <img role="tabpanel" tabindex="0" id="esp-p4" aria-labelledby="esp-t4" data-shot src="assets/img/plateforme/espace-victoires.webp" alt="Mur des victoires de la communauté avec un record au squat" width="600" height="1299" loading="lazy" decoding="async">
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="showcase showcase--rev reveal" data-showcase>
-      <div class="showcase__copy">
-        <p class="showcase__label">Ton appli de suivi</p>
-        <h3 class="showcase__title">Ta journée, mesurée sans prise de tête.</h3>
-        <div class="sc-tabs" role="tablist" aria-label="Ton appli de suivi">
-          <button class="sc-tab" role="tab" id="app-t0" aria-controls="app-p0" aria-selected="true"><span class="sc-tab__n">01</span><span class="sc-tab__t">Ta journée en un coup d'œil.</span><span class="sc-tab__d"><span>Un score qui résume nutrition, hydratation, pas, sommeil et entraînement. Tu sais ce qui reste à faire avant ce soir.</span></span><span class="sc-tab__bar"><i></i></span></button>
-          <button class="sc-tab" role="tab" id="app-t1" aria-controls="app-p1" aria-selected="false"><span class="sc-tab__n">02</span><span class="sc-tab__t">Tes séances dans la poche.</span><span class="sc-tab__d"><span>Ton programme, tes créneaux, et un plan B quand la semaine déraille : séances sans matériel de 15, 30 ou 45 minutes.</span></span><span class="sc-tab__bar"><i></i></span></button>
-          <button class="sc-tab" role="tab" id="app-t2" aria-controls="app-p2" aria-selected="false"><span class="sc-tab__n">03</span><span class="sc-tab__t">Ton sommeil et ton stress, notés chaque jour.</span><span class="sc-tab__d"><span>Tes nuits, ta qualité de sommeil, ton niveau de stress. Et des conseils concrets quand ça coince.</span></span><span class="sc-tab__bar"><i></i></span></button>
-          <button class="sc-tab" role="tab" id="app-t3" aria-controls="app-p3" aria-selected="false"><span class="sc-tab__n">04</span><span class="sc-tab__t">Ton bilan de la semaine, tout seul.</span><span class="sc-tab__d"><span>Séances, poids, calories, pas, hydratation : ton bilan se prépare automatiquement. Tu l'envoies, je l'analyse et j'ajuste.</span></span><span class="sc-tab__bar"><i></i></span></button>
-        </div>
-      </div>
-      <div class="showcase__device">
-        <div class="phone">
-          <div class="phone__screen">
-            <img role="tabpanel" tabindex="0" id="app-p0" aria-labelledby="app-t0" data-shot class="is-on" src="assets/img/plateforme/appli-journal.webp" alt="Journal du jour de l'appli : score de la journée, calories et macros, suggestions de repas" width="600" height="1299" loading="lazy" decoding="async">
-            <img role="tabpanel" tabindex="0" id="app-p1" aria-labelledby="app-t1" data-shot src="assets/img/plateforme/appli-seances.webp" alt="Onglet Séances : créneaux de la semaine, mode semaine difficile et bibliothèque de séances sans matériel" width="600" height="1299" loading="lazy" decoding="async">
-            <img role="tabpanel" tabindex="0" id="app-p2" aria-labelledby="app-t2" data-shot src="assets/img/plateforme/appli-sommeil.webp" alt="Onglet Sommeil : moyenne sur 7 jours, conseils pour mieux dormir, gestion du stress et historique des nuits" width="600" height="1299" loading="lazy" decoding="async">
-            <img role="tabpanel" tabindex="0" id="app-p3" aria-labelledby="app-t3" data-shot src="assets/img/plateforme/appli-bilan.webp" alt="Bilan de la semaine généré par l'appli : score d'adhérence, sommeil, poids, calories, pas et eau" width="600" height="1299" loading="lazy" decoding="async">
+            <div role="tabpanel" id="esp-p0" aria-labelledby="esp-t0" data-shot class="is-on"><img src="assets/img/plateforme/espace-victoires.webp" alt="Mur des victoires de la communauté avec un record au squat" width="600" height="1299" loading="lazy" decoding="async"></div>
+            <div role="tabpanel" id="esp-p1" aria-labelledby="esp-t1" data-shot><img src="assets/img/plateforme/espace-modules.webp" alt="Académie : liste des modules d'apprentissage, bases de l'entraînement, nutrition simple, récupération" width="600" height="1299" loading="lazy" decoding="async"></div>
+            <div role="tabpanel" id="esp-p2" aria-labelledby="esp-t2" data-shot><img src="assets/img/plateforme/appli-journal.webp" alt="Journal du jour de l'appli : score de la journée, calories et macros, suggestions de repas" width="600" height="1299" loading="lazy" decoding="async"></div>
+            <div role="tabpanel" id="esp-p3" aria-labelledby="esp-t3" data-shot><img src="assets/img/plateforme/espace-messages.webp" alt="Messagerie privée entre un membre et Marien, avec une consigne d'ajustement du programme" width="600" height="1299" loading="lazy" decoding="async"></div>
           </div>
         </div>
       </div>
@@ -465,43 +460,18 @@
       <div class="desk__copy">
         <p class="showcase__label">Aussi sur ordinateur</p>
         <h3 class="h3">Ton espace, sur grand écran.</h3>
-        <p>Téléphone, tablette ou ordinateur : tu retrouves tes bilans, tes messages et tes courbes partout. Installe-le sur ton écran d'accueil comme une appli.</p>
+        <p>Téléphone, tablette ou ordinateur&nbsp;: tu retrouves tes bilans, tes messages et tes courbes partout.</p>
       </div>
-      <div class="browser" data-tilt-in>
+      <div class="browser">
         <div class="browser__bar"><i></i><i></i><i></i><span>Ton espace coaching · Coach Neiram</span></div>
         <img src="assets/img/plateforme/bureau-progression.webp" alt="Espace membre sur ordinateur : page Ma progression avec courbes de poids, tour de taille et énergie" width="1440" height="900" loading="lazy" decoding="async">
       </div>
     </div>
     <div class="platform__cta reveal">
-      <a class="btn btn--yellow" href="#trouver">Je veux mon espace</a>
-      <a class="link" href="https://coach-neiram-os.pelissier-marien.workers.dev/" rel="noopener">Déjà membre ? Accéder à mon espace</a>
+      <a class="btn btn--yellow" href="#formules">Je veux mon espace</a>
+      <a class="link" href="https://coach-neiram-os.pelissier-marien.workers.dev/" rel="noopener">Déjà membre&nbsp;? Accéder à mon espace</a>
     </div>
     <p class="platform__note">Captures de l'interface réelle. Données et prénoms de démonstration.</p>
-  </div>
-</section>
-
-<!-- ===== MÉTHODE (haltère 3D) ===== -->
-<section class="chapter chapter--dark method3d" id="methode" aria-labelledby="methode-titre">
-  <div class="wrap method">
-    <div class="method__aside">
-      <div class="head head--left method__head">
-        <p class="kicker">Ma méthode</p>
-        <h2 class="h2" id="methode-titre">Quatre étapes.<br>Un seul cap.</h2>
-        <p class="lead">Un coaching sportif sur mesure, construit autour de ta vie réelle.</p>
-      </div>
-      <div class="m3d" data-m3d tabindex="0" role="img" aria-label="Haltère Coach Neiram en 3D. Fais-le tourner avec le doigt, la souris ou les flèches du clavier.">
-        <canvas></canvas>
-        <svg class="m3d__fallback" viewBox="0 0 52 24" aria-hidden="true"><rect x="0" y="5" width="7" height="14" rx="2" fill="#ffd60a"/><rect x="8" y="1" width="7" height="22" rx="2" fill="#ffd60a"/><rect x="15" y="10" width="22" height="4" rx="1" fill="#ffd60a"/><rect x="37" y="1" width="7" height="22" rx="2" fill="#ffd60a"/><rect x="45" y="5" width="7" height="14" rx="2" fill="#ffd60a"/></svg>
-        <p class="m3d__hint" aria-hidden="true"><span class="m3d__hand"></span>Fais-le tourner</p>
-        <ol class="m3d__dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
-      </div>
-    </div>
-    <ol class="method__steps" data-steps>
-      <li class="step"><span class="step__n">01</span><h3 class="h3">Évaluer</h3><p>On part de ton niveau réel, de ton objectif et du temps dont tu disposes. Un bilan complet, sans jugement.</p></li>
-      <li class="step"><span class="step__n">02</span><h3 class="h3">Construire</h3><p>Un plan clair qui tient dans ta semaine. La régularité fait les résultats.</p></li>
-      <li class="step"><span class="step__n">03</span><h3 class="h3">Accompagner</h3><p>Correction technique, ajustements, réponses rapides sur ta plateforme. Tu avances encadré.</p></li>
-      <li class="step"><span class="step__n">04</span><h3 class="h3">Rendre autonome</h3><p>Tu comprends chaque exercice et chaque choix. Tes progrès durent, même sans moi.</p></li>
-    </ol>
   </div>
 </section>
 
@@ -511,26 +481,52 @@
   <div class="wrap">
     <header class="head">
       <p class="kicker">Tarifs du coaching à Clermont-Ferrand et en ligne</p>
-      <h2 class="h2" id="formules-titre">Choisis ton<br>accompagnement.</h2>
-      <p class="lead">En salle à Clermont-Ferrand ou en ligne partout en France. Chaque suivi inclut la plateforme Coach Neiram, sa communauté et mon application de suivi. Des prix affichés.</p>
+      <h2 class="h2" id="formules-titre">Choisis ton suivi.</h2>
+      <p class="lead">En salle à Clermont-Ferrand ou en ligne partout en France. Chaque suivi comprend la plateforme, la communauté et l'appli de suivi. Les prix sont affichés.</p>
     </header>
 
-    <div class="ftabs" role="tablist" aria-label="Type de coaching">
-      <button type="button" role="tab" id="ft-0" aria-controls="fg-0" aria-selected="true">En salle</button>
-      <button type="button" role="tab" id="ft-1" aria-controls="fg-1" aria-selected="false">En ligne</button>
-    </div>
-    <div class="groupe groupe--first" id="fg-0" role="tabpanel" aria-labelledby="ft-0">
-    <h3 class="groupe__title">En salle, à Fitness Park Clermont Le Brezet</h3>
-    <div class="plans plans--2">
-      <article class="plan plan--feature" id="f-hebdo" style="background:var(--mist)">
-        <p class="plan__tag">Le plus complet</p>
-        <h4 class="plan__name">Suivi Hebdomadaire</h4>
-        <p class="plan__hook">Le cadre le plus complet.</p>
-        <p class="plan__for">Tu veux un coach à tes côtés chaque semaine, quel que soit ton objectif.</p>
+    <div class="plans plans--rail" tabindex="0" role="region" aria-label="Les formules de suivi, défilement horizontal" data-rail>
+      <article class="plan plan--feature plan--auto" id="f-autonome">
+        <p class="plan__badge">Recommandé si tu débutes</p>
+        <p class="plan__tag">En salle · 12 semaines</p>
+        <h3 class="plan__name">AUTONOME 90</h3>
+        <p class="plan__hook">12 semaines pour être autonome en salle.</p>
+        <p class="plan__for">Tu débutes ou tu reprends. En 12 semaines, tu apprends à mener seul ta séance à Fitness Park&nbsp;: régler les machines, t'échauffer, faire tes 4 gestes proprement, choisir tes charges. On le vérifie ensemble à la dernière séance.</p>
         <ul class="plan__list">
-          <li>1 séance individuelle par semaine</li>
+          <li>Analyse 4 Gestes filmée au départ, avec tes repères</li>
+          <li>1 séance individuelle par semaine et ton programme en autonomie dans l'appli</li>
+          <li>Le parcours Académie « Autonome », avec ses quiz</li>
+          <li>Re-tests filmés à mi-parcours et en semaine 12&nbsp;: comparaison J0 / J90</li>
+          <li>Le « permis salle » à la 12e séance&nbsp;: tu mènes ta séance seul, devant moi</li>
+          <li>Certificat d'autonomie et remise des diplômes de la promo, chaque trimestre</li>
+        </ul>
+        <p class="plan__price">840&nbsp;€ <small>pour les 12 semaines (3 × 280&nbsp;€) · à deux&nbsp;: 590&nbsp;€ par personne</small></p>
+        <details class="garantie">
+          <summary><strong>Garantie de présence</strong> <span>Lire les conditions</span></summary>
+          <p>« Tu viens à tes 12 séances, tu fais tes séances en autonomie et tu passes ton re-test de la semaine 12. Si, à ce re-test, tu n'as pas progressé sur au moins 2 de tes 4 gestes, mesuré en vidéo, je t'offre le bloc suivant&nbsp;: 4 semaines de suivi, séances comprises. »</p>
+          <ul>
+            <li>Conditions de présence, toutes requises&nbsp;: 12 séances faites en 14 semaines au plus&nbsp;; 2 reports au plus, demandés au moins 24&nbsp;h avant et rattrapés dans les 2 semaines&nbsp;; au moins 2 séances en autonomie notées dans l'appli pendant 10 des 12 semaines&nbsp;; parcours Académie validé&nbsp;; re-test fait en semaine 12.</li>
+            <li>« Progresser », défini à l'avance et mesuré sur vidéo&nbsp;: sur au moins 2 des 4 gestes, plus de répétitions propres à charge égale, ou plus de charge pour le même nombre de répétitions propres, par rapport à tes repères de départ. Les vidéos J0 et J90 te sont montrées.</li>
+            <li>Une fois par personne, seulement pour AUTONOME 90, compensée en séances, jamais en argent. Arrêt médical ou grossesse&nbsp;: le programme est suspendu, la garantie n'est pas déclenchée. Douleur&nbsp;: on arrête et je t'oriente vers un professionnel de santé&nbsp;; la garantie est suspendue.</li>
+          </ul>
+          <p class="garantie__no">Ce n'est pas une garantie de résultat&nbsp;: aucun poids, aucune mensuration, aucune charge n'est promis.</p>
+        </details>
+        <a class="btn btn--yellow" href="#contact" data-format="En salle" data-choix="AUTONOME 90">Demander mon appel offert</a>
+      </article>
+      <article class="plan" id="f-hebdo">
+        <p class="plan__tag">Suivi Passeport · en salle · le plus complet</p>
+        <h3 class="plan__name">Suivi Hebdomadaire</h3>
+        <p class="plan__hook">Ton coach à tes côtés, chaque semaine.</p>
+        <p class="plan__for">Tu veux ton coach chaque semaine, ou tu as fini AUTONOME 90 et tu continues.</p>
+        <ul class="plan__list">
+          <li>1re séance&nbsp;: ton Analyse 4 Gestes filmée</li>
+          <li>1 séance individuelle par semaine, en tête-à-tête</li>
+          <li>Le Passeport 4 Gestes&nbsp;: 5 paliers, un certificat à chaque palier</li>
+          <li>Un re-test filmé toutes les 12 semaines&nbsp;: tu compares ton geste</li>
+          <li>En engagement 6 et 12 mois&nbsp;: ton créneau réservé chaque semaine</li>
           <li>Programme en autonomie entre les séances</li>
           <li>Recommandations alimentaires adaptées à ton objectif</li>
+          <li>Retours vidéo sous 24 à 48&nbsp;h</li>
           <li>Préparation compétition incluse</li>
         </ul>
         <table class="rates" aria-label="Tarifs du Suivi Hebdomadaire selon l'engagement">
@@ -538,73 +534,196 @@
           <tr><td>Engagement 6 mois</td><td>250 € / mois</td></tr>
           <tr><td>Engagement 12 mois</td><td>220 € / mois</td></tr>
         </table>
-        <a class="btn btn--yellow" href="#contact" data-formule="Suivi Hebdomadaire — intensif" data-format="En salle">Appel offert pour ce suivi</a>
+        <p class="plan__week">dès 50,80&nbsp;€ la semaine, séance comprise</p>
+        <p class="plan__duo">À deux&nbsp;: 195, 175 ou 155&nbsp;€ / mois par personne</p>
+        <a class="btn btn--line" href="#contact" data-formule="Suivi Hebdomadaire — intensif" data-format="En salle" data-choix="Suivi Hebdomadaire">Demander mon appel offert</a>
       </article>
-      <article class="plan" id="f-mensuel" style="background:var(--mist)">
-        <p class="plan__tag">Sans engagement</p>
-        <h4 class="plan__name">Suivi Mensuel</h4>
+      <article class="plan" id="f-mensuel">
+        <p class="plan__tag">Suivi Passeport · en salle · sans engagement</p>
+        <h3 class="plan__name">Suivi Mensuel</h3>
         <p class="plan__hook">Ton cap, ajusté chaque mois.</p>
         <p class="plan__for">Tu t'entraînes déjà seul et tu veux un regard expert régulier.</p>
         <ul class="plan__list">
-          <li>1 séance individuelle par mois : bilan, technique, ajustements</li>
-          <li>Programme en autonomie</li>
+          <li>1re séance&nbsp;: ton Analyse 4 Gestes filmée</li>
+          <li>1 séance individuelle par mois&nbsp;: bilan, technique, ajustements</li>
+          <li>Le Passeport 4 Gestes&nbsp;: 5 paliers, un certificat à chaque palier</li>
+          <li>Un re-test filmé tous les 3 mois</li>
+          <li>Programme en autonomie entre les séances</li>
           <li>Recommandations alimentaires adaptées à ton objectif</li>
+          <li>Retours vidéo sous 24 à 48&nbsp;h</li>
         </ul>
-        <p class="plan__price">210 € <small>par mois</small></p>
-        <a class="btn btn--line" href="#contact" data-formule="Suivi Mensuel — autonomie" data-format="En salle">Appel offert pour ce suivi</a>
+        <p class="plan__price">210&nbsp;€ <small>par mois, sans engagement · soit 48,50&nbsp;€ par semaine · à deux&nbsp;: 150&nbsp;€ par personne</small></p>
+        <a class="btn btn--line" href="#contact" data-formule="Suivi Mensuel — autonomie" data-format="En salle" data-choix="Suivi Mensuel">Demander mon appel offert</a>
+      </article>
+      <article class="plan" id="f-ligne">
+        <p class="plan__tag">Partout en France</p>
+        <h3 class="plan__name">Coaching en ligne</h3>
+        <p class="plan__hook">La même méthode, où que tu sois.</p>
+        <p class="plan__for">Tu ne peux pas venir à Clermont-Ferrand et tu veux un vrai suivi individuel.</p>
+        <ul class="plan__list">
+          <li>Démarrage par une Analyse 4 Gestes à distance, sur tes vidéos</li>
+          <li>Programme personnalisé, mis à jour selon ta progression</li>
+          <li>Recommandations alimentaires adaptées à ton objectif</li>
+          <li>Correction technique par vidéo, retour sous 48&nbsp;h</li>
+          <li>Visio chaque semaine si besoin</li>
+        </ul>
+        <p class="plan__price">150&nbsp;€ <small>par mois · soit 34,60&nbsp;€ par semaine</small></p>
+        <a class="btn btn--line" href="#contact" data-format="En ligne" data-choix="Coaching en ligne">Demander mon appel offert</a>
       </article>
     </div>
-
-    </div>
-    <div class="groupe" id="fg-1" role="tabpanel" aria-labelledby="ft-1">
-      <h3 class="groupe__title">En ligne, partout en France</h3>
-      <div class="plans">
-        <article class="plan" id="f-ligne" style="background:var(--mist)">
-          <p class="plan__tag">Individuel, à distance</p>
-          <h4 class="plan__name">Coaching en ligne</h4>
-          <p class="plan__hook">La même méthode, où que tu sois.</p>
-          <p class="plan__for">Tu ne peux pas venir à Clermont-Ferrand et tu veux un suivi individuel.</p>
-          <ul class="plan__list">
-            <li>Programme personnalisé, mis à jour selon ta progression</li>
-            <li>Recommandations alimentaires adaptées à ton objectif</li>
-            <li>Correction technique par vidéo, retour sous 48 h</li>
-            <li>Visio chaque semaine si besoin</li>
-          </ul>
-          <p class="plan__price">150 € <small>par mois</small></p>
-          <a class="btn btn--line" href="#contact" data-format="En ligne">Appel offert pour ce suivi</a>
-        </article>
-        <article class="plan" id="f-feuvert" style="background:var(--mist)">
-          <p class="plan__tag">En petit groupe · Nouveau</p>
-          <h4 class="plan__name">Feu Vert</h4>
-          <p class="plan__hook">Ta place en salle, en 6 semaines.</p>
-          <p class="plan__for">Tu débutes et tu veux t'entraîner en salle en confiance, avec un petit groupe.</p>
-          <ul class="plan__list">
-            <li>8 gestes de base, appris un par un</li>
-            <li>Corrections vidéo de ton coach, en privé</li>
-            <li>4 missions à réaliser dans ta salle</li>
-            <li>Première cohorte le lundi 18 janvier 2027</li>
-            <li>Plateforme, communauté privée et appli incluses</li>
-          </ul>
-          <p class="plan__price">59 € <small>le cycle de 6 semaines. Ouverture à partir de 8 inscrits. <a class="link" href="cgv-feu-vert.html">CGV Feu Vert</a></small></p>
-          <a class="btn btn--line" href="feu-vert.html">Découvrir Feu Vert</a>
-        </article>
-        <article class="plan" id="f-consult" style="background:var(--mist)">
-          <p class="plan__tag">Visio ou téléphone</p>
-          <h4 class="plan__name">Consultation</h4>
-          <p class="plan__hook">Une heure pour savoir où aller.</p>
-          <p class="plan__for">Tu veux un avis expert sans prendre de suivi.</p>
-          <ul class="plan__list">
-            <li>1 h en visio ou par téléphone</li>
-            <li>Analyse de ton objectif et de ton programme actuel</li>
-            <li>Les priorités à corriger, dans l'ordre</li>
-            <li>40 € déduits si tu démarres un coaching dans les 10 jours</li>
-          </ul>
-          <p class="plan__price">80 € <small>la consultation</small></p>
-          <a class="btn btn--line" href="#contact" data-format="Consultation (1h)">Réserver une consultation</a>
-        </article>
-      </div>
-    </div>
     <p class="note">Prix en euros, TVA non applicable (article 293 B du CGI).</p>
+
+    <div class="duo reveal" id="binome">
+      <div class="duo__head">
+        <p class="duo__k">Option À deux · Binôme</p>
+        <h3 class="duo__t">Entraînez-vous à deux, chacun son programme.</h3>
+        <p>Sur un créneau commun, avec un programme, un passeport et des corrections pour chacun. Chacun signe et paie pour soi&nbsp;: −30&nbsp;% par personne.</p>
+      </div>
+      <table class="duo__table">
+        <caption class="sr-only">Prix par personne en Binôme</caption>
+        <thead><tr><th scope="col">Formule</th><th scope="col">Seul</th><th scope="col">À deux, par personne</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">AUTONOME 90</th><td>840&nbsp;€</td><td>590&nbsp;€</td></tr>
+          <tr><th scope="row">Hebdo 3 mois</th><td>280&nbsp;€ / mois</td><td>195&nbsp;€ / mois</td></tr>
+          <tr><th scope="row">Hebdo 6 mois</th><td>250&nbsp;€ / mois</td><td>175&nbsp;€ / mois</td></tr>
+          <tr><th scope="row">Hebdo 12 mois</th><td>220&nbsp;€ / mois</td><td>155&nbsp;€ / mois</td></tr>
+          <tr><th scope="row">Mensuel</th><td>210&nbsp;€ / mois</td><td>150&nbsp;€ / mois</td></tr>
+        </tbody>
+      </table>
+      <p class="duo__note">Si l'un des deux arrête, l'autre a 30 jours pour trouver un nouveau binôme, ou passe au tarif seul du même engagement. <a class="link" href="#contact" data-format="En salle" data-choix="Binôme (à deux)">Demander un appel à deux</a></p>
+    </div>
+
+    <header class="head head--sub" id="comparer">
+      <h3 class="h2 h2--sub">Compare en un coup d'œil.</h3>
+      <p class="lead">Les suivis ligne par ligne. Tu débutes&nbsp;? Commence par AUTONOME 90.</p>
+    </header>
+    <a class="cmp-star reveal" href="#f-autonome"><span class="cmp-star__k">Recommandé si tu débutes</span><strong>AUTONOME 90</strong><span class="cmp-star__d">12 semaines pour être autonome en salle, permis salle, certificat, garantie de présence.</span><span class="cmp-star__p">840&nbsp;€ <small>pour 12 semaines</small></span></a>
+    <div class="cmp reveal" id="comparatif">
+      <table class="cmp__table">
+        <caption class="sr-only">Comparatif des formules de coaching&nbsp;: en ligne, Suivi Mensuel en salle, Suivi Hebdomadaire en salle (le plus complet). AUTONOME 90 est présenté juste au-dessus.</caption>
+        <colgroup><col class="cmp__c-label"><col><col><col></colgroup>
+        <thead>
+          <tr>
+            <td class="cmp__corner"></td>
+            <th scope="col"><span class="cmp__name">En ligne</span><span class="cmp__price">150&nbsp;€</span><span class="cmp__per">/ mois</span></th>
+            <th scope="col"><span class="cmp__name">Mensuel</span><span class="cmp__price">210&nbsp;€</span><span class="cmp__per">/ mois</span></th>
+            <th scope="col" class="is-reco"><span class="cmp__badge">Le plus complet</span><span class="cmp__name">Hebdo</span><span class="cmp__price"><small>dès</small> 220&nbsp;€</span><span class="cmp__per">/ mois</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Où</th><td>À distance, partout en France</td><td>Fitness Park Le Brezet</td><td class="is-reco">Fitness Park Le Brezet</td></tr>
+          <tr class="is-plus"><th scope="row">Séances individuelles avec ton coach <span class="cmp__plus">en plus en hebdo</span></th><td data-v="no"><span class="sr-only">Non incluses. </span><small>visio chaque semaine si besoin</small></td><td>1 par mois</td><td class="is-reco"><strong>1 par semaine</strong></td></tr>
+          <tr><th scope="row">1re séance&nbsp;: Analyse 4 Gestes filmée</th><td data-v="yes"><span class="sr-only">Incluse, </span><small>à distance</small></td><td data-v="yes"><span class="sr-only">Incluse</span></td><td data-v="yes" class="is-reco"><span class="sr-only">Incluse</span></td></tr>
+          <tr><th scope="row">Programme personnalisé, ajusté selon ta progression</th><td data-v="yes"><span class="sr-only">Inclus</span></td><td data-v="yes"><span class="sr-only">Inclus</span></td><td data-v="yes" class="is-reco"><span class="sr-only">Inclus</span></td></tr>
+          <tr><th scope="row">Recommandations alimentaires</th><td data-v="yes"><span class="sr-only">Incluses</span></td><td data-v="yes"><span class="sr-only">Incluses</span></td><td data-v="yes" class="is-reco"><span class="sr-only">Incluses</span></td></tr>
+          <tr><th scope="row">Correction technique en vidéo</th><td data-v="yes"><span class="sr-only">Incluse, </span>sous 48&nbsp;h</td><td data-v="yes"><span class="sr-only">Incluse, </span>sous 24 à 48&nbsp;h</td><td data-v="yes" class="is-reco"><span class="sr-only">Incluse, </span>sous 24 à 48&nbsp;h</td></tr>
+          <tr><th scope="row">Plateforme&nbsp;: messages privés, appli de suivi, communauté, Académie à quiz</th><td data-v="yes"><span class="sr-only">Inclus</span></td><td data-v="yes"><span class="sr-only">Inclus</span></td><td data-v="yes" class="is-reco"><span class="sr-only">Inclus</span></td></tr>
+          <!-- Ligne « Fichier de suivi Google Sheets » : [à confirmer] par Marien pour chaque formule, non publiée. -->
+          <tr><th scope="row">Passeport 4 Gestes&nbsp;: 5 paliers et certificats</th><td data-v="no"><span class="sr-only">Non inclus</span></td><td data-v="yes"><span class="sr-only">Inclus</span></td><td data-v="yes" class="is-reco"><span class="sr-only">Inclus</span></td></tr>
+          <tr><th scope="row">Re-test filmé tous les 3 mois</th><td data-v="no"><span class="sr-only">Non inclus</span></td><td data-v="yes"><span class="sr-only">Inclus</span></td><td data-v="yes" class="is-reco"><span class="sr-only">Inclus</span></td></tr>
+          <tr class="is-plus"><th scope="row">Créneau réservé chaque semaine <span class="cmp__plus">en plus en hebdo</span></th><td data-v="no"><span class="sr-only">Non inclus</span></td><td data-v="no"><span class="sr-only">Non inclus</span></td><td data-v="yes" class="is-reco"><span class="sr-only">Inclus, </span><small>engagement 6 ou 12 mois</small></td></tr>
+          <tr class="is-plus"><th scope="row">Préparation compétition <span class="cmp__plus">en plus en hebdo</span></th><td data-v="no"><span class="sr-only">Non incluse</span></td><td data-v="no"><span class="sr-only">Non incluse</span></td><td data-v="yes" class="is-reco"><span class="sr-only">Incluse</span></td></tr>
+          <!-- Engagement du coaching en ligne : [à confirmer] par Marien, non publié (cellule laissée vide). -->
+          <tr><th scope="row">Engagement</th><td><span aria-hidden="true">–</span><span class="sr-only">Non précisé, on en parle à l'appel</span></td><td>Sans engagement</td><td class="is-reco">3, 6 ou 12&nbsp;mois</td></tr>
+          <tr><th scope="row">À deux (Binôme), par personne</th><td><span aria-hidden="true">–</span><span class="sr-only">Non proposé</span></td><td>150&nbsp;€</td><td class="is-reco">dès 155&nbsp;€</td></tr>
+          <tr><th scope="row">Appel découverte offert (20&nbsp;min)</th><td data-v="yes"><span class="sr-only">Oui</span></td><td data-v="yes"><span class="sr-only">Oui</span></td><td data-v="yes" class="is-reco"><span class="sr-only">Oui</span></td></tr>
+          <tr class="cmp__anchor"><th scope="row">Soit, par semaine</th><td>34,60&nbsp;€</td><td>48,50&nbsp;€</td><td class="is-reco">de 50,80&nbsp;€ à 64,60&nbsp;€<br><small>séance en salle comprise</small></td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="cmp__corner"></td>
+            <td><a class="cmp__cta" href="#contact" data-format="En ligne" data-choix="Coaching en ligne">Choisir<span class="sr-only"> le coaching en ligne</span></a></td>
+            <td><a class="cmp__cta" href="#contact" data-format="En salle" data-formule="Suivi Mensuel — autonomie" data-choix="Suivi Mensuel">Choisir<span class="sr-only"> le Suivi Mensuel</span></a></td>
+            <td class="is-reco"><a class="cmp__cta cmp__cta--reco" href="#contact" data-format="En salle" data-formule="Suivi Hebdomadaire — intensif" data-choix="Suivi Hebdomadaire">Choisir<span class="sr-only"> le Suivi Hebdomadaire</span></a></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="note">Calcul par semaine&nbsp;: prix mensuel × 12 ÷ 52. Pour comparer&nbsp;: une Analyse 4 Gestes seule coûte 80&nbsp;€, une séance de pack 65 à 75&nbsp;€. Hebdo&nbsp;: 280&nbsp;€ / mois sur 3&nbsp;mois, 250&nbsp;€ sur 6&nbsp;mois, 220&nbsp;€ sur 12&nbsp;mois. Prix en euros, TVA non applicable (article 293 B du CGI).</p>
+
+    <div class="starts">
+      <h3 class="starts__t">Autres façons de commencer</h3>
+      <ul class="starts__list">
+        <li class="start">
+          <p class="start__name">Analyse 4 Gestes <span>80&nbsp;€</span></p>
+          <p>1&nbsp;h en salle, 4 gestes filmés au ralenti, fiche de tes 3 priorités et contrôle à J+30 par vidéo. 80&nbsp;€ déduits en entier si tu prends un Suivi Hebdomadaire dans les 15 jours.</p>
+          <a class="link" href="#contact" data-format="Analyse 4 Gestes" data-choix="Analyse 4 Gestes">Réserver mon Analyse 4 Gestes</a>
+        </li>
+        <li class="start" id="f-consult">
+          <p class="start__name">Revue de programme (visio) <span>80&nbsp;€</span></p>
+          <p>1&nbsp;h en visio pour analyser ton objectif et ton programme actuel. 40&nbsp;€ déduits si tu démarres un coaching dans les 15 jours.</p>
+          <a class="link" href="#contact" data-format="Revue de programme (visio)" data-choix="Revue de programme (visio)">Réserver une revue de programme</a>
+        </li>
+        <li class="start" id="f-feuvert">
+          <p class="start__name">Feu Vert <span>59&nbsp;€</span></p>
+          <p>Débutants, en petit groupe&nbsp;: les 8 gestes de base en 6 semaines. Première cohorte le lundi 18 janvier 2027, ouverture à partir de 8 inscrits. <a class="link" href="cgv-feu-vert.html">CGV Feu Vert</a></p>
+          <a class="link" href="feu-vert.html">Découvrir Feu Vert</a>
+        </li>
+      </ul>
+    </div>
+
+    <details class="quizbox" id="trouver">
+      <summary><span>Pas sûr&nbsp;? Trouve ta formule en 3 questions.</span></summary>
+      <form class="quiz" data-quiz aria-label="Quiz d'orientation">
+        <div class="quiz__top"><span data-count aria-live="polite">Question 1 sur 3</span><div class="quiz__bar" aria-hidden="true"><span></span></div></div>
+        <fieldset class="quiz__step is-on">
+          <legend>Où veux-tu t'entraîner&nbsp;?</legend>
+          <div class="quiz__opts">
+            <label class="opt"><input type="radio" name="q-lieu" value="salle"><span class="opt__card"><strong>En salle, à Clermont-Ferrand</strong><small>Avec moi à Fitness Park Le Brezet.</small></span></label>
+            <label class="opt"><input type="radio" name="q-lieu" value="distance"><span class="opt__card"><strong>À distance</strong><small>Chez toi ou dans ta salle, partout en France.</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz__step">
+          <legend>Ton objectif principal&nbsp;?</legend>
+          <div class="quiz__opts">
+            <label class="opt"><input type="radio" name="q-objectif" value="Perte de poids"><span class="opt__card"><strong>Perdre du poids</strong><small>Affiner, perdre du gras durablement.</small></span></label>
+            <label class="opt"><input type="radio" name="q-objectif" value="Reprendre une activité"><span class="opt__card"><strong>Reprendre le sport</strong><small>Après une longue pause, sans te blesser.</small></span></label>
+            <label class="opt"><input type="radio" name="q-objectif" value="Prise de masse"><span class="opt__card"><strong>Prendre du muscle</strong><small>Construire du muscle, avec méthode.</small></span></label>
+            <label class="opt"><input type="radio" name="q-objectif" value="Prise de force"><span class="opt__card"><strong>Devenir plus fort</strong><small>Squat, développé, soulevé de terre.</small></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="quiz__step">
+          <legend>De quel accompagnement as-tu besoin&nbsp;?</legend>
+          <div class="quiz__opts quiz__opts--3">
+            <label class="opt"><input type="radio" name="q-rythme" value="semaine"><span class="opt__card"><strong>Un coach chaque semaine</strong><small>Le cadre le plus complet.</small></span></label>
+            <label class="opt"><input type="radio" name="q-rythme" value="mois"><span class="opt__card"><strong>Un point régulier</strong><small>Je m'entraîne seul, je veux un regard expert.</small></span></label>
+            <label class="opt"><input type="radio" name="q-rythme" value="groupe"><span class="opt__card"><strong>Apprendre les bases</strong><small>6 semaines en petit groupe, dès 59 €.</small></span></label>
+          </div>
+        </fieldset>
+        <div class="quiz__result" data-result tabindex="-1" hidden></div>
+        <div class="quiz__nav"><button type="button" class="quiz__back" hidden>← Retour</button><a class="link" href="#formules">Voir toutes les formules</a></div>
+      </form>
+    </details>
+  </div>
+</section>
+
+<!-- ===== OFFRIR (remonte après les formules du 15/11 au 15/01) ===== -->
+<section class="chapter chapter--dark offrir" id="offrir" aria-labelledby="offrir-titre">
+  <div class="wrap offrir__in">
+    <header class="head offrir__head">
+      <p class="kicker kicker--new">Offrir</p>
+      <h2 class="h2" id="offrir-titre">Offre un vrai départ.</h2>
+      <p class="lead">Une analyse filmée, 30 jours pour pratiquer et un re-test en salle&nbsp;: la carte BASE 30. Ou une séance, un pack, une année de suivi, à Fitness Park Clermont Le Brezet.</p>
+    </header>
+    <div class="offrir__body">
+      <!-- offrir:debut (généré par tools/cartes.mjs depuis data/cartes.json) -->
+<div class="signature reveal">
+        <div class="signature__visual"><div class="coffret" aria-hidden="true"><div class="coffret__env"><span class="coffret__flap"></span></div><div class="coffret__note"><span class="coffret__to">Pour Julie,</span><span class="coffret__msg">ton message, écrit sur la carte</span></div><div class="coffret__card"><div class="cc cc--signature" aria-hidden="true"><span class="cc__brand"><svg class="cc__logo" viewBox="0 0 52 24" aria-hidden="true"><rect x="0" y="5" width="7" height="14" rx="2"/><rect x="8" y="1" width="7" height="22" rx="2"/><rect x="15" y="10" width="22" height="4" rx="1"/><rect x="37" y="1" width="7" height="22" rx="2"/><rect x="45" y="5" width="7" height="14" rx="2"/></svg><b>Coach Neiram</b></span><span class="cc__chip"></span><span class="cc__label">Carte cadeau</span><span class="cc__name">BASE 30</span><span class="cc__meta">analyse · 30 jours · re-test</span><span class="cc__valid">Valable 12 mois</span></div></div><div class="coffret__qr"><span class="coffret__code"></span><span>Vidéo de 30 s de Marien, à ton prénom</span></div></div></div>
+        <div class="signature__body">
+          <p class="signature__k">La carte signature</p>
+          <h3 class="signature__t">BASE 30 : l'analyse, 30 jours, le re-test</h3>
+          <p class="signature__p">Solo 139&nbsp;€ · Duo 239&nbsp;€</p>
+          <ul class="gift__list"><li>1 h d'Analyse 4 Gestes en tête-à-tête : squat, charnière de hanche, pousser, tirer, filmés au ralenti</li><li>La vidéo avant/après correction du geste et une fiche PDF avec 3 priorités</li><li>30 jours dans l'appli, avec un plan construit à partir de la fiche</li><li>Un re-test filmé en salle à J+30 : la comparaison J0 / J+30 de son propre geste</li></ul>
+          <p class="gift__guarantee"><strong>Garantie</strong> « Si tu n'as rien appris d'utile, je te rembourse sous 48 h. »</p>
+          <div class="actions"><a class="btn btn--yellow" href="cartes-cadeaux.html#base30">Découvrir BASE 30</a></div>
+        </div>
+      </div>
+      <ul class="offer-rail" role="list"><li><a class="offer-tile" href="cartes-cadeaux.html#seances"><span class="offer-tile__k">Offrir des séances</span><strong>Analyse 4 Gestes ou pack de 3, 5, 10 séances</strong><span class="offer-tile__p">dès 80&nbsp;€</span></a></li><li><a class="offer-tile" href="cartes-cadeaux.html#suivis"><span class="offer-tile__k">Offrir un suivi</span><strong>1 mois, 3 mois ou une année de coaching</strong><span class="offer-tile__p">dès 280&nbsp;€</span></a></li><li><a class="offer-tile offer-tile--year" href="cartes-cadeaux.html#annee"><span class="offer-tile__k">CAP 365</span><strong>Une année de Suivi Hebdomadaire</strong><span class="offer-tile__p">2 640&nbsp;€, soit 220&nbsp;€ / mois</span></a></li></ul>
+      <p class="season-note" data-jusquau="2027-01-15">Pour Noël, la carte DÉCLIC à 99&nbsp;€ est en vente jusqu'au 15/01/2027. <a href="cartes-cadeaux.html#noel">Voir la sélection de Noël</a></p>
+<!-- offrir:fin -->
+      <p class="offrir__micro">Carte nominative, valable 12 mois. Accès à Fitness Park compris pour les 2 visites BASE 30, non inclus pour les autres cartes.</p>
+      <div class="actions"><a class="btn btn--yellow" href="cartes-cadeaux.html">Voir les cartes cadeaux</a></div>
+    </div>
   </div>
 </section>
 
@@ -634,13 +753,28 @@
   </div>
 </section>
 
-<!-- ===== CARTES CADEAUX (saison) ===== -->
-<section class="chapter chapter--tight" aria-label="Cartes cadeaux">
-  <div class="wrap">
-    <div class="season reveal">
-      <div><strong>Offre un coaching pour Noël.</strong><p>Cartes DÉCLIC, ÉLAN et CAP 90 : un coaching à Fitness Park Le Brezet, prêt à offrir.</p></div>
-      <a class="btn" href="cartes-cadeaux.html">Voir les cartes cadeaux</a>
+<!-- ===== MÉTHODE ===== -->
+<section class="chapter chapter--dark method3d" id="methode" aria-labelledby="methode-titre">
+  <div class="wrap method">
+    <div class="method__aside">
+      <div class="head head--left method__head">
+        <p class="kicker">Ma méthode</p>
+        <h2 class="h2" id="methode-titre">Quatre étapes.<br>Un seul cap.</h2>
+        <p class="lead">Un coaching sportif sur mesure, construit autour de ta vie réelle.</p>
+      </div>
+      <div class="m3d" data-m3d tabindex="0" role="img" aria-label="Haltère Coach Neiram en 3D. Fais-le tourner avec la souris ou les flèches du clavier.">
+        <canvas></canvas>
+        <svg class="m3d__fallback" viewBox="0 0 52 24" aria-hidden="true"><rect x="0" y="5" width="7" height="14" rx="2" fill="#ffd60a"/><rect x="8" y="1" width="7" height="22" rx="2" fill="#ffd60a"/><rect x="15" y="10" width="22" height="4" rx="1" fill="#ffd60a"/><rect x="37" y="1" width="7" height="22" rx="2" fill="#ffd60a"/><rect x="45" y="5" width="7" height="14" rx="2" fill="#ffd60a"/></svg>
+        <p class="m3d__hint" aria-hidden="true"><span class="m3d__hand"></span>Fais-le tourner</p>
+        <ol class="m3d__dots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      </div>
     </div>
+    <ol class="method__steps" data-steps>
+      <li class="step"><span class="step__n">01</span><h3 class="h3">Évaluer</h3><p>On part de ton niveau réel, de ton objectif et du temps dont tu disposes. Un bilan complet, sans jugement.</p></li>
+      <li class="step"><span class="step__n">02</span><h3 class="h3">Construire</h3><p>Un plan clair qui tient dans ta semaine. La régularité fait les résultats.</p></li>
+      <li class="step"><span class="step__n">03</span><h3 class="h3">Accompagner</h3><p>Correction technique, ajustements, réponses rapides sur ta plateforme. Tu avances encadré.</p></li>
+      <li class="step"><span class="step__n">04</span><h3 class="h3">Rendre autonome</h3><p>Tu comprends chaque exercice et chaque choix. Tes progrès durent, même sans moi.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -669,44 +803,35 @@
       <p class="lead">J'ai accompagné une athlète jusqu'au podium du Championnat de France Masters de force athlétique. Planification, pic de forme et préparation mentale du jour J sont inclus dans le Suivi Hebdomadaire.</p>
     </header>
     <div class="reel" tabindex="0" role="region" aria-label="Photos de compétition, défilement horizontal">
-      <figure><img src="assets/img/competition/01-preparation.jpg" alt="Athlète en préparation mentale avant son passage, casque sur les oreilles" width="951" height="1100" loading="lazy" decoding="async"><figcaption>Avant le passage</figcaption></figure>
-      <figure><img src="assets/img/competition/02-entree-plateau.jpg" alt="Athlète en route vers le plateau de compétition" width="938" height="1100" loading="lazy" decoding="async"><figcaption>L'entrée sur le plateau</figcaption></figure>
-      <figure><img src="assets/img/competition/03-plateau.jpg" alt="Athlète quittant le plateau après sa barre" width="934" height="1100" loading="lazy" decoding="async"><figcaption>La barre</figcaption></figure>
-      <figure><img src="assets/img/competition/04-podium.jpg" alt="Athlète sur le podium du Championnat de France Masters de force athlétique" width="1024" height="1100" loading="lazy" decoding="async"><figcaption>Le podium</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/competition/r/01-preparation-480.avif 480w, assets/img/competition/r/01-preparation-828.avif 828w" sizes="(min-width: 701px) 30vw, 78vw"><source type="image/webp" srcset="assets/img/competition/r/01-preparation-480.webp 480w, assets/img/competition/r/01-preparation-828.webp 828w" sizes="(min-width: 701px) 30vw, 78vw"><img src="assets/img/competition/01-preparation.jpg" alt="Athlète en préparation mentale avant son passage, casque sur les oreilles" width="951" height="1100" loading="lazy" decoding="async" data-full="assets/img/competition/r/01-preparation-828.webp"></picture><figcaption>Avant le passage</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/competition/r/02-entree-plateau-480.avif 480w, assets/img/competition/r/02-entree-plateau-828.avif 828w" sizes="(min-width: 701px) 30vw, 78vw"><source type="image/webp" srcset="assets/img/competition/r/02-entree-plateau-480.webp 480w, assets/img/competition/r/02-entree-plateau-828.webp 828w" sizes="(min-width: 701px) 30vw, 78vw"><img src="assets/img/competition/02-entree-plateau.jpg" alt="Athlète en route vers le plateau de compétition" width="938" height="1100" loading="lazy" decoding="async" data-full="assets/img/competition/r/02-entree-plateau-828.webp"></picture><figcaption>L'entrée sur le plateau</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/competition/r/03-plateau-480.avif 480w, assets/img/competition/r/03-plateau-828.avif 828w" sizes="(min-width: 701px) 30vw, 78vw"><source type="image/webp" srcset="assets/img/competition/r/03-plateau-480.webp 480w, assets/img/competition/r/03-plateau-828.webp 828w" sizes="(min-width: 701px) 30vw, 78vw"><img src="assets/img/competition/03-plateau.jpg" alt="Athlète quittant le plateau après sa barre" width="934" height="1100" loading="lazy" decoding="async" data-full="assets/img/competition/r/03-plateau-828.webp"></picture><figcaption>La barre</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/competition/r/04-podium-480.avif 480w, assets/img/competition/r/04-podium-828.avif 828w" sizes="(min-width: 701px) 30vw, 78vw"><source type="image/webp" srcset="assets/img/competition/r/04-podium-480.webp 480w, assets/img/competition/r/04-podium-828.webp 828w" sizes="(min-width: 701px) 30vw, 78vw"><img src="assets/img/competition/04-podium.jpg" alt="Athlète sur le podium du Championnat de France Masters de force athlétique" width="1024" height="1100" loading="lazy" decoding="async" data-full="assets/img/competition/r/04-podium-828.webp"></picture><figcaption>Le podium</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ===== À PROPOS ===== -->
+<!-- ===== LE COACH ===== -->
 <section class="chapter" id="apropos" aria-labelledby="apropos-titre">
   <div class="wrap about">
-    <figure class="about__photo"><img src="assets/img/portrait/marien.jpg" alt="Portrait de Marien Pelissier, coach sportif et préparateur mental à Clermont-Ferrand" width="1600" height="2000" loading="lazy" decoding="async"></figure>
+    <figure class="about__photo"><picture><source type="image/avif" srcset="assets/img/portrait/r/marien-480.avif 480w, assets/img/portrait/r/marien-828.avif 828w, assets/img/portrait/r/marien-1200.avif 1200w" sizes="(min-width: 900px) 45vw, 100vw"><source type="image/webp" srcset="assets/img/portrait/r/marien-480.webp 480w, assets/img/portrait/r/marien-828.webp 828w, assets/img/portrait/r/marien-1200.webp 1200w" sizes="(min-width: 900px) 45vw, 100vw"><img src="assets/img/portrait/marien.jpg" alt="Portrait de Marien Pelissier, coach sportif et préparateur mental à Clermont-Ferrand" width="1600" height="2000" loading="lazy" decoding="async" data-full="assets/img/portrait/r/marien-1200.webp"></picture></figure>
     <div class="about__body">
       <p class="kicker" style="margin:0">Le coach</p>
       <h2 class="h2" id="apropos-titre">Marien Pelissier.</h2>
       <p class="lead" style="color:var(--graphite)">Coach sportif diplômé et préparateur mental, indépendant depuis 5 ans à Clermont-Ferrand.</p>
-      <p>DEUST Métiers de la Forme, certifié Pilates, formé en préparation mentale. J'aide les débutants à s'entraîner sans se blesser, avec méthode et confiance : en salle à Fitness Park Le Brezet, en ligne, ou en autonomie avec mes programmes. J'accompagne des personnes de Clermont-Ferrand et Châtel-Guyon. Coaching à domicile à Clermont-Ferrand et Châtel-Guyon, en salle à Fitness Park Le Brezet, et en ligne partout en France. Je ne reçois pas de clients à mon domicile.</p>
-      <p>Je monte aussi sur le plateau. En force athlétique, catégorie Open −74 kg : 170 kg au squat, 117,5 kg au développé couché, 220 kg au soulevé de terre. Je connais la barre chargée et le silence avant le signal.</p>
-      <div class="facts">
-        <div><strong>507,5 kg</strong><span>total en compétition</span></div>
-      </div>
+      <p>DEUST Métiers de la Forme, certifié Pilates, formé en préparation mentale. J'aide les débutants à s'entraîner sans se blesser, avec méthode et confiance&nbsp;: en salle à Fitness Park Le Brezet, en ligne, ou en autonomie avec mes programmes. Coaching à domicile à Clermont-Ferrand et Châtel-Guyon, en salle à Fitness Park Le Brezet, et en ligne partout en France. Je ne reçois pas de clients à mon domicile.</p>
+      <p>Je monte aussi sur le plateau. En force athlétique, catégorie Open −74&nbsp;kg&nbsp;: 170&nbsp;kg au squat, 117,5&nbsp;kg au développé couché, 220&nbsp;kg au soulevé de terre, soit 507,5&nbsp;kg de total.</p>
       <ul class="chips" aria-label="Spécialités">
         <li>Prise de masse</li><li>Perte de poids</li><li>Renforcement musculaire</li><li>Remise en forme</li><li>Préparation physique</li><li>Recommandations alimentaires</li><li>Préparation mentale</li><li>Pilates</li>
       </ul>
     </div>
   </div>
-</section>
-
-<!-- ===== GALERIE ===== -->
-<section class="chapter chapter--tight" style="padding-top:0" aria-label="Photos d'entraînement">
   <div class="wrap">
     <div class="gallery">
-      <figure><img src="assets/img/galerie/01.jpg" alt="Marien Pelissier accompagne un client sur presse pectorale" width="1200" height="1600" loading="lazy" decoding="async"></figure>
-      <figure><img src="assets/img/galerie/02.jpg" alt="Marien corrige la position d'un client au pendulum squat" width="1200" height="1200" loading="lazy" decoding="async"></figure>
-      <figure><img src="assets/img/galerie/05.jpg" alt="Marien Pelissier charge une machine avant une série" width="1200" height="1200" loading="lazy" decoding="async"></figure>
-      <figure><img src="assets/img/galerie/07.jpg" alt="Développé haltères avec une charge de 12 kg" width="1200" height="1200" loading="lazy" decoding="async"></figure>
-      <figure><img src="assets/img/galerie/06.jpg" alt="Le coach supervise un exercice de gainage au sol" width="1200" height="1600" loading="lazy" decoding="async"></figure>
-      <figure><img src="assets/img/galerie/03.jpg" alt="Marien Pelissier à l'entraînement au pendulum squat" width="1200" height="1600" loading="lazy" decoding="async"></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/galerie/r/01-480.avif 480w, assets/img/galerie/r/01-828.avif 828w, assets/img/galerie/r/01-1200.avif 1200w" sizes="(min-width: 900px) 25vw, 50vw"><source type="image/webp" srcset="assets/img/galerie/r/01-480.webp 480w, assets/img/galerie/r/01-828.webp 828w, assets/img/galerie/r/01-1200.webp 1200w" sizes="(min-width: 900px) 25vw, 50vw"><img src="assets/img/galerie/01.jpg" alt="Marien Pelissier accompagne un client sur presse pectorale" width="1200" height="1600" loading="lazy" decoding="async" data-full="assets/img/galerie/r/01-1200.webp"></picture></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/galerie/r/02-480.avif 480w, assets/img/galerie/r/02-828.avif 828w, assets/img/galerie/r/02-1200.avif 1200w" sizes="(min-width: 900px) 25vw, 50vw"><source type="image/webp" srcset="assets/img/galerie/r/02-480.webp 480w, assets/img/galerie/r/02-828.webp 828w, assets/img/galerie/r/02-1200.webp 1200w" sizes="(min-width: 900px) 25vw, 50vw"><img src="assets/img/galerie/02.jpg" alt="Marien corrige la position d'un client au pendulum squat" width="1200" height="1200" loading="lazy" decoding="async" data-full="assets/img/galerie/r/02-1200.webp"></picture></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/galerie/r/07-480.avif 480w, assets/img/galerie/r/07-828.avif 828w, assets/img/galerie/r/07-1200.avif 1200w" sizes="(min-width: 900px) 25vw, 50vw"><source type="image/webp" srcset="assets/img/galerie/r/07-480.webp 480w, assets/img/galerie/r/07-828.webp 828w, assets/img/galerie/r/07-1200.webp 1200w" sizes="(min-width: 900px) 25vw, 50vw"><img src="assets/img/galerie/07.jpg" alt="Développé haltères avec une charge de 12 kg" width="1200" height="1200" loading="lazy" decoding="async" data-full="assets/img/galerie/r/07-1200.webp"></picture></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/galerie/r/06-480.avif 480w, assets/img/galerie/r/06-828.avif 828w, assets/img/galerie/r/06-1200.avif 1200w" sizes="(min-width: 900px) 25vw, 50vw"><source type="image/webp" srcset="assets/img/galerie/r/06-480.webp 480w, assets/img/galerie/r/06-828.webp 828w, assets/img/galerie/r/06-1200.webp 1200w" sizes="(min-width: 900px) 25vw, 50vw"><img src="assets/img/galerie/06.jpg" alt="Le coach supervise un exercice de gainage au sol" width="1200" height="1600" loading="lazy" decoding="async" data-full="assets/img/galerie/r/06-1200.webp"></picture></figure>
     </div>
   </div>
 </section>
@@ -799,12 +924,12 @@
           <p class="shelf__tag">Le plus complet</p>
           <h3 class="shelf__title">Pack Mental Complet</h3>
           <p class="shelf__short">L&#x27;ebook, les routines et le workbook de préparation mentale réunis.</p>
-          <div class="shelf__foot"><span class="shelf__price">49 €<s>57 €</s></span><a class="btn btn--yellow btn--sm" href="https://payhip.com/b/kMxPr" target="_blank" rel="noopener">Acheter</a></div>
+          <div class="shelf__foot"><span class="shelf__price">49 € <small>(57 € achetés séparément)</small></span><a class="btn btn--yellow btn--sm" href="https://payhip.com/b/kMxPr" target="_blank" rel="noopener">Acheter</a></div>
         </div>
         <template class="qv-data">
           <p class="qv__tag">Le plus complet</p>
           <h3 class="qv__title" id="qv-title">Pack Mental Complet</h3>
-          <p class="qv__price">49 €<s>57 €</s></p>
+          <p class="qv__price">49 € <small>(57 € achetés séparément)</small></p>
           <p class="qv__lead">L&#x27;ebook, les routines et le workbook de préparation mentale réunis.</p>
           <p class="qv__k">Ce qu'il y a dedans</p>
           <ul class="qv__list"><li>Comprendre : l&#x27;ebook « Reprogrammer son mental » (12 pages)</li><li>Pratiquer : « Routines simples pour un mental solide » (4 routines)</li><li>Appliquer : le workbook « Clarté et objectifs » (19 questions)</li><li>8 € d&#x27;économie par rapport aux 3 achetés séparément</li></ul>
@@ -892,140 +1017,150 @@
   </div>
 </dialog>
 
-<!-- ===== APPLI ===== -->
-<section class="chapter chapter--dark" id="appli" aria-labelledby="appli-titre">
+<!-- ===== APPLI GRAND PUBLIC ===== -->
+<section class="chapter chapter--dark chapter--tight" id="appli" aria-labelledby="appli-titre">
   <div class="wrap app">
     <div class="head head--left" style="margin:0">
-      <p class="kicker kicker--new">Pas encore prêt pour un coach ?</p>
-      <h2 class="h2" id="appli-titre">Neiram : Calories &amp; Musculation.</h2>
-      <p class="lead">Commence seul avec mon appli grand public, gratuite sur iPhone et Android.</p>
-      <ul class="ticks">
-        <li>Calories et macros calculées selon ton profil et ton objectif</li>
-        <li>Repas, séances, sommeil et hydratation au même endroit</li>
-        <li>Premium à 4,99 € par mois ou 29,99 € par an</li>
-      </ul>
+      <p class="kicker kicker--new">Pas encore prêt pour un coach&nbsp;?</p>
+      <h2 class="h2" id="appli-titre">Neiram&nbsp;: Calories &amp; Musculation.</h2>
+      <p class="lead">Commence seul avec mon appli grand public, gratuite sur iPhone et Android. Premium à 4,99&nbsp;€ par mois ou 29,99&nbsp;€ par an.</p>
       <div class="stores">
         <a class="btn btn--yellow" href="https://apps.apple.com/app/neiram-calories-musculation/id6826544090" target="_blank" rel="noopener">Télécharger sur l'App Store</a>
         <a class="btn btn--line" href="https://play.google.com/store/apps/details?id=fr.coachneiram.app" target="_blank" rel="noopener">Disponible sur Google Play</a>
       </div>
     </div>
-    <figure class="app__shot"><img src="assets/img/outils/application.jpg" alt="Aperçu de l'interface de suivi Coach Neiram : calories et entraînement" width="1400" height="933" loading="lazy" decoding="async"></figure>
+    <figure class="app__shot"><picture><source type="image/avif" srcset="assets/img/outils/r/application-480.avif 480w, assets/img/outils/r/application-828.avif 828w, assets/img/outils/r/application-1200.avif 1200w" sizes="(min-width: 900px) 50vw, 100vw"><source type="image/webp" srcset="assets/img/outils/r/application-480.webp 480w, assets/img/outils/r/application-828.webp 828w, assets/img/outils/r/application-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw"><img src="assets/img/outils/application.jpg" alt="Aperçu de l'interface de suivi Coach Neiram : calories et entraînement" width="1400" height="933" loading="lazy" decoding="async" data-full="assets/img/outils/r/application-1200.webp"></picture></figure>
   </div>
 </section>
 
+<!-- ===== RÉSEAUX ===== -->
+<section class="chapter chapter--dark" id="reseaux" aria-labelledby="reseaux-titre">
+  <div class="wrap">
+    <header class="head"><h2 class="h2" id="reseaux-titre">Suis-moi.</h2>
+      <p class="lead">Un conseil concret chaque semaine. Les idées reçues sur l'entraînement et la nutrition, démontées une par une.</p></header>
+    <div class="social-band">
+      <a class="social-band__item" href="https://instagram.com/coachneiram" target="_blank" rel="noopener">
+        <svg class="social-band__logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        <span class="social-band__net">Instagram</span>
+        <span class="social-band__handle">@coachneiram</span>
+        <span class="social-band__what">Reels conseils, séances filmées et réponses à tes questions en story.</span>
+        <span class="btn btn--yellow">Suivre sur Instagram</span>
+      </a>
+      <a class="social-band__item" href="https://www.tiktok.com/@coachneiram" target="_blank" rel="noopener">
+        <svg class="social-band__logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46V8.5a6.5 6.5 0 1 0 6 6.48V9.3A7 7 0 0 0 21 10.5V7.4A4 4 0 0 1 17 3z" fill="currentColor"/></svg>
+        <span class="social-band__net">TikTok</span>
+        <span class="social-band__handle">@coachneiram</span>
+        <span class="social-band__what">La série « Mythe vs Réalité »&nbsp;: ce qui marche vraiment pour perdre du gras, prendre du muscle et tenir dans la durée.</span>
+        <span class="btn btn--line">Suivre sur TikTok</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
 <section class="chapter" id="faq" aria-labelledby="faq-titre">
   <div class="wrap--text">
     <header class="head"><h2 class="h2" id="faq-titre">Questions fréquentes.</h2></header>
     <div class="faq">
-      <details><summary>Le premier échange est-il payant ?</summary><p>Non. L'appel découverte est offert : 20 minutes par téléphone ou en visio, sans engagement. On fait le point sur ton objectif et je te dis quelle formule te correspond. La consultation à 80 € est différente : une heure d'analyse complète de ton programme, pour celles et ceux qui ne veulent pas de suivi.</p></details>
-      <details><summary>Je n'ai jamais fait de musculation. C'est pour moi ?</summary><p>Oui. La plupart des personnes que j'accompagne débutent. On apprend chaque geste pas à pas, sans te blesser. Pour démarrer en petit groupe, il y a aussi <a class="link" href="feu-vert.html">Feu Vert, le coaching débutant en groupe</a>.</p></details>
-      <details><summary>Je manque de temps. Comment ça se passe ?</summary><p>Le programme est construit à partir de ton emploi du temps réel. On part de ce que tu peux tenir chaque semaine.</p></details>
-      <details><summary>Combien ça coûte ?</summary><p>Tous les prix sont affichés plus haut : de 59 € le cycle Feu Vert à 280 € par mois pour le Suivi Hebdomadaire sur 3 mois. Le Suivi Mensuel est sans engagement.</p></details>
-      <details><summary>Les résultats sont-ils garantis ?</summary><p>Les résultats dépendent de ton point de départ et de ta régularité. Mon rôle : un plan juste, un suivi réel, et des ajustements chaque fois que nécessaire.</p></details>
-      <details><summary>La plateforme et l'appli de suivi sont-elles payantes en plus ?</summary><p>Non. Elles sont incluses dans toutes les formules de suivi : Suivi Hebdomadaire, Suivi Mensuel, coaching en ligne et Feu Vert. Avec Feu Vert, tu as la communauté privée de ta cohorte, tes corrections vidéo et les lives. <a class="link" href="#plateforme">Voir la plateforme</a></p></details>
-      <details><summary>Je ne suis pas à l'aise avec les applis. C'est compliqué ?</summary><p>Non. Tu prends ton repas en photo ou tu scannes un code-barres, et c'est noté. Ton bilan du dimanche prend 5 minutes. Si tu bloques, tu m'écris en message privé.</p></details>
-      <details><summary>Comment je communique avec mon coach entre deux séances ?</summary><p>Par messages privés dans ton espace. Pour la technique, tu m'envoies une vidéo et je te réponds sous 24 à 48 h.</p></details>
-      <details><summary>Où ont lieu les séances en salle ?</summary><p>À Fitness Park Clermont Le Brezet, 21 avenue de l'Agriculture, 63100 Clermont-Ferrand, où j'interviens comme coach indépendant — ce n'est pas mon établissement.</p></details>
+      <details><summary>Le premier échange est-il payant&nbsp;?</summary><p>Non. L'appel découverte est offert&nbsp;: 20 minutes par téléphone ou en visio, sans engagement. On fait le point sur ton objectif et je te dis quelle formule te correspond. La Revue de programme (visio) à 80&nbsp;€ est différente&nbsp;: une heure d'analyse complète de ton programme, pour celles et ceux qui ne veulent pas de suivi.</p></details>
+      <details><summary>Pourquoi un suivi plutôt que quelques séances&nbsp;?</summary><p>Parce que les progrès se jouent dans la durée. En suivi, ton programme s'ajuste chaque semaine, je corrige ta technique en continu et on fait le point régulièrement. Avec des séances isolées, tu repars seul jusqu'à la suivante. Le suivi commence par une Analyse 4 Gestes filmée, et le Suivi Hebdomadaire comprend un re-test filmé toutes les 12 semaines pour comparer ton geste. Si tu veux tester d'abord, l'Analyse 4 Gestes seule est faite pour ça.</p></details>
+      <details><summary>Je débute. Quelle formule choisir&nbsp;?</summary><p>AUTONOME 90&nbsp;: 12 semaines pour apprendre à t'entraîner seul en salle, avec le permis salle à la 12e séance, un certificat d'autonomie et la remise des diplômes de ta promo. 840&nbsp;€ pour les 12 semaines. Elle comprend une garantie de présence&nbsp;: « Tu viens à tes 12 séances, tu fais tes séances en autonomie et tu passes ton re-test de la semaine 12. Si, à ce re-test, tu n'as pas progressé sur au moins 2 de tes 4 gestes, mesuré en vidéo, je t'offre le bloc suivant&nbsp;: 4 semaines de suivi, séances comprises. » Les conditions complètes sont écrites sous la formule. Ce n'est pas une garantie de résultat.</p></details>
+      <details><summary>Je peux m'entraîner à deux&nbsp;?</summary><p>Oui, avec l'option Binôme&nbsp;: un créneau commun, un programme et un passeport pour chacun, et −30&nbsp;% par personne (par exemple 195, 175 ou 155&nbsp;€ par mois en hebdo selon l'engagement). Chacun signe et paie pour soi.</p></details>
+      <details><summary>Je peux venir avec un proche&nbsp;?</summary><p>Oui&nbsp;: c'est la Séance Invitée. Tu amènes un proche majeur à ta propre séance, il s'entraîne avec toi, c'est offert. Une invitation par trimestre.</p></details>
+      <details><summary>Et si je veux juste essayer&nbsp;?</summary><p>Prends une Analyse 4 Gestes&nbsp;: 1&nbsp;h en salle, 80&nbsp;€. Tu repars avec la vidéo avant/après, une fiche de tes 3 priorités et un contrôle à J+30 par vidéo. Si tu signes un Suivi Hebdomadaire dans les 15 jours, les 80&nbsp;€ sont déduits en entier (40&nbsp;€ pour un Suivi Mensuel ou le coaching en ligne). Et si tu n'as rien appris d'utile, je te rembourse sous 48&nbsp;h.</p></details>
+      <details><summary>Je n'ai jamais fait de musculation. C'est pour moi&nbsp;?</summary><p>Oui. La plupart des personnes que j'accompagne débutent. On apprend chaque geste pas à pas, sans te blesser. Pour démarrer en petit groupe, il y a aussi <a class="link" href="feu-vert.html">Feu Vert, le coaching débutant en groupe</a>.</p></details>
+      <details><summary>Je manque de temps. Comment ça se passe&nbsp;?</summary><p>Le programme est construit à partir de ton emploi du temps réel. On part de ce que tu peux tenir chaque semaine, et l'appli te propose des séances de 15, 30 ou 45 minutes quand la semaine déraille.</p></details>
+      <details><summary>Combien ça coûte&nbsp;?</summary><p>Tous les prix sont affichés plus haut&nbsp;: de 59&nbsp;€ le cycle Feu Vert à 280&nbsp;€ par mois pour le Suivi Hebdomadaire sur 3 mois. AUTONOME 90 coûte 840&nbsp;€ pour 12 semaines. Le Suivi Mensuel est sans engagement. L'Analyse 4 Gestes coûte 80&nbsp;€.</p></details>
+      <details><summary>Les résultats sont-ils garantis&nbsp;?</summary><p>Non, et personne ne peut te les garantir honnêtement. Les résultats dépendent de ton point de départ et de ta régularité. Mon rôle&nbsp;: un plan juste, un suivi réel, et des ajustements chaque fois que nécessaire.</p></details>
+      <details><summary>La plateforme et l'appli de suivi sont-elles payantes en plus&nbsp;?</summary><p>Non. Elles sont incluses dans toutes les formules de suivi&nbsp;: Suivi Hebdomadaire, Suivi Mensuel, coaching en ligne et Feu Vert. Avec Feu Vert, tu as la communauté privée de ta cohorte, tes corrections vidéo et les lives. <a class="link" href="#plateforme">Voir la plateforme</a></p></details>
+      <details><summary>Je ne suis pas à l'aise avec les applis. C'est compliqué&nbsp;?</summary><p>Non. Tu prends ton repas en photo ou tu scannes un code-barres, et c'est noté. Ton bilan du dimanche prend 5 minutes. Si tu bloques, tu m'écris en message privé.</p></details>
+      <details><summary>Comment je communique avec mon coach entre deux séances&nbsp;?</summary><p>Par messages privés dans ton espace. Pour la technique, tu m'envoies une vidéo et je te réponds sous 24 à 48&nbsp;h.</p></details>
+      <details><summary>Où ont lieu les séances en salle&nbsp;?</summary><p>À Fitness Park Clermont Le Brezet, 21 avenue de l'Agriculture, 63100 Clermont-Ferrand, où j'interviens comme coach indépendant — ce n'est pas mon établissement. L'accès à la salle n'est pas compris dans le coaching.</p></details>
+      <details><summary>Je peux offrir un coaching&nbsp;?</summary><p>Oui. La carte BASE 30 (analyse filmée, 30 jours dans l'appli et re-test à J+30), une séance, un pack ou un suivi complet, en carte cadeau valable 12 mois. <a class="link" href="cartes-cadeaux.html">Voir les cartes cadeaux</a></p></details>
     </div>
   </div>
 </section>
 
 <!-- ===== CONTACT ===== -->
-<section class="chapter chapter--mist" id="contact" aria-labelledby="contact-titre">
-  <div class="wrap--text">
-    <header class="head" style="margin-bottom:0">
-      <h2 class="h2" id="contact-titre">Ton appel offert,<br>en une minute.</h2>
-      <p class="offer-pill">Appel découverte offert · 20 min</p>
-      <p class="lead">Prénom, téléphone, e-mail, objectif. Je te réponds personnellement sous 48 h pour caler 20 minutes au téléphone ou en visio, sans engagement.</p>
-    </header>
-    <form class="form" method="POST" name="demande-coaching" action="https://formsubmit.co/coachingbymarien@gmail.com">
-      <input type="hidden" name="form-name" value="demande-coaching">
-      <input type="hidden" name="_subject" value="Nouvelle demande de coaching - Site Coach Neiram">
-      <input type="hidden" name="_next" value="https://coachneiram.github.io/merci.html">
-      <p class="hp"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-      <div class="field"><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" required></div>
-      <div class="field"><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" required></div>
-      <div class="field field--full"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" required></div>
-      <fieldset class="field field--full goals"><legend>Ton objectif principal</legend><div class="goals__list"><label class="goal"><input type="radio" name="objectif" value="Perte de poids" required><span>Perdre du poids</span></label><label class="goal"><input type="radio" name="objectif" value="Reprendre une activité"><span>Reprendre le sport</span></label><label class="goal"><input type="radio" name="objectif" value="Remise en forme"><span>Retrouver la forme</span></label><label class="goal"><input type="radio" name="objectif" value="Prise de masse"><span>Prendre du muscle</span></label><label class="goal"><input type="radio" name="objectif" value="Prise de force"><span>Devenir plus fort</span></label></div></fieldset>
-      <details class="field field--full more">
-        <summary>Ajouter des précisions <small>(facultatif, ça m'aide à préparer l'appel)</small></summary>
-        <div class="more__grid">
-      <div class="field"><label for="format">Format souhaité</label>
-        <select id="format" name="format">
-          <option value="">Choisis une option</option>
-          <option>En salle</option>
-          <option>En ligne</option>
-          <option>Feu Vert (débutants, en groupe, en ligne)</option>
-          <option>Consultation (1h)</option>
-        </select></div>
-      <div class="field" id="champ-formule"><label for="formule">Formule en salle</label>
-        <select id="formule" name="formule">
-          <option value="">Choisis une option</option>
-          <option>Suivi Hebdomadaire — intensif</option>
-          <option>Suivi Mensuel — autonomie</option>
-        </select></div>
-      <div class="field"><label for="niveau">Ton niveau</label>
-        <select id="niveau" name="niveau">
-          <option value="">Choisis une option</option>
-          <option>Débutant</option>
-          <option>Intermédiaire</option>
-          <option>Confirmé</option>
-        </select></div>
-      <div class="field"><label for="disponibilites">Tes disponibilités</label><input type="text" id="disponibilites" name="disponibilites" placeholder="Ex. mardi et jeudi après 18 h"></div>
-      <div class="field field--full"><label for="parrainage-champ">Recommandé par (si parrainage)</label><input type="text" id="parrainage-champ" name="parrainage"></div>
-      <div class="field field--full"><label for="message">Un mot sur ta situation</label><textarea id="message" name="message" aria-describedby="message-aide"></textarea><small id="message-aide">N'indique pas d'information de santé ici, on en parlera de vive voix. <a class="link" href="confidentialite.html">Politique de confidentialité</a></small></div>
-        </div>
-      </details>
-      <div class="form__send">
-        <button class="btn btn--yellow" type="submit" style="min-width:260px">Demander mon appel offert</button>
-        <p>Réponse personnelle sous 48 h. 20 min offertes, sans engagement. Tes infos ne sont jamais partagées ni revendues.</p>
+<section class="contact" id="contact" aria-labelledby="contact-titre">
+  <div class="contact__hero">
+    <picture class="contact__bg">
+      <source type="image/avif" srcset="assets/img/hero/r/finale-480.avif 480w, assets/img/hero/r/finale-828.avif 828w, assets/img/hero/r/finale-1200.avif 1200w" sizes="100vw">
+      <source type="image/webp" srcset="assets/img/hero/r/finale-480.webp 480w, assets/img/hero/r/finale-828.webp 828w, assets/img/hero/r/finale-1200.webp 1200w" sizes="100vw">
+      <img src="assets/img/hero/finale.jpg" alt="" width="1717" height="966" loading="lazy" decoding="async">
+    </picture>
+    <div class="wrap contact__in">
+      <h2 class="h2" id="contact-titre">Ton premier pas&nbsp;: 20 minutes au téléphone.</h2>
+      <p class="lead">Tu me dis où tu en es, je te dis par où commencer. C'est offert et sans engagement.</p>
+      <div class="actions">
+        <a class="btn btn--yellow" href="#demande">Réserver mon appel offert</a>
+        <a class="btn btn--line" href="tel:+33675359069">Appeler le 06&nbsp;75&nbsp;35&nbsp;90&nbsp;69</a>
       </div>
-    </form>
-  </div>
-</section>
-
-<!-- ===== FINAL ===== -->
-<section class="final" aria-labelledby="final-titre">
-  <img src="assets/img/hero/finale.jpg" alt="Coach Neiram en séance de coaching à Clermont-Ferrand" width="1717" height="966" loading="lazy" decoding="async">
-  <div class="wrap">
-    <h2 class="h2" id="final-titre">Ton premier pas : 20 minutes au téléphone.</h2>
-    <p class="lead">Tu me dis où tu en es, je te dis par où commencer. Offert, sans engagement, réponse sous 48 h.</p>
-    <div class="actions">
-      <a class="btn btn--yellow" href="#contact">Demander mon appel offert</a>
-      <a class="btn btn--line" href="tel:+33675359069">Appeler le 06 75 35 90 69</a>
+      <!-- Bouton « Écrire sur WhatsApp » : numéro WhatsApp [à confirmer] par Marien, non publié. -->
     </div>
   </div>
-</section>
-</main>
+  <div class="contact__form">
+    <div class="wrap--text">
+      <header class="head head--form" id="demande">
+        <p class="offer-pill">Appel découverte offert · 20 min</p>
+        <h3 class="h2 h2--sub">Ton appel offert, en une minute.</h3>
+        <p class="lead">Trois infos, et je te rappelle pour caler 20 minutes au téléphone ou en visio. Sans engagement.</p>
+      </header>
+      <form class="form" method="POST" name="demande-coaching" action="https://formsubmit.co/coachingbymarien@gmail.com" data-form>
+        <input type="hidden" name="form-name" value="demande-coaching">
+        <input type="hidden" name="_subject" value="Nouvelle demande de coaching - Site Coach Neiram">
+        <input type="hidden" name="_next" value="https://coachneiram.github.io/merci.html">
+        <p class="hp"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="choix" id="choix" value="">
 
-<!-- ===== RÉSEAUX ===== -->
-<section class="chapter chapter--mist" id="reseaux" aria-labelledby="reseaux-titre">
-  <div class="wrap">
-    <header class="head">
-      <h2 class="h2" id="reseaux-titre">Suis-moi.</h2>
-      <p class="lead">Des conseils concrets chaque semaine. Les idées reçues sur l'entraînement et la nutrition, démontées une par une.</p>
-    </header>
-    <div class="socials">
-      <a class="social" href="https://instagram.com/coachneiram" target="_blank" rel="noopener">
-        <span class="social__net">Instagram</span>
-        <span class="social__handle">@coachneiram</span>
-        <p>Reels conseils, séances filmées et réponses à tes questions en story.</p>
-        <span class="link">Me suivre sur Instagram</span>
-      </a>
-      <a class="social" href="https://www.tiktok.com/@coachneiram" target="_blank" rel="noopener">
-        <span class="social__net">TikTok</span>
-        <span class="social__handle">@coachneiram</span>
-        <p>La série « Mythe vs Réalité » : ce qui marche vraiment pour perdre du gras, prendre du muscle et tenir dans la durée.</p>
-        <span class="link">Me suivre sur TikTok</span>
-      </a>
+        <div class="field"><label for="prenom">Ton prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" placeholder="Julie" required data-manque="prénom"></div>
+        <div class="field"><label for="telephone">Ton téléphone</label><input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" aria-describedby="tel-aide" required data-manque="téléphone"><small id="tel-aide">Pour te rappeler, rien d'autre.</small></div>
+        <fieldset class="field field--full goals"><legend>Ton objectif</legend><div class="goals__list"><label class="goal"><input type="radio" name="objectif" value="Perte de poids" required data-manque="objectif"><span>Perdre du poids</span></label><label class="goal"><input type="radio" name="objectif" value="Reprendre une activité"><span>Reprendre le sport</span></label><label class="goal"><input type="radio" name="objectif" value="Remise en forme"><span>Retrouver la forme</span></label><label class="goal"><input type="radio" name="objectif" value="Prise de masse"><span>Prendre du muscle</span></label><label class="goal"><input type="radio" name="objectif" value="Prise de force"><span>Devenir plus fort</span></label><label class="goal"><input type="radio" name="objectif" value="Offrir une carte cadeau"><span>Offrir une carte cadeau</span></label></div></fieldset>
+        <p class="form__choice field--full" data-choice hidden>Tu as choisi&nbsp;: <strong data-choice-name></strong>. <button type="button" class="form__change" data-choice-clear>Modifier</button></p>
+        <details class="field field--full more">
+          <summary>Ajouter des précisions <small>(facultatif, ça m'aide à préparer l'appel)</small></summary>
+          <div class="more__grid">
+            <div class="field field--full"><label for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email"></div>
+            <div class="field"><label for="format">Format souhaité</label>
+              <select id="format" name="format">
+                <option value="">Choisis une option</option>
+                <option>En salle</option>
+                <option>En ligne</option>
+                <option>Analyse 4 Gestes</option>
+                <option>Feu Vert (débutants, en groupe, en ligne)</option>
+                <option>Revue de programme (visio)</option>
+              </select></div>
+            <div class="field" id="champ-formule"><label for="formule">Formule en salle</label>
+              <select id="formule" name="formule">
+                <option value="">Choisis une option</option>
+                <option>Suivi Hebdomadaire — intensif</option>
+                <option>Suivi Mensuel — autonomie</option>
+              </select></div>
+            <div class="field"><label for="niveau">Ton niveau</label>
+              <select id="niveau" name="niveau">
+                <option value="">Choisis une option</option>
+                <option>Débutant</option>
+                <option>Intermédiaire</option>
+                <option>Confirmé</option>
+              </select></div>
+            <div class="field"><label for="disponibilites">Tes disponibilités</label><input type="text" id="disponibilites" name="disponibilites" placeholder="Ex. mardi et jeudi après 18 h"></div>
+            <div class="field field--full"><label for="parrainage-champ">Recommandé par (si parrainage)</label><input type="text" id="parrainage-champ" name="parrainage"></div>
+            <div class="field field--full"><label for="message">Un mot sur ta situation</label><textarea id="message" name="message" aria-describedby="message-aide"></textarea><small id="message-aide">N'indique pas d'information de santé ici, on en parlera de vive voix.</small></div>
+          </div>
+        </details>
+        <p class="form__error field--full" data-form-error role="alert" hidden></p>
+        <div class="form__send">
+          <button class="btn btn--yellow btn--wide" type="submit" data-submit>Demander mon appel offert</button>
+          <p>Réponse personnelle sous 48&nbsp;h. Tes infos ne sont jamais partagées ni revendues. <a class="link" href="confidentialite.html">Politique de confidentialité</a></p>
+        </div>
+      </form>
     </div>
   </div>
 </section>
 
 <!-- ===== PARRAINAGE ===== -->
-<section class="chapter chapter--mist chapter--tight" id="parrainage" aria-labelledby="parrainage-titre">
+<section class="chapter chapter--dark chapter--tight" id="parrainage" aria-labelledby="parrainage-titre">
   <div class="wrap">
     <header class="head">
       <h2 class="h2" id="parrainage-titre">Recommande-moi,<br>ton mois suivant baisse.</h2>
@@ -1036,24 +1171,29 @@
       <div><em>Suivi Mensuel</em><strong>55 €</strong><span>Déduits de ton mois suivant.</span></div>
       <div><em>Coaching en ligne</em><strong>−25 %</strong><span>Sur ton mois suivant.</span></div>
     </div>
-    <p class="note" style="color:var(--steel)">Indique le prénom de la personne qui t'a recommandé dans le formulaire, ou préviens-moi directement.</p>
+    <div class="invite reveal" id="invitee"><p class="invite__k">Séance Invitée</p><p>Amène un proche à ta propre séance&nbsp;: il s'entraîne avec toi, c'est offert. Une invitation par trimestre, pour un proche majeur.</p></div>
+    <p class="note">Indique le prénom de la personne qui t'a recommandé dans le formulaire, ou préviens-moi directement.</p>
   </div>
 </section>
+</main>
 
-<!-- ===== FAQ ===== -->
 <footer class="footer">
   <div class="wrap">
     <div class="footer__grid">
       <div>
         <p class="footer__brand">Coach Neiram</p>
         <p>Coach sportif et préparateur mental. En salle à Clermont-Ferrand, en ligne partout en France.</p>
+        <div class="footer__socials">
+          <a href="https://instagram.com/coachneiram" target="_blank" rel="noopener" aria-label="Instagram @coachneiram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@coachneiram" target="_blank" rel="noopener" aria-label="TikTok @coachneiram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46V8.5a6.5 6.5 0 1 0 6 6.48V9.3A7 7 0 0 0 21 10.5V7.4A4 4 0 0 1 17 3z" fill="currentColor"/></svg></a>
+        </div>
       </div>
       <nav aria-labelledby="f-nav"><h2 id="f-nav">Explorer</h2><ul>
-        <li><a href="#trouver">Trouver ma formule</a></li><li><a href="#formules">Tarifs</a></li><li><a href="#plateforme">Plateforme</a></li><li><a href="pack-mental.html">Pack mental</a></li><li><a href="feu-vert.html">Feu Vert</a></li><li><a href="#programmes">Programmes</a></li><li><a href="cartes-cadeaux.html">Cartes cadeaux</a></li><li><a href="neiram/">Appli Neiram</a></li><li><a href="#apropos">Le coach</a></li></ul></nav>
+        <li><a href="#trouver">Trouver ma formule</a></li><li><a href="#formules">Tarifs</a></li><li><a href="#plateforme">Plateforme</a></li><li><a href="cartes-cadeaux.html">Offrir une carte cadeau</a></li><li><a href="pack-mental.html">Pack mental</a></li><li><a href="feu-vert.html">Feu Vert</a></li><li><a href="#programmes">Programmes</a></li><li><a href="neiram/">Appli Neiram</a></li><li><a href="#apropos">Le coach</a></li></ul></nav>
       <div><h2>Contact</h2><ul>
         <li><a href="tel:+33675359069">06 75 35 90 69</a></li>
         <li><a href="mailto:coachingbymarien@gmail.com">coachingbymarien@gmail.com</a></li>
-        <li>Séances en salle : <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Fitness+Park+Clermont+Le+Br%C3%A9zet%2C+21+avenue+de+l%27Agriculture%2C+63100+Clermont-Ferrand" target="_blank" rel="noopener">Fitness Park Clermont Le Brezet</a></li></ul></div>
+        <li>Séances en salle&nbsp;: <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Fitness+Park+Clermont+Le+Br%C3%A9zet%2C+21+avenue+de+l%27Agriculture%2C+63100+Clermont-Ferrand" target="_blank" rel="noopener">Fitness Park Clermont Le Brezet</a></li></ul></div>
       <div><h2>Informations</h2><ul>
         <li><a href="mentions-legales.html">Mentions légales</a></li>
         <li><a href="confidentialite.html">Politique de confidentialité</a></li>
@@ -1063,10 +1203,6 @@
     </div>
     <div class="footer__bottom">
       <p>© <span data-year>2026</span> Coach Neiram — Marien Pelissier. Tous droits réservés.</p>
-      <div class="footer__socials">
-        <a href="https://instagram.com/coachneiram" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@coachneiram" target="_blank" rel="noopener">TikTok</a>
-      </div>
     </div>
   </div>
 </footer>
@@ -1077,21 +1213,16 @@
 </div>
 
 <aside class="consent" id="consent" role="region" aria-label="Choix concernant la mesure d'audience" inert>
-  <p class="consent__title">Mesure d'audience</p>
-  <p class="consent__text">J'aimerais mesurer la fréquentation de ce site pour savoir ce qui vous est utile. Cela suppose de déposer un cookie. Aucun n'est déposé tant que vous n'avez pas accepté, et votre choix reste modifiable depuis le pied de page. <a class="link" href="confidentialite.html">En savoir plus</a></p>
+  <p class="consent__text"><strong class="consent__title">Mesure d'audience.</strong> Un cookie seulement si vous l'acceptez, choix modifiable en pied de page. <a class="link" href="confidentialite.html">En savoir plus</a></p>
   <div class="consent__actions">
     <button type="button" class="consent__btn consent__btn--refuse" data-consent-refuse>Refuser</button>
     <button type="button" class="consent__btn consent__btn--accept" data-consent-accept>Accepter</button>
   </div>
 </aside>
 
-<script src="assets/js/vendor/gsap.min.js" defer></script>
-<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="assets/js/vendor/lenis.min.js" defer></script>
 <script src="assets/js/consent.js" defer></script>
-<script src="assets/js/apple.min.js" defer></script>
+<script src="assets/js/motion.min.js" defer></script>
 <script src="assets/js/plateforme.min.js" defer></script>
-<script src="assets/js/motion3d.min.js" defer></script>
 <script src="assets/js/interactions.min.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,220 @@
+{
+  "_lisezmoi": "Source unique des cartes cadeaux. Modifier ce fichier puis lancer « node tools/cartes.mjs » (ou sh build.sh) : le HTML de cartes-cadeaux.html (entre les marqueurs cartes:*) et les tuiles « Offrir » de index.html (offrir:*) sont régénérés. theme = « jaune » pour une carte jaune (sinon noire) ; stripe = lien de paiement existant (ne jamais en inventer) ; sans stripe, le bouton mène au formulaire de l'accueil avec la carte préremplie (index.html?carte=…#contact). jusquau = date de fin de vente (AAAA-MM-JJ) : la fiche est masquée automatiquement le lendemain. Champs facultatifs : options (variantes avec sélecteur : n, label, prix, detail), legende (titre du sélecteur), nVisuel=false (ne pas afficher la variante sur le visuel), conditions (remplace les conditions communes), garantie, coffret=true (mise en scène carte + enveloppe + QR code).",
+  "conditions": [
+    "Valable 12 mois à compter de l'achat",
+    "Séances à Fitness Park Clermont Le Brezet",
+    "Accès à Fitness Park non inclus"
+  ],
+  "familles": [
+    {
+      "id": "signature",
+      "titre": "BASE 30, la carte signature",
+      "chapeau": "Une analyse filmée de 4 gestes, 30 jours pour pratiquer, puis un re-test en salle pour comparer son geste à J0 et à J+30. Un cadeau qui se voit."
+    },
+    {
+      "id": "seances",
+      "titre": "Offrir des séances",
+      "chapeau": "Pour découvrir, corriger un geste ou s'offrir quelques séances en tête-à-tête. Simple et sans engagement.",
+      "tuile": {
+        "etiquette": "Offrir des séances",
+        "titre": "Analyse 4 Gestes ou pack de 3, 5, 10 séances"
+      }
+    },
+    {
+      "id": "suivis",
+      "titre": "Offrir un suivi",
+      "chapeau": "Pour offrir plus qu'une séance : un programme, des corrections chaque semaine et un coach qui répond entre deux rendez-vous. C'est le cadeau qui dure.",
+      "tuile": {
+        "etiquette": "Offrir un suivi",
+        "titre": "1 mois, 3 mois ou une année de coaching"
+      }
+    },
+    {
+      "id": "noel",
+      "titre": "Spécial Noël",
+      "chapeau": "En vente jusqu'au 15/01/2027.",
+      "jusquau": "2027-01-15"
+    }
+  ],
+  "cartes": [
+    {
+      "id": "base30",
+      "famille": "signature",
+      "nom": "BASE 30",
+      "meta": "analyse · 30 jours · re-test",
+      "titre": "BASE 30 : l'analyse, 30 jours, le re-test",
+      "vedette": "La carte signature",
+      "coffret": true,
+      "nVisuel": false,
+      "legende": "Pour une ou deux personnes",
+      "options": [
+        {
+          "n": 1,
+          "label": "Solo",
+          "prix": 139,
+          "detail": "pour 1 personne"
+        },
+        {
+          "n": 2,
+          "label": "Duo",
+          "prix": 239,
+          "detail": "pour 2 personnes, soit 119,50 € chacune"
+        }
+      ],
+      "conditions": [
+        "Valable 12 mois à compter de l'achat",
+        "Fitness Park Clermont Le Brezet",
+        "Accès à Fitness Park compris pour les 2 visites"
+      ],
+      "points": [
+        "1 h d'Analyse 4 Gestes en tête-à-tête : squat, charnière de hanche, pousser, tirer, filmés au ralenti",
+        "La vidéo avant/après correction du geste et une fiche PDF avec 3 priorités",
+        "30 jours dans l'appli, avec un plan construit à partir de la fiche",
+        "Un re-test filmé en salle à J+30 : la comparaison J0 / J+30 de son propre geste",
+        "Carte imprimée ou e-carte avec votre message, et un QR code vers une vidéo de 30 s de Marien qui s'adresse à la personne par son prénom"
+      ],
+      "garantie": "« Si tu n'as rien appris d'utile, je te rembourse sous 48 h. »",
+      "passerelle": "Les 139 € sont déduits si un Suivi Hebdomadaire est signé dans les 15 jours qui suivent le re-test.",
+      "bouton": "Commander BASE 30 {label}",
+      "carte": "Carte cadeau : BASE 30 {label}"
+    },
+    {
+      "id": "seance",
+      "famille": "seances",
+      "nom": "4 Gestes",
+      "meta": "1 h · analyse technique filmée",
+      "titre": "Analyse 4 Gestes : 1 h d'analyse technique",
+      "prix": 80,
+      "points": [
+        "1 h en tête-à-tête avec Marien",
+        "4 gestes de base filmés au ralenti : squat, charnière de hanche, pousser, tirer",
+        "Correction sur place, puis le même geste refilmé",
+        "Une fiche PDF avec les 3 priorités",
+        "Un contrôle à J+30, à distance : la personne renvoie la vidéo d'un geste"
+      ],
+      "passerelle": "Les 80 € sont déduits en entier si un Suivi Hebdomadaire est signé dans les 15 jours (40 € pour un Suivi Mensuel ou le coaching en ligne).",
+      "bouton": "Commander cette carte",
+      "carte": "Carte cadeau : Analyse 4 Gestes",
+      "garantie": "« Si tu n'as rien appris d'utile, je te rembourse sous 48 h. »"
+    },
+    {
+      "id": "packs",
+      "famille": "seances",
+      "nom": "Pack",
+      "meta": "séances coachées · 12 mois",
+      "titre": "Pack de séances coachées",
+      "options": [
+        {
+          "n": 3,
+          "prix": 225,
+          "detail": "soit 75 € la séance",
+          "label": "3 séances"
+        },
+        {
+          "n": 5,
+          "prix": 350,
+          "detail": "soit 70 € la séance",
+          "label": "5 séances"
+        },
+        {
+          "n": 10,
+          "prix": 650,
+          "detail": "soit 65 € la séance",
+          "label": "10 séances"
+        }
+      ],
+      "points": [
+        "La 1re séance est une Analyse 4 Gestes",
+        "Les suivantes servent à travailler la technique, en tête-à-tête",
+        "Séances individuelles à Fitness Park Clermont Le Brezet"
+      ],
+      "precision": "Le pack comprend uniquement les séances. L'appli, la messagerie, le programme en autonomie et les recommandations alimentaires font partie des suivis.",
+      "passerelle": "Si la personne prend un suivi avant la fin du pack, les séances restantes sont déduites de son premier mois, au prix payé.",
+      "bouton": "Commander le pack {n}",
+      "carte": "Carte cadeau : Pack {n} séances",
+      "legende": "Nombre de séances"
+    },
+    {
+      "id": "elan",
+      "famille": "suivis",
+      "nom": "ÉLAN",
+      "meta": "1 mois de suivi",
+      "titre": "ÉLAN : 1 mois de suivi",
+      "prix": 280,
+      "points": [
+        "Bilan initial : Analyse 4 Gestes",
+        "4 séances coachées, 1 par semaine",
+        "Appli de suivi, WhatsApp et retours vidéo",
+        "Recommandations alimentaires",
+        "Un re-test filmé au renouvellement du suivi"
+      ],
+      "passerelle": "Compte comme 1er mois d'un suivi de 3 mois s'il est signé avant la 4e séance.",
+      "bouton": "Offrir ÉLAN",
+      "stripe": "https://buy.stripe.com/5kQ8wQcRq7pmfN6cJD3gk04",
+      "carte": "Carte cadeau : ÉLAN"
+    },
+    {
+      "id": "cap90",
+      "famille": "suivis",
+      "nom": "CAP 90",
+      "meta": "3 mois de suivi",
+      "titre": "CAP 90 : 3 mois de suivi",
+      "prix": 840,
+      "points": [
+        "12 séances coachées sur 3 mois, plus 1 séance bonus",
+        "Analyse 4 Gestes au départ, bilan final",
+        "Accès à l'application de coaching et WhatsApp",
+        "Un re-test filmé au renouvellement du suivi"
+      ],
+      "passerelle": "Paiement en plusieurs fois proposé au paiement, selon les moyens disponibles.",
+      "bouton": "Offrir CAP 90",
+      "stripe": "https://buy.stripe.com/00waEY8BadNKdEY8tn3gk05",
+      "carte": "Carte cadeau : CAP 90"
+    },
+    {
+      "id": "annee",
+      "famille": "suivis",
+      "nom": "CAP 365",
+      "meta": "1 année de suivi",
+      "titre": "CAP 365 : une année de Suivi Hebdomadaire",
+      "prix": 2640,
+      "sousPrix": "soit 220 € par mois, le tarif de l'engagement 12 mois",
+      "vedette": "Le plus complet",
+      "theme": "jaune",
+      "points": [
+        "Le Suivi Hebdomadaire complet pendant 12 mois, qui démarre par une Analyse 4 Gestes",
+        "1 séance individuelle par semaine, en tête-à-tête",
+        "Un re-test filmé toutes les 12 semaines",
+        "Programme ajusté, recommandations alimentaires, retours vidéo sous 24 à 48 h",
+        "Plateforme, communauté et appli de suivi"
+      ],
+      "passerelle": "À démarrer dans les 3 mois suivant l'achat. Les 12 mois courent à partir de la 1re séance.",
+      "bouton": "Commander CAP 365",
+      "carte": "Carte cadeau : CAP 365",
+      "tuile": {
+        "etiquette": "CAP 365",
+        "titre": "Une année de Suivi Hebdomadaire",
+        "prix": "2 640 €, soit 220 € / mois"
+      }
+    },
+    {
+      "id": "declic",
+      "famille": "noel",
+      "nom": "DÉCLIC",
+      "meta": "bilan · séance · 1 mois d'appli",
+      "titre": "DÉCLIC : le premier pas",
+      "prix": 99,
+      "points": [
+        "Bilan 1 h : objectifs, posture, habitudes",
+        "1 séance coachée en tête-à-tête",
+        "1 mois d'accès à l'appli avec un programme en autonomie"
+      ],
+      "passerelle": "Les 99 € sont déduits du 1er mois si un suivi est signé dans les 15 jours suivant le bilan.",
+      "bouton": "Offrir DÉCLIC",
+      "stripe": "https://buy.stripe.com/7sYbJ29FefVS7gA8tn3gk03",
+      "carte": "Carte cadeau : DÉCLIC",
+      "jusquau": "2027-01-15"
+    }
+  ],
+  "vedette_accueil": "base30"
+}
