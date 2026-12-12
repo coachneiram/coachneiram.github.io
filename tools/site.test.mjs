@@ -88,3 +88,25 @@ test("plus aucune bibliothèque de défilement tierce", () => {
   assert.ok(!/gsap|ScrollTrigger|lenis/i.test(html));
   assert.ok(!readdirSync(join(racine, "assets/js/vendor")).some((f) => /gsap|lenis|ScrollTrigger/i.test(f)));
 });
+
+// Feu Vert sur la plateforme (12/12/2026) : plus d'appli, places annoncées sans faux compteur, CGV datée avec archive.
+test("Feu Vert : programme sur la plateforme, « 12 places par cohorte », accès par formule", () => {
+  const h = sansCommentaires(lire("feu-vert.html"));
+  const visible = h.replace(/<script[\s\S]*?<\/script>/g, "");
+  assert.doesNotMatch(visible, /places? restantes?/i, "aucun compteur de places non calculé");
+  assert.doesNotMatch(visible, /class="js-places/, "plus de compteur");
+  assert.ok((visible.match(/12 places par cohorte/g) || []).length >= 3);
+  assert.doesNotMatch(visible, /dans (mon|l')application|l'application de coaching/i, "le programme n'est plus dans l'appli");
+  assert.match(visible, /animation 3D/);
+  for (const t of ["DÉCOUVERTE", "ESSENTIEL", "PREMIUM", "Menus personnalisés", "Replays de tous les lives"]) assert.ok(visible.includes(t), t);
+});
+
+test("CGV Feu Vert : nouvelle version datée, ancienne version archivée et liée", () => {
+  const cgv = lire("cgv-feu-vert.html"), arch = lire("cgv-feu-vert-2026-11.html");
+  assert.match(cgv, /Version du 12\/12\/2026 — les inscriptions antérieures restent régies par la version précédente/);
+  assert.match(cgv, /href="cgv-feu-vert-2026-11\.html"/);
+  assert.match(cgv, /Aucune application de suivi n'est fournie avec Feu Vert/);
+  assert.match(arch, /Version 1\.3 — en vigueur à compter du 18 novembre 2026/);
+  assert.match(arch, /href="cgv-feu-vert\.html"/);
+  assert.match(arch, /<meta name="robots" content="noindex">/);
+});

@@ -1,7 +1,8 @@
 /* Coach Neiram — Feu Vert */
 /* ============================================================
    RÉGLAGES de la page feu-vert.html — à modifier ici uniquement
-   PLACES_RESTANTES : nombre de places encore disponibles (0 = complet)
+   PLACES_RESTANTES / PLACES_TOTAL : plus affichés depuis le 12/12/2026 (le compteur n'était pas calculé
+     sur les inscriptions réelles ; la page dit « 12 places par cohorte »). Gardés pour le script de la page.
    QUESTIONNAIRE_URL : lien du formulaire hébergé (TinyPages, Tally…).
      Valeur provisoire "#questionnaire" = formulaire de secours en bas de page.
    FORM_ENDPOINT : réception du questionnaire (Worker Cloudflare de Coach Neiram,

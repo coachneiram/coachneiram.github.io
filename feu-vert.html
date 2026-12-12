@@ -7,7 +7,7 @@
      toute modification de ce script impose de recalculer l'empreinte (sinon il est bloqué).
      Les réglages (places, liens) sont dans feu-vert/reglages.js et peuvent changer sans recalcul. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UM2x92IIVPOx6tHh3UTxswTzj3B0KAJk8uMQmhCgn7o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://coach-neiram-proxy.pelissier-marien.workers.dev; form-action 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'">
-<!-- Réglages (places restantes, lien du questionnaire, adresse d'envoi) : feu-vert/reglages.js -->
+<!-- Réglages (lien du questionnaire, adresse d'envoi) : feu-vert/reglages.js. Le compteur « places restantes » a été retiré le 12/12/2026 : il n'était pas calculé sur les inscriptions réelles. -->
 <script src="feu-vert/reglages.js"></script>
 <title>Feu Vert — Débuter la musculation en salle | Coach Neiram</title>
 <meta name="description" content="Coaching à distance de 6 semaines pour débuter la musculation en salle : 8 gestes de base corrigés en vidéo par ton coach. Départ le 18 janvier 2027.">
@@ -327,14 +327,21 @@
     .timeline h3{margin-top:0}
     .timeline p{font-size:.92rem}
   }
+  .paliers{overflow-x:auto;margin-top:14px}
+  .paliers table{width:100%;border-collapse:collapse;font-size:.86rem;table-layout:fixed}
+  .paliers col.c1{width:46%}
+  .paliers table{background:var(--w);border-radius:12px;overflow:hidden}
+  .paliers th,.paliers td{padding:9px 5px;border-bottom:1px solid rgba(13,13,13,.1);text-align:center;vertical-align:top;color:var(--k)}
+  .paliers th[scope=row]{text-align:left;font-weight:500}
+  .paliers thead th{background:var(--k);color:var(--y);font-weight:700;font-size:.78rem;line-height:1.25;hyphens:auto;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <div class="ribbon" role="note">
-  <strong>Cohorte fondatrice — démarrage lundi 18 janvier 2027 — 12 places</strong>
-  <span class="count"><span class="js-places">12</span>&nbsp;<span class="js-places-label">places restantes</span></span>
+  <strong>Cohorte fondatrice — démarrage lundi 18 janvier 2027</strong>
+  <span class="count">12 places par cohorte</span>
 </div>
 
 <header class="site">
@@ -354,16 +361,16 @@
     <div>
       <div class="lights-row" aria-hidden="true"><span style="background:var(--red)"></span><span style="background:var(--ora)"></span><span style="background:var(--grn)"></span></div>
       <h1 id="titre-hero"><span class="brand">Feu Vert.</span> Tu apprends 8 gestes de base, un par un, et tu ne charges que ceux que ton coach a validés.</h1>
-      <p class="lead">Un coaching 100 % à distance, sur 6 semaines, pour débuter (ou reprendre) la musculation dans ta salle : un plan clair, tes vidéos corrigées par ton coach avec un retour en privé sur la plateforme Coach Neiram, et 4 missions pour te sentir à ta place au milieu des machines.</p>
+      <p class="lead">Un coaching 100 % à distance, sur 6 semaines, pour débuter (ou reprendre) la musculation dans ta salle : un plan clair sur la plateforme Coach Neiram, chaque exercice montré en vidéo et en 3D, tes vidéos corrigées par ton coach avec un retour en privé, et 4 missions pour te sentir à ta place au milieu des machines.</p>
       <p class="reassure">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFD500"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#0D0D0D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>2 séances par semaine, 45 à 50 minutes. Corrections individuelles en privé sur la plateforme Coach Neiram, communauté privée pour se motiver ensemble. Ouvert aux hommes comme aux femmes.</span>
+        <span>2 séances par semaine, 45 à 50 minutes, sur la plateforme Coach Neiram : rien à installer. Corrections individuelles en privé, communauté privée pour se motiver ensemble. Ouvert aux hommes comme aux femmes.</span>
       </p>
       <div class="cta-row">
         <a class="btn js-cta" href="#questionnaire">Je réserve ma place fondatrice (2 min, sans paiement) <span class="arrow" aria-hidden="true">→</span></a>
         <p class="cta-note">La cohorte ouvre si au moins 8 personnes s'engagent. Sinon, personne ne paie rien et je te préviens directement.</p>
       </div>
-      <p class="places" aria-live="polite"><span class="dot" aria-hidden="true"></span><span><strong class="js-places">12</strong> <span class="js-places-label">places restantes</span> sur <span class="js-total">12</span></span></p>
+      <p class="places"><span class="dot" aria-hidden="true"></span><span><strong>12 places</strong> par cohorte</span></p>
     </div>
     <div class="tl-card" aria-hidden="true">
       <div class="tl"><i class="r"></i><i class="o"></i><i class="g"></i></div>
@@ -478,12 +485,12 @@
       <article class="tool">
         <span class="num" aria-hidden="true">2</span>
         <h3>Un tableau de régularité</h3>
-        <p>Dans l'application, un tableau affiche les séances faites, les check-ins envoyés et les missions validées. Il récompense le fait de venir, jamais la charge soulevée, le poids ou l'apparence. Tu choisis d'y apparaître ou non, sous ton prénom ou un pseudo.</p>
+        <p>Sur la plateforme Coach Neiram, un tableau affiche les séances pointées et les check-ins envoyés par ta cohorte. Il récompense le fait de venir, jamais la charge soulevée, le poids ou l'apparence. Tu choisis d'y apparaître ou non, sous ton prénom ou un pseudo.</p>
       </article>
       <article class="tool">
         <span class="num" aria-hidden="true">3</span>
         <h3>Le check-in du lundi</h3>
-        <p>Chaque lundi, tu envoies ton check-in dans l'application : séances faites, 1 victoire, 1 blocage. Je réponds à chaque check-in dans la journée.</p>
+        <p>Chaque lundi, tu envoies ton check-in sur la plateforme : séances faites, 1 victoire, 1 blocage. Je réponds à chaque check-in dans la journée.</p>
       </article>
       <article class="tool">
         <span class="num" aria-hidden="true">4</span>
@@ -502,7 +509,7 @@
     <h2 id="titre-deroule">6 semaines, semaine par semaine</h2>
     <p class="narrow">Deux parcours au choix selon ton point de départ : <strong>Reprise</strong> (zéro base ou long arrêt) et <strong>Bases+</strong> (moins de 6 mois de pratique). Je t'oriente vers l'un ou l'autre après ton questionnaire.</p>
     <ol class="timeline">
-      <li><span class="wk" aria-hidden="true">S1</span><h3>Semaine 1 — Point de départ.</h3><p>Accès au programme dans l'application, présentation de ton binôme et de tes objectifs de départ (premier check-in le lundi 25 janvier). Tu filmes tes premiers essais. Les 8 gestes démarrent au rouge. Mission 1 : heure creuse.</p><div class="chips"><span class="chip y">Mission 1</span></div></li>
+      <li><span class="wk" aria-hidden="true">S1</span><h3>Semaine 1 — Point de départ.</h3><p>Accès au programme sur la plateforme Coach Neiram, présentation de ton binôme et de tes objectifs de départ (premier check-in le lundi 25 janvier). Tu filmes tes premiers essais. Les 8 gestes démarrent au rouge. Mission 1 : heure creuse.</p><div class="chips"><span class="chip y">Mission 1</span></div></li>
       <li><span class="wk" aria-hidden="true">S2</span><h3>Semaine 2 — Gestes 1 à 4.</h3><p>Premières corrections vidéo sur squat gobelet, soulevé de terre roumain, rowing et développé. Live collectif de la semaine sur le placement.</p></li>
       <li><span class="wk" aria-hidden="true">S3</span><h3>Semaine 3 — Gestes 5 à 8.</h3><p>Corrections sur fente statique, gainage, tirage poulie et presse à cuisses. Mission 2 : zone principale.</p><div class="chips"><span class="chip y">Mission 2</span></div></li>
       <li><span class="wk" aria-hidden="true">S4</span><h3>Semaine 4 — Premiers verts.</h3><p>La charge augmente uniquement sur les gestes validés. Une séance bonus s'ajoute. Mission 3 : demander un poste.</p><div class="chips"><span class="chip y">Mission 3</span><span class="chip">+1 séance bonus</span></div></li>
@@ -522,13 +529,13 @@
     <div class="two">
       <div class="card">
         <ul class="ticks">
-          <li><span><strong>Un programme commun qui avance chaque semaine</strong>, dans mon application : 2 séances de 45 à 50 minutes (+ 1 séance bonus de la semaine 4 à la semaine 6), avec deux parcours, Reprise et Bases+, et des options si une machine est prise ou si tu as peu de temps.</span></li>
+          <li><span><strong>Un programme commun qui avance chaque semaine</strong>, sur la plateforme Coach Neiram : 2 séances de 45 à 50 minutes (+ 1 séance bonus de la semaine 4 à la semaine 6), avec deux parcours, Reprise et Bases+, et des options si une machine est prise ou si tu as peu de temps. Pour chaque exercice : séries, repos, consigne, fiche du geste, la vidéo de démonstration quand elle existe, et une animation 3D que tu fais tourner du doigt pour voir le mouvement sous tous les angles.</span></li>
           <li><span><strong>Tes corrections vidéo, en privé sur la plateforme Coach Neiram</strong> : tu te filmes, tu m'envoies ta vidéo en privé, je te réponds en privé avec une correction rien que pour toi, sous 48 h ouvrées (2 vidéos par semaine). Le programme est le même pour tout le groupe ; les corrections, elles, sont personnelles.</span></li>
           <li><span><strong>Une communauté privée Feu Vert sur la plateforme Coach Neiram</strong> : entraide, défis et motivation, réservée à la cohorte.</span></li>
           <li><span>Ton Passeport Feu Vert : l'état de chacun de tes 8 gestes et ton niveau (1 à 4), mis à jour après chaque correction.</span></li>
           <li><span>Le check-in du lundi, avec une réponse de ma part à chaque membre.</span></li>
           <li><span>Un binôme de cohorte, choisi selon ton objectif et tes créneaux, et le tableau de régularité (participation facultative).</span></li>
-          <li><span>1 live par semaine (45 min), annoncé dans l'agenda de la plateforme : démonstrations, réponses à vos questions. Replay disponible.</span></li>
+          <li><span>1 live par semaine (45 min), annoncé dans l'agenda de la plateforme : démonstrations, réponses à vos questions. Le replay du live reste 7 jours ; avec 6 cycles ou la cohorte fondatrice, tu gardes les replays de tous les lives.</span></li>
           <li><span>1 court module par semaine pour te sentir à l'aise en salle, lié à la mission en cours.</span></li>
         </ul>
       </div>
@@ -604,7 +611,7 @@
     <h2 id="titre-tarifs">Cohorte fondatrice : 59&nbsp;€ le cycle</h2>
     <div class="price-wrap">
       <article class="price-main" aria-labelledby="titre-fondatrice">
-        <span class="tag-top"><span class="js-places">12</span>&nbsp;<span class="js-places-label">places restantes</span></span>
+        <span class="tag-top">12 places par cohorte</span>
         <h3 id="titre-fondatrice">Cohorte fondatrice (janvier 2027)</h3>
         <div class="amount"><b>59&nbsp;€</b><span>pour le premier cycle de 6 semaines</span></div>
         <div class="lock">
@@ -629,6 +636,25 @@
           <div class="price-card"><span class="l">6 cycles<span class="s">36 semaines</span></span><span class="p">399&nbsp;€</span></div>
         </div>
         <p class="legal-note">Paiement par lien sécurisé Stripe. TVA non applicable, art. 293 B du CGI.</p>
+        <h3 style="margin-top:28px">Ce que chaque formule ouvre sur la plateforme</h3>
+        <p class="narrow">Le cœur est le même pour tout le monde. Plus ton engagement est long, plus tu as accès aux contenus qui t'aident à continuer seul ensuite.</p>
+        <div class="paliers" role="region" aria-label="Accès selon la formule" tabindex="0">
+          <table>
+            <colgroup><col class="c1"><col><col><col></colgroup>
+            <thead><tr><th scope="col">Sur la plateforme</th><th scope="col">1 cycle</th><th scope="col">3 cycles</th><th scope="col">6 cycles ou fondatrice</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Séances en vidéo et en 3D, check-in, tableau de régularité</th><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Communauté de ta cohorte, live de la semaine (replay 7 jours)</th><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">2 corrections vidéo par semaine, en privé</th><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Académie : 1<sup>er</sup> module de chaque parcours (DÉCOUVERTE)</th><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Académie : 3 premiers modules de chaque parcours (ESSENTIEL)</th><td>—</td><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Menus personnalisés</th><td>—</td><td>✓</td><td>✓</td></tr>
+              <tr><th scope="row">Académie complète (PREMIUM)</th><td>—</td><td>—</td><td>✓</td></tr>
+              <tr><th scope="row">Replays de tous les lives</th><td>—</td><td>—</td><td>✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="legal-note">Ton accès dure jusqu'au dernier jour de ton dernier cycle payé. Les menus personnalisés s'ouvrent dès leur mise en ligne sur la plateforme.</p>
       </div>
     </div>
   </div>
@@ -642,9 +668,11 @@
     <div class="faq">
       <details><summary>Le programme est le même pour tout le groupe : il sera adapté à moi ?</summary><div class="ans"><p>La base est commune : tout le monde suit la même progression, semaine après semaine. Tu choisis ton parcours (Reprise ou Bases+), tes charges restent les tiennes, et chaque séance prévoit des options si une machine est prise ou si ton temps est compté. Surtout, tes corrections sont individuelles : c'est ta vidéo que je regarde, et je te réponds en privé sur la plateforme Coach Neiram. Si je vois que ta situation demande un programme construit uniquement pour toi, je te le dirai franchement.</p></div></details>
       <details><summary>À quoi sert la communauté Feu Vert ?</summary><div class="ans"><p>C'est une communauté privée sur la plateforme Coach Neiram, réservée à la cohorte. On y échange, on s'entraide, on s'encourage et on se lance des défis. Je l'anime avec les annonces de la semaine. Tes vidéos et tes corrections, elles, restent entre nous, en message privé sur la plateforme.</p></div></details>
-      <details><summary>Comment se passe le coaching à distance ?</summary><div class="ans"><p>Tout se fait à distance : tu t'entraînes dans ta salle avec le programme dans l'application. Pour chaque geste, tu te filmes et tu m'envoies la vidéo en message privé sur la plateforme Coach Neiram ; je te réponds en privé avec ta correction, sous 48 h ouvrées (2 vidéos par semaine). Ton programme est dans l'application ; tes corrections, ta communauté et les lives sont sur la plateforme Coach Neiram. Aucune séance en présentiel n'est incluse.</p></div></details>
-      <details><summary>Quel matériel me faut-il ?</summary><div class="ans"><p>Un accès à une salle de musculation classique : haltères, banc, poulie. Ton téléphone pour te filmer, l'application de coaching (lien envoyé à l'inscription) et ton accès à la plateforme Coach Neiram (lien personnel envoyé par e-mail après le paiement).</p></div></details>
+      <details><summary>Comment se passe le coaching à distance ?</summary><div class="ans"><p>Tout se fait à distance : tu t'entraînes dans ta salle avec ta séance ouverte sur la plateforme Coach Neiram, chaque exercice avec sa vidéo et son animation 3D. Pour chaque geste, tu te filmes et tu m'envoies la vidéo en message privé sur la plateforme ; je te réponds en privé avec ta correction, sous 48 h ouvrées (2 vidéos par semaine). Programme, check-in, tableau de régularité, corrections, communauté et lives : tout est au même endroit. Aucune séance en présentiel n'est incluse.</p></div></details>
+      <details><summary>Quel matériel me faut-il ?</summary><div class="ans"><p>Un accès à une salle de musculation classique : haltères, banc, poulie. Ton téléphone pour te filmer et ton accès à la plateforme Coach Neiram (lien personnel envoyé par e-mail après le paiement). Rien à télécharger : la plateforme s'ouvre dans ton navigateur et peut s'ajouter à ton écran d'accueil.</p></div></details>
+      <details><summary>Et l'application de suivi ?</summary><div class="ans"><p>Feu Vert se suit désormais entièrement sur la plateforme Coach Neiram : l'application de suivi est réservée aux suivis individuels hebdomadaires. Si tu t'es inscrit avant le 12 décembre 2026 avec l'application dans ta formule, tu la gardes jusqu'à la fin de ton cycle en cours ; tout ton programme est aussi sur la plateforme.</p></div></details>
       <details><summary>Je n'ai jamais fait de musculation. Je peux venir ?</summary><div class="ans"><p>Oui. Le parcours Reprise part de zéro. Tous les gestes démarrent au rouge, à charge légère, et tu montes seulement quand je valide.</p></div></details>
+      <details><summary>Qu'est-ce qui change entre 1, 3 et 6 cycles ?</summary><div class="ans"><p>Les séances, le check-in, la communauté, le live de la semaine et tes 2 corrections vidéo par semaine sont les mêmes pour tout le monde. Avec 3 cycles, tu ouvres en plus les modules ESSENTIEL de l'Académie et les menus personnalisés. Avec 6 cycles ou la cohorte fondatrice, tu ouvres toute l'Académie et les replays de tous les lives. Un contenu non compris reste visible sur la plateforme, avec la formule qui l'inclut. Ton accès s'arrête à la fin de ton dernier cycle payé.</p></div></details>
       <details><summary>Combien de temps dure une séance ?</summary><div class="ans"><p>Entre 45 et 50 minutes, 2 fois par semaine. Une séance bonus est proposée de la semaine 4 à la semaine 6, elle reste facultative.</p></div></details>
       <details><summary>Je m'entraîne à la maison, est-ce adapté ?</summary><div class="ans"><p>Feu Vert demande un accès à une salle : certains gestes utilisent une poulie, et les 4 missions se passent sur place. Si tu t'entraînes chez toi, écris-moi, je t'orienterai vers une autre solution.</p></div></details>
       <details><summary>Je suis déjà en suivi présentiel avec toi. Je peux rejoindre Feu Vert ?</summary><div class="ans"><p>Feu Vert n'est pas ouvert aux clients en suivi présentiel actif. Ton suivi actuel couvre déjà tout ce que contient le programme, et davantage.</p></div></details>
@@ -660,8 +688,7 @@
   <div class="wrap narrow">
     <span class="eyebrow">Cohorte fondatrice</span>
     <h2 id="titre-final">Ta place dans la cohorte de janvier</h2>
-    <p>12 places à 59&nbsp;€. La cohorte ouvre à partir de 8 personnes engagées. Remplis le questionnaire : 2 minutes, sans paiement. Moi ou quelqu'un de mon équipe te répond sous 48 h ouvrées.</p>
-    <p><strong><span class="js-places">12</span> <span class="js-places-label">places restantes</span> sur <span class="js-total">12</span></strong></p>
+    <p>12 places par cohorte, 59&nbsp;€ le cycle. La cohorte ouvre à partir de 8 personnes engagées. Remplis le questionnaire : 2 minutes, sans paiement. Moi ou quelqu'un de mon équipe te répond sous 48 h ouvrées.</p>
     <div class="cta-row"><a class="btn btn-dark js-cta" href="#questionnaire">Je réserve ma place fondatrice <span class="arrow" aria-hidden="true">→</span></a></div>
   </div>
 </section>
@@ -776,7 +803,7 @@
         <label class="opt"><input type="checkbox" name="consentement_sante" value="Oui" aria-describedby="aide-consentement-sante"> <span>J'accepte le traitement de ma réponse à la question 7 (contre-indication médicale, oui ou non), utilisée uniquement pour vérifier que je peux commencer en sécurité. Seul Marien Pelissier y a accès : elle n'est jamais transmise à l'équipe commerciale. Je peux retirer ce consentement à tout moment. <span class="req" aria-hidden="true">*</span></span></label>
         <p class="help" id="aide-consentement-sante">Cette case est obligatoire dès que tu réponds à la question 7 (consentement explicite, art. 9.2.a du RGPD).</p>
         <p class="help" style="margin-top:12px">Facultatif, modifiable à tout moment :</p>
-        <label class="opt"><input type="checkbox" name="tableau" value="Oui"> <span>J'accepte que mon prénom (ou le pseudo de mon choix) et ma régularité (séances faites, check-ins envoyés, missions validées) apparaissent dans le tableau de régularité visible par les membres de la cohorte.</span></label>
+        <label class="opt"><input type="checkbox" name="tableau" value="Oui"> <span>J'accepte que mon prénom (ou le pseudo de mon choix) et ma régularité (séances pointées, check-ins envoyés) apparaissent dans le tableau de régularité visible par les membres de la cohorte (je pourrai le changer à tout moment sur la plateforme).</span></label>
         <label class="field">Pseudo souhaité (optionnel)<input type="text" name="pseudo" maxlength="40"></label>
         <label class="opt"><input type="checkbox" name="binome" value="Oui"> <span>J'accepte que mon prénom, mon objectif et mes créneaux soient communiqués à mon binôme, avec qui j'échangerai en message privé sur la plateforme Coach Neiram.</span></label>
         <p class="help" style="margin-top:12px"><a href="cgv-feu-vert.html#confidentialite">Politique de confidentialité</a></p>
@@ -816,7 +843,7 @@
 </footer>
 
 <div class="sticky" id="sticky" aria-hidden="true">
-  <div class="s-info"><strong><span class="js-places">12</span> places</strong>59&nbsp;€ / cycle</div>
+  <div class="s-info"><strong>12 places par cohorte</strong>59&nbsp;€ / cycle</div>
   <a class="btn js-cta" href="#questionnaire" tabindex="-1">Je réserve ma place fondatrice</a>
 </div>
 
