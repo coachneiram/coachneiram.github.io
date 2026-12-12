@@ -22,6 +22,17 @@
   root.classList.add("is-ready");
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  /* Cartes à variantes : le bouton de paiement suit l'option choisie (sans JS : option par défaut) */
+  $$("[data-stripe-pour]").forEach(function (btn) {
+    $$('input[name="' + btn.getAttribute("data-stripe-pour") + '"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        if (!r.checked) return;
+        btn.href = r.getAttribute("data-stripe");
+        btn.innerHTML = r.getAttribute("data-offrir");
+      });
+    });
+  });
+
   /* Offres saisonnières : masquées le lendemain de leur date de fin (data-jusquau="AAAA-MM-JJ") */
   var today = new Date(); today.setHours(0, 0, 0, 0);
   $$("[data-jusquau]").forEach(function (el) {

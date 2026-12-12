@@ -37,28 +37,34 @@ function fiche(c) {
   const t = `g-${c.id}-t`;
   const fin = c.jusquau ? ` data-jusquau="${c.jusquau}"` : "";
   const conds = c.conditions || data.conditions;
+  const optStripe = c.options && c.options.every((o) => o.stripe);
+  const nomRadio = `n-${c.id}`;
+  const nomCarte = (o) => remplir(c.carte, o).replace(/^Carte cadeau : /, "");
+  const offrir = (o) => `Offrir · ${euros(o.prix)}<span class="sr-only"> (${esc(nomCarte(o))})</span>`;
   let prix;
   if (c.options) {
-    const nomRadio = `n-${c.id}`;
     prix = `<fieldset class="seg"><legend class="sr-only">${esc(c.legende || "Choix")}</legend>${c.options
-      .map((o, i) => `<label><input type="radio" name="${nomRadio}" value="${o.n}"${i === 0 ? " checked" : ""}><span>${esc(o.label || o.n)}</span></label>`)
+      .map((o, i) => `<label><input type="radio" name="${nomRadio}" value="${o.n}"${i === 0 ? " checked" : ""}${optStripe ? ` data-stripe="${esc(o.stripe)}" data-offrir="${esc(offrir(o))}"` : ""}><span>${esc(o.label || o.n)}</span></label>`)
       .join("")}</fieldset>
       <dl class="gift__rows">${c.options
         .map((o) => {
           const label = remplir(c.carte, o);
-          return `<div><dt>${esc(o.label || o.n)} <small>${esc(o.detail)}</small></dt><dd class="gift__price">${euros(o.prix)}</dd><dd><a class="btn btn--yellow btn--block" href="${esc(lienForm(label))}" data-carte="${esc(label)}">${esc(remplir(c.bouton, o))}</a></dd></div>`;
+          const cta = optStripe ? "" : `<dd><a class="btn btn--yellow btn--block" href="${esc(lienForm(label))}" data-carte="${esc(label)}">${esc(remplir(c.bouton, o))}</a></dd>`;
+          return `<div><dt>${esc(o.label || o.n)} <small>${esc(o.detail)}</small></dt><dd class="gift__price">${euros(o.prix)}</dd>${cta}</div>`;
         })
         .join("")}</dl>`;
   } else {
     prix = `<p class="gift__price">${euros(c.prix)}</p>`;
   }
   const sous = `<p class="gift__cond">${esc(c.sousPrix ? c.sousPrix + " · " + conds.slice(1).join(" · ") : conds.join(" · "))}</p>`;
-  const pay = c.stripe ? "Paiement sécurisé par Stripe" : "Je vous recontacte sous 48&nbsp;h avec le lien de paiement sécurisé";
-  const bouton = c.options
-    ? `<p class="gift__pay">${pay}</p>`
-    : c.stripe
-      ? `<a class="btn btn--yellow btn--block" href="${esc(c.stripe)}" rel="noopener">${esc(c.bouton)}</a><p class="gift__pay">${pay}</p>`
-      : `<a class="btn btn--yellow btn--block" href="${esc(lienForm(c.carte))}" data-carte="${esc(c.carte)}">${esc(c.bouton)}</a><p class="gift__pay">${pay}</p>`;
+  const pay = c.stripe || optStripe ? "Paiement sécurisé Stripe · carte envoyée sous 24&nbsp;h" : "Je vous recontacte sous 48&nbsp;h avec le lien de paiement sécurisé";
+  const bouton = optStripe
+    ? `<a class="btn btn--yellow btn--block" href="${esc(c.options[0].stripe)}" rel="noopener" data-stripe-pour="${nomRadio}">${offrir(c.options[0])}</a><p class="gift__pay">${pay}</p>`
+    : c.options
+      ? `<p class="gift__pay">${pay}</p>`
+      : c.stripe
+        ? `<a class="btn btn--yellow btn--block" href="${esc(c.stripe)}" rel="noopener">${esc(c.bouton)}</a><p class="gift__pay">${pay}</p>`
+        : `<a class="btn btn--yellow btn--block" href="${esc(lienForm(c.carte))}" data-carte="${esc(c.carte)}">${esc(c.bouton)}</a><p class="gift__pay">${pay}</p>`;
   return `<article class="gift${c.options ? " gift--packs" : ""}${c.vedette ? " gift--star" : ""}${c.coffret ? " gift--coffret" : ""} reveal" id="${c.id}" aria-labelledby="${t}"${fin}>
       <div class="gift__stage">${c.coffret ? coffret(c) : visuel(c)}</div>
       <div class="gift__body">
@@ -118,7 +124,10 @@ export function blocOffrir() {
           <p class="signature__k">${esc(v.vedette || "La carte signature")}</p>
           <h3 class="signature__t">${esc(v.titre)}</h3>
           <p class="signature__p">${variantes}</p>
-          <ul class="gift__list">${v.points.slice(0, 4).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          <details class="pli pli--dark" data-large-ouvert>
+            <summary>Ce que contient la carte</summary>
+            <ul class="gift__list">${v.points.slice(0, 4).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          </details>
           ${v.garantie ? `<p class="gift__guarantee"><strong>Garantie</strong> ${esc(v.garantie)}</p>` : ""}
           <div class="actions"><a class="btn btn--yellow" href="cartes-cadeaux.html#${v.id}">Découvrir ${esc(v.nom)}</a></div>
         </div>
