@@ -171,7 +171,7 @@
   function show(i) {
     idx = (i + items.length) % items.length;
     var img = items[idx];
-    lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+    lbImg.src = img.getAttribute("data-full") || img.currentSrc || img.src; lbImg.alt = img.alt;
     var cap = img.closest("figure") && img.closest("figure").querySelector("figcaption");
     lbCap.textContent = cap ? Array.prototype.map.call(cap.childNodes, function (n) { return n.textContent.trim(); }).filter(Boolean).join(" · ") : img.alt;
     lbCount.textContent = (idx + 1) + " / " + items.length;
@@ -198,12 +198,14 @@
     var g = doc.querySelector(sel); if (!g) return;
     var list = Array.prototype.slice.call(g.querySelectorAll("img"));
     list.forEach(function (img, i) {
+      // Un vrai bouton dans chaque figure (accessibilité : nom = texte de l'image)
       var fig = img.closest("figure") || img.parentNode;
       fig.classList.add("zoomable");
-      fig.setAttribute("tabindex", "0"); fig.setAttribute("role", "button");
-      fig.setAttribute("aria-label", "Agrandir : " + img.alt);
-      fig.addEventListener("click", function (e) { open(list, i, e.detail > 0); });
-      fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(list, i); } });
+      var zb = el("button", "zoom-btn");
+      zb.type = "button";
+      zb.setAttribute("aria-label", "Agrandir la photo : " + img.alt);
+      fig.appendChild(zb);
+      zb.addEventListener("click", function (e) { open(list, i, e.detail > 0); });
     });
   });
 

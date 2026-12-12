@@ -37,7 +37,8 @@
     var tabs = Array.prototype.slice.call(sc.querySelectorAll('[role="tab"]'));
     var shots = Array.prototype.slice.call(sc.querySelectorAll("[data-shot]"));
     var DUR = 6000;
-    var i = 0, timer = null, visible = false, hovered = false, stopped = reduce;
+    // Pas de défilement automatique sur téléphone (design.md § 2.3)
+    var i = 0, timer = null, visible = false, hovered = false, stopped = reduce || window.matchMedia("(max-width: 899px)").matches;
     sc.style.setProperty("--sc-dur", DUR / 1000 + "s");
 
     function show(n, focus) {
@@ -82,12 +83,15 @@
        glisser pour changer d'écran, effet au toucher, notification qui arrive. */
     var screen = sc.querySelector(".phone__screen");
     var isApp = shots[0] && shots[0].id.indexOf("app-") === 0;
-    var LAB = isApp ? ["Journal", "Séances", "Sommeil", "Bilan"] : ["Accueil", "Messages", "Progrès", "Modules", "Victoires"];
+    var LAB = tabs.every(function (t) { return t.getAttribute("data-dock"); })
+      ? tabs.map(function (t) { return t.getAttribute("data-dock"); })
+      : isApp ? ["Journal", "Séances", "Sommeil", "Bilan"] : ["Accueil", "Messages", "Progrès", "Modules", "Victoires"];
     var ICO = {
       Accueil: "M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z",
       Messages: "M4 5h16v11H9l-5 4z",
       "Progrès": "M4 18l5-6 4 3 7-9",
       Modules: "M5 5h6v14H5zM13 5h6v14h-6z",
+      "Académie": "M3 9l9-5 9 5-9 5zM7 11v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5",
       Victoires: "M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8M5 5H3v2a3 3 0 0 0 3 3M19 5h2v2a3 3 0 0 1-3 3",
       Journal: "M6 4h12v16H6zM9 8h6M9 12h6M9 16h4",
       "Séances": "M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12",
@@ -149,7 +153,7 @@
       // Notification qui arrive une fois, quand le téléphone est à l'écran
       var NOTE = isApp
         ? { who: "Coach Neiram", txt: "Il te reste 410 kcal pour finir ta journée. Une idée de repas ?", to: 0 }
-        : { who: "Marien · Coach", txt: "Top pour le squat à 80 kg 🔥 On ajoute 2 séries de gainage.", to: 1 };
+        : { who: "Marien · Coach", txt: "Top pour le squat à 80 kg 🔥 On ajoute 2 séries de gainage.", to: Math.max(0, LAB.indexOf("Messages")) };
       var note = doc.createElement("button"); note.type = "button"; note.className = "pa-note"; note.tabIndex = -1; note.setAttribute("aria-hidden", "true");
       note.innerHTML = '<span class="pa-note__ic">N</span><span><b>' + NOTE.who + "</b><em>maintenant</em><br>" + NOTE.txt + "</span>";
       screen.appendChild(note);

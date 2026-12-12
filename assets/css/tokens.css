@@ -23,8 +23,8 @@
   --grey-600: #6a6a6a;
 
   /* Accent — usage strictement réservé aux CTA, hovers et micro-détails */
-  --yellow-500: #ffd500;
-  --yellow-600: #e8c200;
+  --yellow-500: #ffd60a;   /* même jaune que l'accueil et les cartes cadeaux */
+  --yellow-600: #f0c400;
   --yellow-300: #ffe560;
 
   /* ---------- 2. SÉMANTIQUE ---------- */
