@@ -46,10 +46,25 @@ test("les cartes du HTML correspondent à data/cartes.json", () => {
   assert.ok(lire("index.html").includes(blocOffrir()));
 });
 
-test("aucun lien de paiement inventé", () => {
-  const connus = new Set(["https://buy.stripe.com/7sYbJ29FefVS7gA8tn3gk03", "https://buy.stripe.com/5kQ8wQcRq7pmfN6cJD3gk04", "https://buy.stripe.com/00waEY8BadNKdEY8tn3gk05"]);
+test("chaque lien Stripe publié vient de data/cartes.json", () => {
+  const json = lire("data/cartes.json");
+  const connus = new Set([...json.matchAll(/https:\/\/buy\.stripe\.com\/[\w]+/g)].map((m) => m[0]));
+  assert.ok(connus.size >= 8, "liens Stripe attendus dans data/cartes.json");
   for (const page of PAGES)
-    for (const m of lire(page).matchAll(/https:\/\/buy\.stripe\.com\/[\w]+/g)) assert.ok(connus.has(m[0]), `${page} : ${m[0]}`);
+    for (const m of lire(page).matchAll(/https:\/\/buy\.stripe\.com\/[\w]+/g)) assert.ok(connus.has(m[0]), `${page} : ${m[0]} absent de data/cartes.json`);
+});
+
+test("les cartes à variantes payées par Stripe ont un bouton qui suit le sélecteur", () => {
+  const html = lire("cartes-cadeaux.html");
+  const data = JSON.parse(lire("data/cartes.json"));
+  for (const c of data.cartes.filter((x) => x.options && x.options.every((o) => o.stripe))) {
+    const i = html.indexOf(`id="${c.id}"`), j = html.indexOf("</article>", i), fiche = html.slice(i, j);
+    assert.ok(fiche.includes(`data-stripe-pour="n-${c.id}" `) || fiche.includes(`data-stripe-pour="n-${c.id}"`), `${c.id} : bouton unique absent`);
+    assert.ok(fiche.includes(`href="${c.options[0].stripe}"`), `${c.id} : le bouton doit pointer vers l'option par défaut`);
+    for (const o of c.options) assert.ok(fiche.includes(`data-stripe="${o.stripe}"`), `${c.id} ${o.n} : lien absent du sélecteur`);
+    assert.ok(fiche.includes("Paiement sécurisé Stripe · carte envoyée sous 24"), `${c.id} : mention de paiement`);
+    assert.ok(!fiche.includes("Je vous recontacte sous 48"), `${c.id} : ancienne mention`);
+  }
 });
 
 test("mentions interdites absentes du texte publié", () => {

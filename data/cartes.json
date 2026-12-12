@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "Source unique des cartes cadeaux. Modifier ce fichier puis lancer « node tools/cartes.mjs » (ou sh build.sh) : le HTML de cartes-cadeaux.html (entre les marqueurs cartes:*) et les tuiles « Offrir » de index.html (offrir:*) sont régénérés. theme = « jaune » pour une carte jaune (sinon noire) ; stripe = lien de paiement existant (ne jamais en inventer) ; sans stripe, le bouton mène au formulaire de l'accueil avec la carte préremplie (index.html?carte=…#contact). jusquau = date de fin de vente (AAAA-MM-JJ) : la fiche est masquée automatiquement le lendemain. Champs facultatifs : options (variantes avec sélecteur : n, label, prix, detail), legende (titre du sélecteur), nVisuel=false (ne pas afficher la variante sur le visuel), conditions (remplace les conditions communes), garantie, coffret=true (mise en scène carte + enveloppe + QR code).",
+  "_lisezmoi": "Source unique des cartes cadeaux. Modifier ce fichier puis lancer « node tools/cartes.mjs » (ou sh build.sh) : le HTML de cartes-cadeaux.html (entre les marqueurs cartes:*) et les tuiles « Offrir » de index.html (offrir:*) sont régénérés. theme = « jaune » pour une carte jaune (sinon noire) ; stripe = lien de paiement existant (ne jamais en inventer) ; sans stripe, le bouton mène au formulaire de l'accueil avec la carte préremplie (index.html?carte=…#contact). jusquau = date de fin de vente (AAAA-MM-JJ) : la fiche est masquée automatiquement le lendemain. Champs facultatifs : options (variantes avec sélecteur : n, label, prix, detail, stripe = lien de paiement de la variante ; si toutes les variantes en ont un, un seul bouton « Offrir · prix » suit le choix du sélecteur), legende (titre du sélecteur), nVisuel=false (ne pas afficher la variante sur le visuel), conditions (remplace les conditions communes), garantie, coffret=true (mise en scène carte + enveloppe + QR code).",
   "conditions": [
     "Valable 12 mois à compter de l'achat",
     "Séances à Fitness Park Clermont Le Brezet",
@@ -52,13 +52,15 @@
           "n": 1,
           "label": "Solo",
           "prix": 139,
-          "detail": "pour 1 personne"
+          "detail": "pour 1 personne",
+          "stripe": "https://buy.stripe.com/7sYbJ2aJicJGcAUeRL3gk06"
         },
         {
           "n": 2,
           "label": "Duo",
           "prix": 239,
-          "detail": "pour 2 personnes, soit 119,50 € chacune"
+          "detail": "pour 2 personnes, soit 119,50 € chacune",
+          "stripe": "https://buy.stripe.com/dRmdRa18IbFCbwQeRL3gk07"
         }
       ],
       "conditions": [
@@ -108,19 +110,22 @@
           "n": 3,
           "prix": 225,
           "detail": "soit 75 € la séance",
-          "label": "3 séances"
+          "label": "3 séances",
+          "stripe": "https://buy.stripe.com/bJe00k8Ba396gRaeRL3gk08"
         },
         {
           "n": 5,
           "prix": 350,
           "detail": "soit 70 € la séance",
-          "label": "5 séances"
+          "label": "5 séances",
+          "stripe": "https://buy.stripe.com/14A9AUdVu10Y6cw9xr3gk09"
         },
         {
           "n": 10,
           "prix": 650,
           "detail": "soit 65 € la séance",
-          "label": "10 séances"
+          "label": "10 séances",
+          "stripe": "https://buy.stripe.com/dRm9AU8Ba10YeJ29xr3gk0a"
         }
       ],
       "points": [

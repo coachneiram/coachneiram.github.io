@@ -451,4 +451,36 @@
     small.addEventListener ? small.addEventListener("change", function () { layout(); }) : 0;
     cur = Math.floor(n / 2); layout();
   })();
+
+  /* ---------- 7. Accueil court : replis, comparatif abrégé sur mobile ---------- */
+  (function () {
+    var large = window.matchMedia("(min-width: 900px)");
+    var plis = doc.querySelectorAll("details[data-large-ouvert]");
+    function ouvrirLarge() { if (large.matches) plis.forEach(function (d) { d.open = true; }); }
+    ouvrirLarge();
+    if (large.addEventListener) large.addEventListener("change", ouvrirLarge);
+    // Une ancre qui vise un contenu replié l'ouvre
+    function ouvrirCible() {
+      var id = location.hash.slice(1), t = id && doc.getElementById(id);
+      for (var p = t; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+      var cmpRow = t && t.closest && t.closest(".cmp.is-court"); if (cmpRow) montrer(true);
+    }
+    var cmp = doc.getElementById("comparatif"), btn = cmp && cmp.querySelector(".cmp__all");
+    function montrer(tout) {
+      cmp.classList.toggle("is-court", !tout);
+      btn.setAttribute("aria-expanded", tout ? "true" : "false");
+      btn.innerHTML = tout ? "Voir le comparatif abrégé" : "Voir tout le comparatif <small>(" + cmp.querySelectorAll(".cmp__sec").length + " lignes de plus)</small>";
+    }
+    if (cmp && btn) {
+      btn.hidden = false;
+      montrer(false);
+      btn.addEventListener("click", function () {
+        var tout = cmp.classList.contains("is-court");
+        montrer(tout);
+        if (!tout) cmp.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+      });
+    }
+    ouvrirCible();
+    window.addEventListener("hashchange", ouvrirCible);
+  })();
 })();
