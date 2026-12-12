@@ -145,17 +145,17 @@
       "nom": "ÉLAN",
       "meta": "1 mois de suivi",
       "titre": "ÉLAN : 1 mois de suivi",
-      "prix": 280,
+      "prix": 210,
       "points": [
-        "Bilan initial : Analyse 4 Gestes",
-        "4 séances coachées, 1 par semaine",
-        "Appli de suivi, WhatsApp et retours vidéo",
-        "Recommandations alimentaires",
-        "Un re-test filmé au renouvellement du suivi"
+        "1 séance coachée de 1 h dans le mois, à Fitness Park Clermont Le Brezet",
+        "Séances en autonomie fournies, adaptées à son objectif",
+        "Accès à la plateforme : communauté et Académie",
+        "Accès à l'appli de suivi",
+        "Recommandations alimentaires"
       ],
-      "passerelle": "Compte comme 1er mois d'un suivi de 3 mois s'il est signé avant la 4e séance.",
+      "passerelle": "Les 210 € comptent comme 1er mois d'un Suivi Mensuel (3 mois minimum) s'il est signé avant la fin du mois.",
       "bouton": "Offrir ÉLAN",
-      "stripe": "https://buy.stripe.com/5kQ8wQcRq7pmfN6cJD3gk04",
+      "stripe": "https://buy.stripe.com/eVqcN6bNm2521Wg7pj3gk0b",
       "carte": "Carte cadeau : ÉLAN"
     },
     {
