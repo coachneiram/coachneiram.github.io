@@ -153,7 +153,7 @@
         "Accès à l'appli de suivi",
         "Recommandations alimentaires"
       ],
-      "passerelle": "À offrir pour un mois. Pour continuer, le Suivi Mensuel revient à 210 € par mois (3 mois minimum) : les 280 € comptent comme 1er mois s'il est signé avant la fin du mois.",
+      "passerelle": "Pour continuer après ce mois : le Suivi Mensuel, à 210 € par mois (3 mois minimum).",
       "bouton": "Offrir ÉLAN",
       "stripe": "https://buy.stripe.com/00w28s7x6dNKdEY3933gk0c",
       "carte": "Carte cadeau : ÉLAN"
