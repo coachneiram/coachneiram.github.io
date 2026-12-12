@@ -23,7 +23,7 @@
     {
       "id": "suivis",
       "titre": "Offrir un suivi",
-      "chapeau": "Pour offrir plus qu'une séance : un programme, des corrections chaque semaine et un coach qui répond entre deux rendez-vous. C'est le cadeau qui dure.",
+      "chapeau": "Pour offrir plus qu'une séance : un programme, la plateforme et un coach qui répond entre deux rendez-vous. CAP 90 et CAP 365 ajoutent l'application de suivi, réservée aux suivis hebdomadaires.",
       "tuile": {
         "etiquette": "Offrir un suivi",
         "titre": "1 mois, 3 mois ou une année de coaching"
@@ -71,7 +71,7 @@
       "points": [
         "1 h d'Analyse 4 Gestes en tête-à-tête : squat, charnière de hanche, pousser, tirer, filmés au ralenti",
         "La vidéo avant/après correction du geste et une fiche PDF avec 3 priorités",
-        "30 jours dans l'appli, avec un plan construit à partir de la fiche",
+        "30 jours sur la plateforme Coach Neiram : un plan construit à partir de la fiche, les modules Découverte, la messagerie avec Marien",
         "Un re-test filmé en salle à J+30 : la comparaison J0 / J+30 de son propre geste",
         "Carte imprimée ou e-carte avec votre message, et un QR code vers une vidéo de 30 s de Marien qui s'adresse à la personne par son prénom"
       ],
@@ -133,7 +133,7 @@
         "Les suivantes servent à travailler la technique, en tête-à-tête",
         "Séances individuelles à Fitness Park Clermont Le Brezet"
       ],
-      "precision": "Le pack comprend uniquement les séances. L'appli, la messagerie, le programme en autonomie et les recommandations alimentaires font partie des suivis.",
+      "precision": "Le pack donne accès à la plateforme (niveau Découverte) pendant sa validité : programme, menus par objectif, modules, messagerie, communauté. L'application de suivi est réservée aux suivis hebdomadaires.",
       "passerelle": "Si la personne prend un suivi avant la fin du pack, les séances restantes sont déduites de son premier mois, au prix payé.",
       "bouton": "Commander le pack {n}",
       "carte": "Carte cadeau : Pack {n} séances",
@@ -149,11 +149,10 @@
       "points": [
         "1 séance coachée de 1 h dans le mois, à Fitness Park Clermont Le Brezet",
         "Séances en autonomie fournies, adaptées à son objectif",
-        "Accès à la plateforme : communauté et Académie",
-        "Accès à l'appli de suivi",
+        "La plateforme, niveau Essentiel : programme, menus par objectif, modules, messagerie avec Marien, communauté et Passeport",
         "Recommandations alimentaires"
       ],
-      "passerelle": "Pour continuer après ce mois : le Suivi Mensuel, à 210 € par mois (3 mois minimum).",
+      "passerelle": "Pour continuer après ce mois : le Suivi Mensuel, à 210 € par mois (3 mois minimum). Pour une séance chaque semaine et l'application de suivi : le Suivi Hebdomadaire, dès 220 € par mois.",
       "bouton": "Offrir ÉLAN",
       "stripe": "https://buy.stripe.com/00w28s7x6dNKdEY3933gk0c",
       "carte": "Carte cadeau : ÉLAN"
@@ -168,7 +167,7 @@
       "points": [
         "12 séances coachées sur 3 mois, plus 1 séance bonus",
         "Analyse 4 Gestes au départ, bilan final",
-        "Accès à l'application de coaching et WhatsApp",
+        "L'application de suivi (journal, charges, bilans, retours vidéo) et la plateforme, messagerie comprise",
         "Un re-test filmé au renouvellement du suivi"
       ],
       "passerelle": "Paiement en plusieurs fois proposé au paiement, selon les moyens disponibles.",
@@ -191,7 +190,7 @@
         "1 séance individuelle par semaine, en tête-à-tête",
         "Un re-test filmé toutes les 12 semaines",
         "Programme ajusté, recommandations alimentaires, retours vidéo sous 24 à 48 h",
-        "Plateforme, communauté et appli de suivi"
+        "L'application de suivi et la plateforme au niveau Premium : tous les modules, menus, messagerie, communauté"
       ],
       "passerelle": "À démarrer dans les 3 mois suivant l'achat. Les 12 mois courent à partir de la 1re séance.",
       "bouton": "Commander CAP 365",
@@ -206,13 +205,13 @@
       "id": "declic",
       "famille": "noel",
       "nom": "DÉCLIC",
-      "meta": "bilan · séance · 1 mois d'appli",
+      "meta": "bilan · séance · 1 mois de plateforme",
       "titre": "DÉCLIC : le premier pas",
       "prix": 99,
       "points": [
         "Bilan 1 h : objectifs, posture, habitudes",
         "1 séance coachée en tête-à-tête",
-        "1 mois d'accès à l'appli avec un programme en autonomie"
+        "1 mois d'accès à la plateforme, avec un programme en autonomie"
       ],
       "passerelle": "Les 99 € sont déduits du 1er mois si un suivi est signé dans les 15 jours suivant le bilan.",
       "bouton": "Offrir DÉCLIC",
@@ -221,5 +220,10 @@
       "jusquau": "2027-01-15"
     }
   ],
-  "vedette_accueil": "base30"
+  "vedette_accueil": "base30",
+  "abonnement_plateforme": {
+    "_note": "Abonnement « Accès plateforme » réservé aux anciens clients (décision de Marien, 12/12/2026 13 h 42). Lien cité dans la FAQ et sous le comparatif de index.html, pas une carte cadeau.",
+    "prix": 29.99,
+    "stripe": "https://buy.stripe.com/9B6cN66t2aBy30keRL3gk0d"
+  }
 }
