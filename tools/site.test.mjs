@@ -129,7 +129,40 @@ test("assistant présent sur les pages coaching, liens WhatsApp et Instagram ave
     assert.match(lire(p), /<script src="assets\/js\/assistant\.min\.js" defer><\/script>/, p);
   const html = lire("index.html");
   for (const m of html.matchAll(/<a [^>]*href="https:\/\/(wa\.me|instagram\.com)[^"]*"[^>]*>/g)) assert.match(m[0], /rel="noopener"/, m[0]);
-  const js = lire("assets/js/assistant.js");
-  assert.doesNotMatch(js, /innerHTML = (?!BUBBLE|c\[1\])/, "innerHTML seulement pour les icônes fixes");
-  assert.ok(lire("assets/js/assistant.min.js").length < 20000);
+  for (const f of ["assets/js/assistant.js", "assets/js/assistant-faq.js"])
+    assert.doesNotMatch(lire(f), /innerHTML = (?!BUBBLE|c\[1\])/, `${f} : innerHTML seulement pour les icônes fixes`);
+  // La bulle est légère ; la fenêtre et les réponses se chargent au premier clic.
+  assert.ok(lire("assets/js/assistant.min.js").length < 8000, "assistant.min.js trop lourd");
+  assert.ok(existsSync(join(racine, "assets/js/assistant-faq.min.js")), "assistant-faq.min.js manquant (sh build.sh)");
+});
+
+// Relecture QA du 16/12/2026 : prix et règles identiques partout (référence : CGV et page d'offre).
+test("assistant et questionnaire : prix alignés sur les pages d'offre et les CGV", () => {
+  const faq = lire("assets/js/assistant-faq.js"), qf = lire("assets/js/questionnaire.js"), cgv = lire("cgv-coaching.html");
+  for (const t of ["280, 250 ou 220 €", "210 € par mois", "150 € par mois", "840 €", "139 €", "239 €", "590 €", "89 €"]) assert.ok(faq.replace(/\\u00a0/g, " ").includes(t), `assistant : ${t}`);
+  assert.match(faq.replace(/\\u00a0/g, " "), /59 € le cycle pour la cohorte fondatrice/);
+  assert.match(qf.replace(/\\u00a0/g, " "), /59 € le cycle de 6 semaines \(cohorte fondatrice/);
+  for (const t of ["280 €, 250 € ou 220 € par mois", "210 € par mois", "150 € par mois", "840 € (3 × 280 €)"]) assert.ok(cgv.includes(t), `CGV : ${t}`);
+  assert.match(lire("feu-vert.html"), /1 cycle de 6 semaines<span class="s">sans engagement<\/span><\/span><span class="p">89&nbsp;€/);
+});
+
+test("questionnaire : l'engagement proposé ne dépasse jamais l'horizon choisi", () => {
+  const src = lire("assets/js/questionnaire.js");
+  const corps = src.slice(src.indexOf("var PRIX_H"), src.indexOf("function el("));
+  const reco = new Function(corps + "; return reco;")();
+  const L = { lieu: ["salle", "distance"], objectif: ["poids", "forme"], niveau: ["debut", "parfois", "regulier"], accomp: ["coach", "point", "groupe"], dispo: ["peu", "plus", "variable"], budget: ["b1", "b2", "b3", "b4"], horizon: ["test", "m3", "m6", "m12"] };
+  const MOIS = { h3: 3, h6: 6, h12: 12 }, MAX = { m3: 3, m6: 6, m12: 12 };
+  const combos = Object.entries(L).reduce((acc, [k, vs]) => acc.flatMap((a) => vs.map((v) => ({ ...a, [k]: v }))), [{}]);
+  for (const a of combos) {
+    const r = reco(a);
+    assert.ok(r.m && r.alt && r.why && r.m !== r.alt, JSON.stringify(a));
+    if (MAX[a.horizon] && MOIS[r.m]) assert.ok(MOIS[r.m] <= MAX[a.horizon], `${JSON.stringify(a)} → ${r.m}`);
+    if (a.lieu === "distance") assert.ok(["ligne", "fv", "revue"].includes(r.m), `${JSON.stringify(a)} → ${r.m}`);
+  }
+});
+
+test("pages légales : cibles tactiles de 44 px, liens externes à jour", () => {
+  for (const p of ["mentions-legales.html", "confidentialite.html"]) assert.match(lire(p), /\.legal__back \{[^}]*min-height: 44px/, p);
+  assert.match(lire("confidentialite.html"), /Questionnaire « Quelle formule pour toi \? »/);
+  assert.doesNotMatch(lire("black-friday.html"), /buy\.stripe\.com/, "offre Black Friday terminée : plus de lien de paiement");
 });
