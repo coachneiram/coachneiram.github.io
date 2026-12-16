@@ -26,7 +26,7 @@
     h12: { n: "Suivi Hebdomadaire · 12 mois", p: "220\u00a0€ / mois", h: "index.html#f-hebdo" },
     mens: { n: "Suivi Mensuel", p: "210\u00a0€ / mois, 3 mois minimum", h: "index.html#f-mensuel" },
     ligne: { n: "Coaching en ligne", p: "150\u00a0€ / mois", h: "index.html#f-ligne" },
-    fv: { n: "Feu Vert", p: "59\u00a0€ le cycle de 6 semaines (cohorte fondatrice de janvier 2027, puis 89\u00a0€)", h: "feu-vert.html" },
+    fv: { n: "Feu Vert", p: "59\u00a0€ le cycle de 6 semaines (cohorte fondatrice, puis 89\u00a0€)", h: "feu-vert.html" },
     a4g: { n: "Analyse 4 Gestes", p: "80\u00a0€, une séance d'1 h", h: "index.html#f-analyse" },
     bin: { n: "Binôme (à deux)", p: "Suivi Mensuel à 150\u00a0€ / mois par personne, 3 mois minimum", h: "index.html#binome" }
   };
