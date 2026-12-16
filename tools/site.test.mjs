@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { pageCartes, blocOffrir, eventail } from "./cartes.mjs";
 
 const racine = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const PAGES = ["index.html", "cartes-cadeaux.html"];
+const PAGES = ["index.html", "cartes-cadeaux.html", "quelle-formule.html"];
 const lire = (f) => readFileSync(join(racine, f), "utf8");
 const sansCommentaires = (h) => h.replace(/<!--[\s\S]*?-->/g, "");
 
@@ -109,4 +109,27 @@ test("CGV Feu Vert : nouvelle version datée, ancienne version archivée et lié
   assert.match(arch, /Version 1\.3 — en vigueur à compter du 18 novembre 2026/);
   assert.match(arch, /href="cgv-feu-vert\.html"/);
   assert.match(arch, /<meta name="robots" content="noindex">/);
+});
+
+// Questionnaire et assistant (16/12/2026, demande de Marien)
+test("questionnaire : 7 questions fermées, aucune question de santé, liens de contact", () => {
+  const h = sansCommentaires(lire("quelle-formule.html"));
+  assert.equal((h.match(/class="quiz__step/g) || []).length, 7);
+  assert.doesNotMatch(h.replace(/Aucune question de santé/g, ""), /sant[ée]|douleur|blessure|m[ée]dical|traitement|poids actuel|taille/i);
+  assert.match(h, /href="https:\/\/wa\.me\/33675359069"/);
+  assert.match(h, /href="https:\/\/instagram\.com\/coachneiram"/);
+  assert.match(h, /src="assets\/js\/questionnaire\.min\.js" defer/);
+  const js = lire("assets/js/questionnaire.js");
+  assert.ok(js.includes('f.action = "https://formsubmit.co/coachingbymarien@gmail.com"'));
+  assert.ok(js.includes('"https://coachneiram.github.io/merci.html"'));
+});
+
+test("assistant présent sur les pages coaching, liens WhatsApp et Instagram avec rel=noopener", () => {
+  for (const p of ["index.html", "cartes-cadeaux.html", "feu-vert.html", "pack-mental.html", "merci.html", "mentions-legales.html", "confidentialite.html", "cgv-coaching.html", "cgv-feu-vert.html"])
+    assert.match(lire(p), /<script src="assets\/js\/assistant\.min\.js" defer><\/script>/, p);
+  const html = lire("index.html");
+  for (const m of html.matchAll(/<a [^>]*href="https:\/\/(wa\.me|instagram\.com)[^"]*"[^>]*>/g)) assert.match(m[0], /rel="noopener"/, m[0]);
+  const js = lire("assets/js/assistant.js");
+  assert.doesNotMatch(js, /innerHTML = (?!BUBBLE|c\[1\])/, "innerHTML seulement pour les icônes fixes");
+  assert.ok(lire("assets/js/assistant.min.js").length < 20000);
 });

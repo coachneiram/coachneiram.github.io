@@ -72,7 +72,7 @@ function fiche(c) {
         ${prix}
         ${sous}
         <ul class="gift__list">${c.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-        ${c.precision ? `<p class="gift__note">${esc(c.precision)}</p>` : ""}${c.garantie ? `<p class="gift__guarantee"><strong>Garantie</strong> ${esc(c.garantie)}</p>` : ""}${c.passerelle ? `<p class="gift__note gift__note--bridge">${esc(c.passerelle)}</p>` : ""}
+        ${c.precision ? `<p class="gift__note">${esc(c.precision)}</p>` : ""}${c.garantie ? `<p class="gift__guarantee"><strong>Garantie</strong> ${esc(c.garantie)}</p>` : ""}${c.passerelle ? `<p class="gift__note gift__note--bridge${c.passerelleSolo ? " gift__credit--solo" : ""}">${esc(c.passerelle)}</p>` : ""}
         ${bouton}
       </div>
     </article>`;

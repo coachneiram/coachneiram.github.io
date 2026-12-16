@@ -318,6 +318,7 @@
     </a>
     <nav class="nav__links" aria-label="Navigation principale">
       <a href="#formules">Formules</a>
+      <a href="quelle-formule.html">Ma formule</a>
       <a href="#plateforme">La plateforme</a>
       <a href="#offrir">Offrir</a>
       <a href="#avis">Avis</a>
@@ -332,7 +333,7 @@
 <div class="readbar" aria-hidden="true"></div>
 <div class="menu" id="menu" inert>
   <a href="#formules">Formules</a>
-  <a href="#trouver">Trouver ma formule</a>
+  <a href="quelle-formule.html">Trouver ma formule (1 min)</a>
   <a href="#plateforme">La plateforme</a>
   <a href="#offrir">Offrir</a>
   <a href="#avis">Avis</a>
@@ -362,6 +363,7 @@
       <a class="btn btn--line" href="#formules">Comparer les formules</a>
     </div>
     <p class="hero__micro">20 min au téléphone ou en visio. Sans engagement.</p>
+    <p class="hero__micro"><a class="hero__quiz" href="quelle-formule.html">Pas sûr de ta formule&nbsp;? Fais le questionnaire, 1 minute <span aria-hidden="true">→</span></a></p>
     <ul class="hero__trust" aria-label="En bref">
       <li><span class="hero__star" aria-hidden="true">★</span> 5,0★ sur Google</li>
       <li>Coach diplômé</li>
@@ -696,38 +698,7 @@
       </ul>
     </details>
 
-    <details class="quizbox" id="trouver">
-      <summary><span>Pas sûr&nbsp;? Trouve ta formule en 3 questions.</span></summary>
-      <form class="quiz" data-quiz aria-label="Quiz d'orientation">
-        <div class="quiz__top"><span data-count aria-live="polite">Question 1 sur 3</span><div class="quiz__bar" aria-hidden="true"><span></span></div></div>
-        <fieldset class="quiz__step is-on">
-          <legend>Où veux-tu t'entraîner&nbsp;?</legend>
-          <div class="quiz__opts">
-            <label class="opt"><input type="radio" name="q-lieu" value="salle"><span class="opt__card"><strong>En salle, à Clermont-Ferrand</strong><small>Avec moi à Fitness Park Le Brezet.</small></span></label>
-            <label class="opt"><input type="radio" name="q-lieu" value="distance"><span class="opt__card"><strong>À distance</strong><small>Chez toi ou dans ta salle, partout en France.</small></span></label>
-          </div>
-        </fieldset>
-        <fieldset class="quiz__step">
-          <legend>Ton objectif principal&nbsp;?</legend>
-          <div class="quiz__opts">
-            <label class="opt"><input type="radio" name="q-objectif" value="Perte de poids"><span class="opt__card"><strong>Perdre du poids</strong><small>Affiner, perdre du gras durablement.</small></span></label>
-            <label class="opt"><input type="radio" name="q-objectif" value="Reprendre une activité"><span class="opt__card"><strong>Reprendre le sport</strong><small>Après une longue pause, sans te blesser.</small></span></label>
-            <label class="opt"><input type="radio" name="q-objectif" value="Prise de masse"><span class="opt__card"><strong>Prendre du muscle</strong><small>Construire du muscle, avec méthode.</small></span></label>
-            <label class="opt"><input type="radio" name="q-objectif" value="Prise de force"><span class="opt__card"><strong>Devenir plus fort</strong><small>Squat, développé, soulevé de terre.</small></span></label>
-          </div>
-        </fieldset>
-        <fieldset class="quiz__step">
-          <legend>De quel accompagnement as-tu besoin&nbsp;?</legend>
-          <div class="quiz__opts quiz__opts--3">
-            <label class="opt"><input type="radio" name="q-rythme" value="semaine"><span class="opt__card"><strong>Un coach chaque semaine</strong><small>Le cadre le plus complet.</small></span></label>
-            <label class="opt"><input type="radio" name="q-rythme" value="mois"><span class="opt__card"><strong>Un point régulier</strong><small>Je m'entraîne seul, je veux un regard expert.</small></span></label>
-            <label class="opt"><input type="radio" name="q-rythme" value="groupe"><span class="opt__card"><strong>Apprendre les bases</strong><small>6 semaines en petit groupe, dès 59 €.</small></span></label>
-          </div>
-        </fieldset>
-        <div class="quiz__result" data-result tabindex="-1" hidden></div>
-        <div class="quiz__nav"><button type="button" class="quiz__back" hidden>← Retour</button><a class="link" href="#formules">Voir toutes les formules</a></div>
-      </form>
-    </details>
+    <a class="cmp-star quiz-link" id="trouver" href="quelle-formule.html"><span class="cmp-star__k">Questionnaire · 1 minute</span><strong>Pas sûr&nbsp;? Trouve ta formule en 7 questions.</strong><span class="cmp-star__d">Ton objectif, ton rythme, ton budget&nbsp;: je te propose la formule qui te correspond et une alternative. Aucune question de santé.</span><span class="cmp-star__p">Commencer <span aria-hidden="true">→</span></span></a>
   </div>
 </section>
 
@@ -1127,6 +1098,14 @@
         <details><summary>Je peux offrir un coaching&nbsp;?</summary><p>Oui. La carte BASE 30 (analyse filmée, 30 jours sur la plateforme et re-test à J+30), une séance, un pack ou un suivi complet, en carte cadeau valable 12 mois. <a class="link" href="cartes-cadeaux.html">Voir les cartes cadeaux</a></p></details>
       </div>
     </details>
+    <div class="ask">
+      <p><strong>Une autre question&nbsp;?</strong> L'assistant répond aux questions fréquentes, ou écris-moi directement.</p>
+      <div class="ask__btns">
+        <button type="button" class="btn btn--line btn--sm" data-assistant-open>Poser ma question</button>
+        <a class="btn btn--sm btn--wa" href="https://wa.me/33675359069" target="_blank" rel="noopener" aria-label="Écrire à Coach Neiram sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>WhatsApp</a>
+        <a class="btn btn--sm btn--ig" href="https://instagram.com/coachneiram" target="_blank" rel="noopener" aria-label="Écrire à Coach Neiram sur Instagram, @coachneiram">Instagram</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1145,7 +1124,10 @@
         <a class="btn btn--yellow" href="#demande">Réserver mon appel offert</a>
         <a class="btn btn--line" href="tel:+33675359069">Appeler le 06&nbsp;75&nbsp;35&nbsp;90&nbsp;69</a>
       </div>
-      <!-- Bouton « Écrire sur WhatsApp » : numéro WhatsApp [à confirmer] par Marien, non publié. -->
+      <div class="actions contact__dm">
+        <a class="btn btn--wa" href="https://wa.me/33675359069" target="_blank" rel="noopener" aria-label="Écrire à Coach Neiram sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Écrire sur WhatsApp</a>
+        <a class="btn btn--line" href="https://instagram.com/coachneiram" target="_blank" rel="noopener" aria-label="Écrire à Coach Neiram sur Instagram, @coachneiram">M'écrire sur Instagram</a>
+      </div>
     </div>
   </div>
   <div class="contact__form">
@@ -1233,14 +1215,16 @@
         <p class="footer__brand">Coach Neiram</p>
         <p>Coach sportif et préparateur mental. En salle à Clermont-Ferrand, en ligne partout en France.</p>
         <div class="footer__socials">
+          <a href="https://wa.me/33675359069" target="_blank" rel="noopener" aria-label="WhatsApp de Coach Neiram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg></a>
           <a href="https://instagram.com/coachneiram" target="_blank" rel="noopener" aria-label="Instagram @coachneiram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a>
           <a href="https://www.tiktok.com/@coachneiram" target="_blank" rel="noopener" aria-label="TikTok @coachneiram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46V8.5a6.5 6.5 0 1 0 6 6.48V9.3A7 7 0 0 0 21 10.5V7.4A4 4 0 0 1 17 3z" fill="currentColor"/></svg></a>
         </div>
       </div>
       <nav aria-labelledby="f-nav"><h2 id="f-nav">Explorer</h2><ul>
-        <li><a href="#trouver">Trouver ma formule</a></li><li><a href="#formules">Tarifs</a></li><li><a href="#plateforme">Plateforme</a></li><li><a href="cartes-cadeaux.html">Offrir une carte cadeau</a></li><li><a href="pack-mental.html">Pack mental</a></li><li><a href="feu-vert.html">Feu Vert</a></li><li><a href="#programmes">Programmes</a></li><li><a href="neiram/">Appli Neiram</a></li><li><a href="#apropos">Le coach</a></li></ul></nav>
+        <li><a href="quelle-formule.html">Trouver ma formule</a></li><li><a href="#formules">Tarifs</a></li><li><a href="#plateforme">Plateforme</a></li><li><a href="cartes-cadeaux.html">Offrir une carte cadeau</a></li><li><a href="pack-mental.html">Pack mental</a></li><li><a href="feu-vert.html">Feu Vert</a></li><li><a href="#programmes">Programmes</a></li><li><a href="neiram/">Appli Neiram</a></li><li><a href="#apropos">Le coach</a></li></ul></nav>
       <div><h2>Contact</h2><ul>
         <li><a href="tel:+33675359069">06 75 35 90 69</a></li>
+        <li><a href="https://wa.me/33675359069" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://instagram.com/coachneiram" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="mailto:coachingbymarien@gmail.com">coachingbymarien@gmail.com</a></li>
         <li>Séances en salle&nbsp;: <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Fitness+Park+Clermont+Le+Br%C3%A9zet%2C+21+avenue+de+l%27Agriculture%2C+63100+Clermont-Ferrand" target="_blank" rel="noopener">Fitness Park Clermont Le Brezet</a></li></ul></div>
       <div><h2>Informations</h2><ul>
@@ -1274,5 +1258,6 @@
 <script src="assets/js/motion.min.js" defer></script>
 <script src="assets/js/plateforme.min.js" defer></script>
 <script src="assets/js/interactions.min.js" defer></script>
+<script src="assets/js/assistant.min.js" defer></script>
 </body>
 </html>
