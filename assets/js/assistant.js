@@ -67,13 +67,13 @@
     ".cna-c button{font:inherit;font-size:14px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid #d2d2d7;background:#fff;color:#1d1d1f;cursor:pointer;text-align:left}" +
     ".cna-c button.is-y{background:var(--y);border-color:var(--y);font-weight:700}" +
     ".cna-k{font-size:13px;color:#6e6e73;margin:2px 0 0}" +
-    ".cna-s{display:flex;gap:8px}.cna-s a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;color:#fff;background:#1f8f4e}.cna-s a+a{background:#1d1d1f}.cna-s svg{width:18px;height:18px}" +
+    ".cna-s{display:flex;gap:8px}.cna-s a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;color:#fff;background:#167a42}.cna-s a+a{background:#1d1d1f}.cna-s svg{width:18px;height:18px}" +
     ".cna-f{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #d2d2d7;background:#fff}" +
     ".cna-f input{flex:1;min-width:0;font:inherit;font-size:16px;min-height:48px;padding:0 14px;border-radius:999px;border:1.5px solid #d2d2d7}" +
     ".cna-f button{min-width:48px;min-height:48px;border-radius:999px;border:0;background:#000;color:var(--y);font-weight:700;cursor:pointer;padding:0 16px}" +
     ".cna-o{overflow:hidden!important}.cna-o body{overflow:hidden!important}" +
-    ".mobile-cta .cna-in{flex:0 0 44px;width:44px;min-height:44px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#ffd60a;display:grid;place-items:center;cursor:pointer;padding:0}.cna-in svg{width:20px;height:20px}" +
-    "@media(min-width:900px){.mobile-cta .cna-in{display:none}}" +
+    ".mobile-cta .cna-in{flex:0 0 44px;width:44px;height:44px;min-height:44px;align-self:center;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#ffd60a;display:grid;place-items:center;cursor:pointer;padding:0}.cna-in svg{width:20px;height:20px}" +
+    "@media(min-width:900px){.mobile-cta .cna-in{display:none}}@media(max-width:399px){.mobile-cta .btn{white-space:nowrap;padding-inline:.7rem}}" +
     "@media(prefers-reduced-motion:reduce){.cna-b,.cna-t{transition:none}}";
 
   var BUBBLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.8 2 11.5c0 2.4 1.2 4.6 3.1 6.1L4.5 21l3.8-1.9c1.2.4 2.4.6 3.7.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3Zm-1 12.5v-2h2v2h-2Zm2.6-5.3c-.4.5-.9.8-1.1 1.1-.2.3-.3.6-.3 1.2h-1.6c0-.9.2-1.5.5-1.9.3-.4.8-.8 1.1-1.1.3-.3.4-.6.4-.9 0-.6-.5-1-1.1-1-.6 0-1.1.4-1.2 1.1L8.8 9.4C9.1 8 10.3 7 11.9 7c1.7 0 2.9 1.1 2.9 2.4 0 .3-.1.6-.2.8-.2.4-.6.7-1 1Z"/></svg>';

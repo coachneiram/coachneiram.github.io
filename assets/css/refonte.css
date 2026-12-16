@@ -763,8 +763,8 @@ body:has(.consent.is-open) .mobile-cta { display: none; }
    Questionnaire, assistant et contact direct (16/12/2026)
    ========================================================= */
 .hero__quiz { display: inline-flex; align-items: center; min-height: 44px; color: var(--yellow); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.btn--wa { background: #1f8f4e; color: #fff; gap: .5rem; }
-.btn--wa:hover { background: #18723e; color: #fff; }
+.btn--wa { background: #167a42; color: #fff; gap: .5rem; }
+.btn--wa:hover { background: #105f33; color: #fff; }
 .btn--ig { background: var(--graphite); color: #fff; }
 .btn--ig:hover { background: #000; color: #fff; }
 .btn--wa svg { width: 20px; height: 20px; flex: none; }
