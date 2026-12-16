@@ -76,7 +76,8 @@
         "Carte imprimée ou e-carte avec votre message, et un QR code vers une vidéo de 30 s de Marien qui s'adresse à la personne par son prénom"
       ],
       "garantie": "« Si tu n'as rien appris d'utile, je te rembourse sous 48 h. »",
-      "passerelle": "Les 139 € sont déduits si un Suivi Hebdomadaire est signé dans les 15 jours qui suivent le re-test.",
+      "passerelle": "Pour la carte BASE 30 Solo, les 139 € sont déduits si un Suivi Hebdomadaire est signé dans les 15 jours qui suivent le re-test.",
+      "passerelleSolo": true,
       "bouton": "Commander BASE 30 {label}",
       "carte": "Carte cadeau : BASE 30 {label}"
     },

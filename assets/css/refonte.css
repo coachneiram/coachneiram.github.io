@@ -758,3 +758,23 @@ body:has(.consent.is-open) .mobile-cta { display: none; }
   .cmp .cmp__plus--app { display: inline-block; padding: .25rem .5rem; font-size: .625rem; }
   .cmp__sub { display: none; }
 }
+
+/* =========================================================
+   Questionnaire, assistant et contact direct (16/12/2026)
+   ========================================================= */
+.hero__quiz { display: inline-flex; align-items: center; min-height: 44px; color: var(--yellow); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.btn--wa { background: #167a42; color: #fff; gap: .5rem; }
+.btn--wa:hover { background: #105f33; color: #fff; }
+.btn--ig { background: var(--graphite); color: #fff; }
+.btn--ig:hover { background: #000; color: #fff; }
+.btn--wa svg { width: 20px; height: 20px; flex: none; }
+.btn--sm.btn--wa, .btn--sm.btn--ig, .ask .btn--sm { min-height: 44px; }
+.contact__dm { margin-top: .75rem; }
+.contact__dm .btn--line { color: #fff; }
+.ask { margin-top: 2rem; padding: 1.25rem; border-radius: var(--r-lg); background: var(--mist); display: grid; gap: .8rem; }
+.ask p { margin: 0; color: var(--steel); }
+.ask p strong { color: var(--graphite); }
+.ask__btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.quiz-link { margin-top: 2rem; margin-bottom: 0; }
+.quiz-link:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.footer__socials a svg { width: 22px; height: 22px; }
