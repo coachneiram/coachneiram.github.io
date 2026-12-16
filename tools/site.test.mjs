@@ -36,7 +36,7 @@ test("liens internes et ancres des pages refaites", () => {
 
 test("ancres historiques de l'accueil conservées", () => {
   const presentes = ids(lire("index.html"));
-  for (const a of ["nav", "top", "trouver", "plateforme", "espace-membres", "outils", "methode", "formules", "services", "f-hebdo", "f-mensuel", "f-ligne", "f-feuvert", "f-consult", "avis", "resultats", "competition", "apropos", "programmes", "appli", "faq", "contact", "reseaux", "parrainage", "offrir", "comparatif"])
+  for (const a of ["nav", "top", "trouver", "plateforme", "espace-membres", "outils", "methode", "formules", "services", "f-hebdo", "f-mensuel", "f-ligne", "f-feuvert", "avis", "resultats", "competition", "apropos", "programmes", "appli", "faq", "contact", "reseaux", "parrainage", "offrir", "comparatif"])
     assert.ok(presentes.has(a), `ancre #${a} manquante`);
 });
 
@@ -157,8 +157,33 @@ test("questionnaire : l'engagement proposé ne dépasse jamais l'horizon choisi"
     const r = reco(a);
     assert.ok(r.m && r.alt && r.why && r.m !== r.alt, JSON.stringify(a));
     if (MAX[a.horizon] && MOIS[r.m]) assert.ok(MOIS[r.m] <= MAX[a.horizon], `${JSON.stringify(a)} → ${r.m}`);
-    if (a.lieu === "distance") assert.ok(["ligne", "fv", "revue"].includes(r.m), `${JSON.stringify(a)} → ${r.m}`);
+    if (a.lieu === "distance") assert.ok(["ligne", "fv"].includes(r.m), `${JSON.stringify(a)} → ${r.m}`);
   }
+});
+
+test("questionnaire : 4 320 combinaisons, aucun résultat vide, aucune offre retirée (16/12/2026)", () => {
+  const src = lire("assets/js/questionnaire.js");
+  assert.doesNotMatch(src, /revue de programme|domicile|f-consult/i);
+  const F = new Function(src.slice(src.indexOf("var F = {"), src.indexOf("var LIB")) + "; return { F, ALT };")();
+  const reco = new Function(src.slice(src.indexOf("var PRIX_H"), src.indexOf("function el(")) + "; return reco;")();
+  const L = { lieu: ["salle", "distance"], objectif: ["poids", "reprise", "muscle", "force", "forme"], niveau: ["debut", "parfois", "regulier"], accomp: ["coach", "point", "groupe"], dispo: ["peu", "plus", "variable"], budget: ["b1", "b2", "b3", "b4"], horizon: ["test", "m3", "m6", "m12"] };
+  const combos = Object.entries(L).reduce((acc, [k, vs]) => acc.flatMap((a) => vs.map((v) => ({ ...a, [k]: v }))), [{}]);
+  assert.equal(combos.length, 4320);
+  for (const a of combos) {
+    const r = reco(a), k = JSON.stringify(a);
+    const m = F.F[r.m], alt = F.F[r.alt];
+    assert.ok(m && alt && r.why && r.m !== r.alt && (r.altWhy || F.ALT[r.alt]), k);
+    const texte = [m.n, m.p, alt.n, alt.p, r.why, r.tip || "", r.altWhy || F.ALT[r.alt]].join(" ");
+    assert.doesNotMatch(texte, /revue de programme|domicile|undefined|NaN/i, k);
+    // À distance, moins de 100 € (hors débutant ou groupe → Feu Vert) : coaching en ligne, Analyse 4 Gestes en alternative.
+    if (a.lieu === "distance" && a.budget === "b1" && a.niveau !== "debut" && a.accomp !== "groupe") assert.deepEqual([r.m, r.alt], ["ligne", "a4g"], k);
+    // En salle, autour de 150 € (hors groupe et « tester d'abord ») : Suivi Mensuel, Binôme en alternative.
+    if (a.lieu === "salle" && a.budget === "b2" && a.accomp !== "groupe" && a.horizon !== "test") assert.deepEqual([r.m, r.alt], ["mens", "bin"], k);
+  }
+});
+
+test("site public : Revue de programme et coaching à domicile retirés (décision du 16/12/2026)", () => {
+  for (const p of ["index.html", "quelle-formule.html", "assets/js/assistant-faq.js", "assets/js/questionnaire.js", "assets/js/assistant-faq.min.js", "assets/js/questionnaire.min.js"]) assert.doesNotMatch(lire(p), /revue de programme|domicile|f-consult/i, p);
 });
 
 test("pages légales : cibles tactiles de 44 px, liens externes à jour", () => {

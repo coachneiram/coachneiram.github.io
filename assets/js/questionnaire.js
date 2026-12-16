@@ -28,7 +28,7 @@
     ligne: { n: "Coaching en ligne", p: "150\u00a0€ / mois", h: "index.html#f-ligne" },
     fv: { n: "Feu Vert", p: "59\u00a0€ le cycle de 6 semaines (cohorte fondatrice de janvier 2027, puis 89\u00a0€)", h: "feu-vert.html" },
     a4g: { n: "Analyse 4 Gestes", p: "80\u00a0€, une séance d'1 h", h: "index.html#f-analyse" },
-    revue: { n: "Revue de programme (visio)", p: "80\u00a0€, une heure en visio", h: "index.html#f-consult" }
+    bin: { n: "Binôme (à deux)", p: "Suivi Mensuel à 150\u00a0€ / mois par personne, 3 mois minimum", h: "index.html#binome" }
   };
   // Une ligne pour présenter chaque formule quand elle sort en alternative.
   var ALT = {
@@ -40,7 +40,7 @@
     ligne: "Programme personnalisé, corrections vidéo sous 48 h, visio chaque semaine si besoin.",
     fv: "Les 8 gestes de base en 6 semaines, en petit groupe, en ligne.",
     a4g: "1 h en salle pour tester\u00a0: tes 4 gestes filmés et corrigés, 80\u00a0€ déduits si tu prends un Suivi Hebdomadaire sous 15 jours.",
-    revue: "1 h en visio pour analyser ton objectif et ton programme, 40\u00a0€ déduits si tu démarres un coaching sous 15 jours."
+    bin: "Si tu viens à deux\u00a0: un créneau commun, un programme pour chacun, −30\u00a0% par personne. Le Suivi Mensuel revient à 150\u00a0€ par mois et le Suivi Hebdomadaire 12 mois à 155\u00a0€."
   };
   var LIB = {
     lieu: { salle: "en salle à Clermont-Ferrand", distance: "à distance" },
@@ -71,16 +71,21 @@
     if (a.lieu === "distance") {
       if (a.accomp === "groupe" || (a.niveau === "debut" && a.budget === "b1"))
         r = { m: "fv", alt: "ligne", why: "Tu veux apprendre les bases à distance. Feu Vert t'apprend les 8 gestes de base en 6 semaines, en petit groupe, avec mes corrections vidéo." };
-      else if (a.budget === "b1" || a.horizon === "test")
-        r = { m: "revue", alt: "ligne", why: "Pour commencer sans t'engager\u00a0: 1 h en visio pour faire le point sur ton objectif et ton programme. Si tu continues en coaching sous 15 jours, 40\u00a0€ sont déduits." };
-      else
-        r = { m: "ligne", alt: a.niveau === "debut" ? "fv" : "revue", why: "Tu ne peux pas venir à Clermont-Ferrand et tu veux un suivi individuel\u00a0: programme personnalisé, mis à jour selon ta progression, et corrections vidéo sous 48 h." };
+      else {
+        // Seule formule individuelle à distance : le coaching en ligne. L'Analyse 4 Gestes reste possible si la personne peut venir une fois en salle.
+        r = { m: "ligne", alt: a.niveau === "debut" && a.budget !== "b1" ? "fv" : "a4g", why: a.budget === "b1"
+          ? "À distance, le suivi individuel le plus accessible est le coaching en ligne\u00a0: programme personnalisé, corrections vidéo sous 48 h et visio si besoin, pour 150\u00a0€ par mois."
+          : a.horizon === "test"
+            ? "Tu veux tester avant de t'engager longtemps\u00a0: la durée du coaching en ligne se fixe avec moi avant de commencer. Programme personnalisé et corrections vidéo sous 48 h."
+            : "Tu ne peux pas venir à Clermont-Ferrand et tu veux un suivi individuel\u00a0: programme personnalisé, mis à jour selon ta progression, et corrections vidéo sous 48 h." };
+        if (r.alt === "a4g") r.altWhy = "Si tu peux venir une fois à Fitness Park Le Brezet\u00a0: 1 h en salle, tes 4 gestes filmés et corrigés, et une fiche de tes 3 priorités pour la suite.";
+      }
       return r;
     }
     // En salle
     var suivi, why;
     if (a.accomp === "groupe") {
-      return { m: "fv", alt: a.budget === "b1" ? "a4g" : "a90", why: "Tu veux apprendre les bases en petit groupe. Feu Vert se fait en ligne\u00a0: 6 semaines pour apprendre les 8 gestes de base, en petit groupe, avec mes corrections vidéo." };
+      return { m: "fv", alt: a.budget === "b1" ? "a4g" : a.budget === "b2" ? "mens" : "a90", why: "Tu veux apprendre les bases en petit groupe. Feu Vert se fait en ligne\u00a0: 6 semaines pour apprendre les 8 gestes de base, en petit groupe, avec mes corrections vidéo." };
     }
     if (a.accomp === "point") {
       if (a.niveau === "debut") { suivi = "a90"; why = "Tu veux t'entraîner seul, mais tu débutes. AUTONOME 90 t'apprend en 12 semaines à mener seul ta séance à Fitness Park\u00a0: réglages, échauffement, tes 4 gestes, tes charges."; }
@@ -89,6 +94,10 @@
       if (a.niveau === "debut") { suivi = "a90"; why = "Tu débutes ou tu reprends, et tu veux un coach chaque semaine. En 12 semaines, une séance par semaine avec moi, tu apprends à t'entraîner seul et sans te blesser."; }
       else { suivi = hebdo(a); why = "Tu veux ton coach chaque semaine\u00a0: une séance en tête-à-tête à Fitness Park, l'appli de suivi, et ton programme ajusté chaque semaine selon ta progression."; }
     }
+    // Autour de 150 € : aucune formule en salle seul à ce prix ; la plus proche est le Suivi Mensuel (210 €), le Binôme en alternative.
+    if (a.budget === "b2" && a.horizon !== "test")
+      return { m: "mens", alt: "bin", why: "Pour un budget autour de 150\u00a0€, c'est la formule en salle la plus proche\u00a0: 1 séance par mois pour le bilan et la technique, ton programme et la plateforme entre les séances." };
+    if (a.budget === "b2") suivi = "mens";
     if (a.budget === "b1" || a.horizon === "test")
       return { m: "a4g", alt: suivi === "h3" ? "h6" : suivi, why: "Pour tester avant de t'engager\u00a0: 1 h en salle, tes 4 gestes filmés et corrigés, une fiche de tes 3 priorités. Les 80\u00a0€ sont déduits si tu signes un Suivi Hebdomadaire sous 15 jours." };
     r = { m: suivi, why: why };
@@ -98,8 +107,7 @@
     else if (suivi === "h6") r.alt = "h12";
     else r.alt = "mens";
     if (suivi === "mens") r.altWhy = "Pour " + (PRIX_H[r.alt] - 210) + " € de plus par mois, 1 séance chaque semaine au lieu d'une par mois, avec l'appli de suivi.";
-    if (a.budget === "b2") r.tip = suivi === "a90" ? "À deux, en Binôme, AUTONOME 90 revient à 590\u00a0€ par personne au lieu de 840\u00a0€." : "À deux, en Binôme, le Suivi Mensuel revient à 150\u00a0€ par personne et le Suivi Hebdomadaire 12 mois à 155\u00a0€.";
-    else if (a.dispo === "variable" && suivi !== "mens") r.tip = "Ton emploi du temps bouge\u00a0? L'appli te propose des séances de 15, 30 ou 45 minutes quand la semaine déraille.";
+    if (a.dispo === "variable" && suivi !== "mens") r.tip = "Ton emploi du temps bouge\u00a0? L'appli te propose des séances de 15, 30 ou 45 minutes quand la semaine déraille.";
     else if ((suivi === "h3" || suivi === "h6") && a.budget === "b3") r.tip = "Le prix baisse avec l'engagement\u00a0: 280\u00a0€ par mois sur 3 mois, 250\u00a0€ sur 6 mois, 220\u00a0€ sur 12 mois.";
     return r;
   }
