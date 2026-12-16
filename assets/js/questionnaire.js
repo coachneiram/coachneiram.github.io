@@ -20,27 +20,27 @@
   var cur = 0;
 
   var F = {
-    a90: { n: "AUTONOME 90", p: "840 € pour 12 semaines (3 × 280 €)", h: "index.html#f-autonome" },
-    h3: { n: "Suivi Hebdomadaire · 3 mois", p: "280 € / mois", h: "index.html#f-hebdo" },
-    h6: { n: "Suivi Hebdomadaire · 6 mois", p: "250 € / mois", h: "index.html#f-hebdo" },
-    h12: { n: "Suivi Hebdomadaire · 12 mois", p: "220 € / mois", h: "index.html#f-hebdo" },
-    mens: { n: "Suivi Mensuel", p: "210 € / mois, 3 mois minimum", h: "index.html#f-mensuel" },
-    ligne: { n: "Coaching en ligne", p: "150 € / mois", h: "index.html#f-ligne" },
-    fv: { n: "Feu Vert", p: "59 € le cycle de 6 semaines", h: "feu-vert.html" },
-    a4g: { n: "Analyse 4 Gestes", p: "80 €, une séance d'1 h", h: "index.html#f-analyse" },
-    revue: { n: "Revue de programme (visio)", p: "80 €, une heure en visio", h: "index.html#f-consult" }
+    a90: { n: "AUTONOME 90", p: "840\u00a0€ pour 12 semaines (3 × 280\u00a0€)", h: "index.html#f-autonome" },
+    h3: { n: "Suivi Hebdomadaire · 3 mois", p: "280\u00a0€ / mois", h: "index.html#f-hebdo" },
+    h6: { n: "Suivi Hebdomadaire · 6 mois", p: "250\u00a0€ / mois", h: "index.html#f-hebdo" },
+    h12: { n: "Suivi Hebdomadaire · 12 mois", p: "220\u00a0€ / mois", h: "index.html#f-hebdo" },
+    mens: { n: "Suivi Mensuel", p: "210\u00a0€ / mois, 3 mois minimum", h: "index.html#f-mensuel" },
+    ligne: { n: "Coaching en ligne", p: "150\u00a0€ / mois", h: "index.html#f-ligne" },
+    fv: { n: "Feu Vert", p: "59\u00a0€ le cycle de 6 semaines (cohorte fondatrice de janvier 2027, puis 89\u00a0€)", h: "feu-vert.html" },
+    a4g: { n: "Analyse 4 Gestes", p: "80\u00a0€, une séance d'1 h", h: "index.html#f-analyse" },
+    revue: { n: "Revue de programme (visio)", p: "80\u00a0€, une heure en visio", h: "index.html#f-consult" }
   };
   // Une ligne pour présenter chaque formule quand elle sort en alternative.
   var ALT = {
     a90: "12 semaines en tête-à-tête pour apprendre à t'entraîner seul en salle, avec une garantie de présence.",
     h3: "1 séance par semaine avec moi, l'appli de suivi et ton programme ajusté chaque semaine.",
-    h6: "30 € de moins par mois qu'en 3 mois, et ton créneau réservé chaque semaine.",
+    h6: "30\u00a0€ de moins par mois qu'en 3 mois, et ton créneau réservé chaque semaine.",
     h12: "Le tarif le plus bas du suivi hebdo\u00a0: 1 séance par semaine, l'appli de suivi, ton créneau réservé.",
     mens: "1 séance par mois pour le bilan et la technique, la plateforme entre les séances.",
     ligne: "Programme personnalisé, corrections vidéo sous 48 h, visio chaque semaine si besoin.",
     fv: "Les 8 gestes de base en 6 semaines, en petit groupe, en ligne.",
-    a4g: "1 h en salle pour tester\u00a0: tes 4 gestes filmés et corrigés, 80 € déduits si tu prends un Suivi Hebdomadaire sous 15 jours.",
-    revue: "1 h en visio pour analyser ton objectif et ton programme, 40 € déduits si tu démarres un coaching sous 15 jours."
+    a4g: "1 h en salle pour tester\u00a0: tes 4 gestes filmés et corrigés, 80\u00a0€ déduits si tu prends un Suivi Hebdomadaire sous 15 jours.",
+    revue: "1 h en visio pour analyser ton objectif et ton programme, 40\u00a0€ déduits si tu démarres un coaching sous 15 jours."
   };
   var LIB = {
     lieu: { salle: "en salle à Clermont-Ferrand", distance: "à distance" },
@@ -48,18 +48,21 @@
     niveau: { debut: "je débute ou je reprends", parfois: "salle sans régularité", regulier: "entraînement régulier" },
     accomp: { coach: "un coach chaque semaine", point: "je m'entraîne seul, avec un regard expert", groupe: "apprendre les bases en groupe" },
     dispo: { peu: "1 à 2 créneaux par semaine", plus: "3 créneaux ou plus", variable: "emploi du temps variable" },
-    budget: { b1: "moins de 100 €", b2: "autour de 150 €", b3: "200 à 250 €", b4: "plus de 250 €" },
+    budget: { b1: "moins de 100\u00a0€", b2: "autour de 150\u00a0€", b3: "200 à 250\u00a0€", b4: "plus de 250\u00a0€" },
     horizon: { test: "tester d'abord", m3: "3 mois", m6: "6 mois", m12: "un an ou plus" }
   };
 
   function val(name) { var c = form.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : ""; }
   function answers() { var a = {}; for (var k in LIB) a[k] = val(k); return a; }
 
-  // Suivi hebdo selon l'horizon et le budget : on pousse vers l'engagement le plus long qui reste réaliste.
+  // Suivi hebdo : l'engagement ne dépasse jamais l'horizon choisi (3, 6 ou 12 mois).
+  // Sans horizon (« tester d'abord »), le budget choisit l'engagement dont le prix mensuel s'en approche.
+  var PRIX_H = { h3: 280, h6: 250, h12: 220 };
   function hebdo(a) {
-    if (a.budget === "b2" || a.horizon === "m12") return "h12";
-    if (a.budget === "b3" || a.horizon === "m6") return "h6";
-    return "h3";
+    if (a.horizon === "m3") return "h3";
+    if (a.horizon === "m6") return "h6";
+    if (a.horizon === "m12") return "h12";
+    return a.budget === "b2" ? "h12" : a.budget === "b3" ? "h6" : "h3";
   }
 
   // Arbre de décision. Renvoie { m: formule conseillée, alt: alternative, why: raison (2 lignes), tip: précision facultative }.
@@ -69,7 +72,7 @@
       if (a.accomp === "groupe" || (a.niveau === "debut" && a.budget === "b1"))
         r = { m: "fv", alt: "ligne", why: "Tu veux apprendre les bases à distance. Feu Vert t'apprend les 8 gestes de base en 6 semaines, en petit groupe, avec mes corrections vidéo." };
       else if (a.budget === "b1" || a.horizon === "test")
-        r = { m: "revue", alt: "ligne", why: "Pour commencer sans t'engager\u00a0: 1 h en visio pour faire le point sur ton objectif et ton programme. Si tu continues en coaching sous 15 jours, 40 € sont déduits." };
+        r = { m: "revue", alt: "ligne", why: "Pour commencer sans t'engager\u00a0: 1 h en visio pour faire le point sur ton objectif et ton programme. Si tu continues en coaching sous 15 jours, 40\u00a0€ sont déduits." };
       else
         r = { m: "ligne", alt: a.niveau === "debut" ? "fv" : "revue", why: "Tu ne peux pas venir à Clermont-Ferrand et tu veux un suivi individuel\u00a0: programme personnalisé, mis à jour selon ta progression, et corrections vidéo sous 48 h." };
       return r;
@@ -87,16 +90,17 @@
       else { suivi = hebdo(a); why = "Tu veux ton coach chaque semaine\u00a0: une séance en tête-à-tête à Fitness Park, l'appli de suivi, et ton programme ajusté chaque semaine selon ta progression."; }
     }
     if (a.budget === "b1" || a.horizon === "test")
-      return { m: "a4g", alt: suivi === "h3" ? "h6" : suivi, why: "Pour tester avant de t'engager\u00a0: 1 h en salle, tes 4 gestes filmés et corrigés, une fiche de tes 3 priorités. Les 80 € sont déduits si tu signes un Suivi Hebdomadaire sous 15 jours." };
+      return { m: "a4g", alt: suivi === "h3" ? "h6" : suivi, why: "Pour tester avant de t'engager\u00a0: 1 h en salle, tes 4 gestes filmés et corrigés, une fiche de tes 3 priorités. Les 80\u00a0€ sont déduits si tu signes un Suivi Hebdomadaire sous 15 jours." };
     r = { m: suivi, why: why };
-    if (suivi === "a90") r.alt = a.horizon === "m12" ? "h12" : "h6";
-    else if (suivi === "mens") r.alt = "h12";
+    if (suivi === "a90") r.alt = hebdo(a);
+    else if (suivi === "mens") r.alt = hebdo(a);
     else if (suivi === "h3") r.alt = "h6";
     else if (suivi === "h6") r.alt = "h12";
     else r.alt = "mens";
-    if (suivi === "mens") r.altWhy = "Pour 10 € de plus par mois, 1 séance chaque semaine au lieu d'une par mois, avec l'appli de suivi.";
-    if (a.budget === "b2" && suivi !== "a90") r.tip = "À deux, en Binôme, le Suivi Mensuel revient à 150 € par personne et le Suivi Hebdomadaire 12 mois à 155 €.";
+    if (suivi === "mens") r.altWhy = "Pour " + (PRIX_H[r.alt] - 210) + " € de plus par mois, 1 séance chaque semaine au lieu d'une par mois, avec l'appli de suivi.";
+    if (a.budget === "b2") r.tip = suivi === "a90" ? "À deux, en Binôme, AUTONOME 90 revient à 590\u00a0€ par personne au lieu de 840\u00a0€." : "À deux, en Binôme, le Suivi Mensuel revient à 150\u00a0€ par personne et le Suivi Hebdomadaire 12 mois à 155\u00a0€.";
     else if (a.dispo === "variable" && suivi !== "mens") r.tip = "Ton emploi du temps bouge\u00a0? L'appli te propose des séances de 15, 30 ou 45 minutes quand la semaine déraille.";
+    else if ((suivi === "h3" || suivi === "h6") && a.budget === "b3") r.tip = "Le prix baisse avec l'engagement\u00a0: 280\u00a0€ par mois sur 3 mois, 250\u00a0€ sur 6 mois, 220\u00a0€ sur 12 mois.";
     return r;
   }
 
@@ -177,8 +181,9 @@
     count.textContent = n < steps.length ? "Question " + (n + 1) + " sur " + steps.length : "Ta recommandation";
   }
   function top(force) { // garde la question (ou le résultat) sous la barre du haut
-    var r = form.getBoundingClientRect(), y = r.top + window.scrollY - 64;
-    if (force || r.top < 0 || r.top > window.innerHeight * 0.35) window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    var hd = doc.querySelector(".qf-top"), off = (hd ? hd.getBoundingClientRect().height : 56) + 8;
+    var r = form.getBoundingClientRect(), y = r.top + window.scrollY - off;
+    if (force || r.top < off || r.top > window.innerHeight * 0.35) window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
   }
   var lastKey = "", byKeyboard = false;
   form.addEventListener("keydown", function (e) { lastKey = e.key; byKeyboard = true; });
