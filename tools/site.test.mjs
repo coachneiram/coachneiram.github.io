@@ -103,7 +103,8 @@ test("Feu Vert : programme sur la plateforme, « 12 places par cohorte », accè
 
 test("CGV Feu Vert : nouvelle version datée, ancienne version archivée et liée", () => {
   const cgv = lire("cgv-feu-vert.html"), arch = lire("cgv-feu-vert-2026-11.html");
-  assert.match(cgv, /Version du 12\/12\/2026 — les inscriptions antérieures restent régies par la version précédente/);
+  assert.match(cgv, /Une commande déjà payée reste régie par les conditions acceptées lors du paiement/);
+  assert.match(cgv, /href="cgv-feu-vert-2026-12-12\.html"/);
   assert.match(cgv, /href="cgv-feu-vert-2026-11\.html"/);
   assert.match(cgv, /Aucune application de suivi n'est fournie avec Feu Vert/);
   assert.match(arch, /Version 1\.3 — en vigueur à compter du 18 novembre 2026/);
@@ -190,4 +191,11 @@ test("pages légales : cibles tactiles de 44 px, liens externes à jour", () => 
   for (const p of ["mentions-legales.html", "confidentialite.html"]) assert.match(lire(p), /\.legal__back \{[^}]*min-height: 44px/, p);
   assert.match(lire("confidentialite.html"), /Questionnaire « Quelle formule pour toi \? »/);
   assert.doesNotMatch(lire("black-friday.html"), /buy\.stripe\.com/, "offre Black Friday terminée : plus de lien de paiement");
+});
+
+// Les pages chargent les .min.js : une source corrigée sans relancer build.sh laissait l'ancienne date en ligne (#56, 16/12/2026).
+test("Feu Vert : aucune date de cohorte annoncée, sources et scripts minifiés", () => {
+  for (const f of ["index.html", "feu-vert.html", "cgv-feu-vert.html", "quelle-formule.html",
+    ...["plateforme", "questionnaire", "assistant", "assistant-faq"].flatMap(n => [`assets/js/${n}.js`, `assets/js/${n}.min.js`])])
+    assert.doesNotMatch(lire(f), /18 janvier 2027|fondatrice de janvier 2027/, f);
 });
