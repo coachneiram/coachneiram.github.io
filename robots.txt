@@ -3,5 +3,6 @@ Allow: /
 Disallow: /studio-voix.html
 Disallow: /neiram/admin-retours.html
 Disallow: /bf2026/
+Disallow: /mieuxmonargent/
 
 Sitemap: https://coachneiram.fr/sitemap.xml

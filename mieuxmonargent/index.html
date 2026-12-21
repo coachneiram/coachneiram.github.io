@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="MieuxMonArgent, version de test : comprends ton salaire, prévois tes factures, tiens ton budget et apprends les bases, en 10 minutes.">
+<title>MieuxMonArgent — version de test</title>
+<style>
+  :root { color-scheme: light; --fond:#f6f4ef; --carte:#fff; --texte:#1d2430; --doux:#5b6472; --vert:#1f7a5a; --vert-fonce:#155c43; --vert-clair:#e3f2ec; --rouge:#b3261e; --rouge-clair:#fbe9e7; --ambre:#8a5a00; --ambre-clair:#fff4dc; --bord:#e2ded5; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--fond); color:var(--texte); line-height:1.5; }
+  .bandeau { background:#1d2430; color:#fff; font-size:.85rem; text-align:center; padding:.5rem 1rem; }
+  header.haut { display:flex; align-items:center; justify-content:space-between; max-width:34rem; margin:0 auto; padding:.9rem 1rem 0; }
+  .logo { font-weight:800; letter-spacing:-.01em; color:var(--vert-fonce); text-decoration:none; font-size:1.1rem; }
+  .progres { font-size:.85rem; color:var(--doux); }
+  main { max-width:34rem; margin:0 auto; padding:1rem 1rem 3rem; }
+  h1 { font-size:1.6rem; line-height:1.2; margin:.4rem 0 .5rem; }
+  h1:focus { outline:none; }
+  h2 { font-size:1.15rem; margin:0 0 .4rem; }
+  p.doux, .doux { color:var(--doux); }
+  .carte { background:var(--carte); border:1px solid var(--bord); border-radius:14px; padding:1.1rem; margin:1rem 0; }
+  .parcours { display:flex; gap:.8rem; align-items:flex-start; }
+  .pastille { flex:none; width:2rem; height:2rem; border-radius:50%; background:var(--vert-clair); color:var(--vert-fonce); display:grid; place-items:center; font-weight:700; }
+  .pastille.fait { background:var(--vert); color:#fff; }
+  button, .bouton { font:inherit; border:0; border-radius:10px; padding:.8rem 1rem; width:100%; cursor:pointer; background:var(--vert); color:#fff; font-weight:600; min-height:48px; display:block; text-align:center; text-decoration:none; }
+  button:hover, .bouton:hover { background:var(--vert-fonce); }
+  button.secondaire { background:transparent; color:var(--vert-fonce); border:1px solid var(--vert); }
+  button.lien { background:none; color:var(--vert-fonce); width:auto; min-height:auto; padding:.2rem 0; text-decoration:underline; font-weight:500; }
+  button:focus-visible, input:focus-visible, .bouton:focus-visible { outline:3px solid #f2b705; outline-offset:2px; }
+  .duo { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin-top:1rem; }
+  label { display:block; font-weight:600; margin:.8rem 0 .3rem; }
+  input[type=number], input[type=text] { font:inherit; width:100%; padding:.7rem; border:1px solid var(--bord); border-radius:10px; min-height:48px; background:#fff; }
+  input[type=range] { width:100%; }
+  .ligne { display:flex; justify-content:space-between; gap:.5rem; padding:.4rem 0; border-bottom:1px dashed var(--bord); }
+  .ligne:last-child { border-bottom:0; }
+  .total { font-weight:700; font-size:1.1rem; }
+  .ok { background:var(--vert-clair); border-radius:10px; padding:.8rem; margin-top:.8rem; }
+  .alerte { background:var(--rouge-clair); color:var(--rouge); border-radius:10px; padding:.8rem; margin-top:.8rem; }
+  .vigilance { background:var(--ambre-clair); color:var(--ambre); border-radius:10px; padding:.8rem; margin-top:.8rem; }
+  details { margin:.4rem 0; color:var(--doux); }
+  summary { cursor:pointer; color:var(--vert-fonce); }
+  .ecran { display:none; }
+  .ecran.actif { display:block; }
+  .facture { display:grid; grid-template-columns:1fr 5.5rem 4rem 2.2rem; gap:.4rem; align-items:end; margin:.5rem 0; }
+  .facture input { min-height:44px; padding:.5rem; }
+  .facture label { margin:0 0 .2rem; font-size:.8rem; font-weight:500; color:var(--doux); }
+  .suppr { background:none; color:var(--rouge); border:1px solid var(--rouge-clair); min-height:44px; padding:0; }
+  .calendrier { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; margin-top:.6rem; }
+  .jour { aspect-ratio:1; border-radius:6px; background:#f1efe9; font-size:.75rem; display:grid; place-items:center; position:relative; }
+  .jour.prelev { background:var(--ambre-clair); color:var(--ambre); font-weight:700; }
+  .jour.risque { background:var(--rouge-clair); color:var(--rouge); font-weight:700; }
+  .jour.paie { background:var(--vert-clair); color:var(--vert-fonce); font-weight:700; }
+  .legende { display:flex; flex-wrap:wrap; gap:.8rem; font-size:.8rem; color:var(--doux); margin-top:.5rem; }
+  .legende span::before { content:""; display:inline-block; width:.8rem; height:.8rem; border-radius:3px; margin-right:.3rem; vertical-align:-1px; background:var(--c); }
+  .enveloppe { display:grid; grid-template-columns:1fr auto; gap:.25rem .5rem; align-items:center; margin:.6rem 0; }
+  .barre { grid-column:1 / -1; height:10px; background:#eee; border-radius:5px; overflow:hidden; }
+  .barre > span { display:block; height:100%; background:var(--vert); }
+  .question { margin:1rem 0; }
+  .choix { display:block; width:100%; text-align:left; background:#fff; color:var(--texte); border:1px solid var(--bord); font-weight:500; margin:.4rem 0; }
+  .choix:hover { background:#f8f7f3; }
+  .choix[aria-pressed=true] { border-color:var(--vert); background:var(--vert-clair); }
+  .choix.juste { border-color:var(--vert); background:var(--vert-clair); }
+  .choix.faux { border-color:var(--rouge); background:var(--rouge-clair); }
+  .explication { font-size:.9rem; color:var(--doux); margin:.3rem 0 0; }
+  footer { max-width:34rem; margin:0 auto; padding:0 1rem 2rem; font-size:.8rem; color:var(--doux); }
+  footer a { color:var(--doux); }
+  @media (max-width:420px) { .facture { grid-template-columns:1fr 4.6rem 3.4rem 2.2rem; } }
+</style>
+</head>
+<body>
+<div class="bandeau" role="note">Version de test — exemples fictifs préremplis — tes chiffres restent sur cet appareil, rien n'est envoyé</div>
+<header class="haut">
+  <a class="logo" href="#accueil">MieuxMonArgent</a>
+  <span class="progres" id="progres" aria-live="polite"></span>
+</header>
+<main>
+
+<!-- ACCUEIL -->
+<section id="accueil" class="ecran" aria-labelledby="t-accueil">
+  <h1 id="t-accueil">Reprends le contrôle de ton argent</h1>
+  <p class="doux">4 étapes courtes pour savoir combien il te reste vraiment chaque mois, et pourquoi.</p>
+  <div class="carte parcours"><span class="pastille" data-pastille="salaire">1</span><div style="flex:1">
+    <h2>Comprendre mon salaire</h2><p class="doux">Du brut au net, sans jargon. 2 min.</p>
+    <button type="button" data-aller="salaire">Commencer</button></div></div>
+  <div class="carte parcours"><span class="pastille" data-pastille="factures">2</span><div style="flex:1">
+    <h2>Prévoir mes factures</h2><p class="doux">Le calendrier de tes prélèvements, et les jours à risque. 3 min.</p>
+    <button type="button" class="secondaire" data-aller="factures">Ouvrir</button></div></div>
+  <div class="carte parcours"><span class="pastille" data-pastille="budget">3</span><div style="flex:1">
+    <h2>Tenir mon budget</h2><p class="doux">Ton reste à vivre réparti en 3 enveloppes. 2 min.</p>
+    <button type="button" class="secondaire" data-aller="budget">Ouvrir</button></div></div>
+  <div class="carte parcours"><span class="pastille" data-pastille="lecon">4</span><div style="flex:1">
+    <h2>Première leçon</h2><p class="doux">5 minutes de lecture, 5 questions. Réussite à 80 %.</p>
+    <button type="button" class="secondaire" data-aller="lecon">Ouvrir</button></div></div>
+  <p class="doux" style="font-size:.85rem">Tes chiffres ne quittent pas ton appareil : ils sont gardés dans ce navigateur, et tu peux tout effacer à tout moment.</p>
+  <button type="button" class="lien" id="effacer">Effacer mes données et revenir aux exemples</button>
+</section>
+
+<!-- P1 SALAIRE -->
+<section id="salaire" class="ecran" aria-labelledby="t-salaire">
+  <h1 id="t-salaire">Comprendre mon salaire</h1>
+  <p class="doux">Un exemple est prérempli. Remplace-le par ton chiffre si tu veux.</p>
+  <div class="carte">
+    <label for="brut">Salaire brut mensuel (€)</label>
+    <input id="brut" type="number" inputmode="decimal" min="0" step="10">
+    <details><summary>C'est quoi, le brut ?</summary>Le montant avant les cotisations sociales. C'est celui de ton contrat de travail.</details>
+    <label for="statut">Je suis…</label>
+    <select id="statut" style="font:inherit;width:100%;padding:.7rem;border:1px solid var(--bord);border-radius:10px;min-height:48px;background:#fff">
+      <option value="0.22">salarié(e) non cadre du privé (≈ 22 % de cotisations)</option>
+      <option value="0.25">salarié(e) cadre du privé (≈ 25 %)</option>
+      <option value="0.15">fonctionnaire (≈ 15 %)</option>
+    </select>
+    <div id="salaire-resultat" style="margin-top:.8rem"></div>
+    <details><summary>Et l'impôt sur le revenu ?</summary>Depuis 2019, il est prélevé chaque mois sur ta fiche de paie (le « prélèvement à la source »). Son taux dépend de ton foyer : regarde la ligne « Net à payer » de ta fiche de paie pour le montant exact versé sur ton compte.</details>
+    <p class="doux" style="font-size:.85rem">Les taux sont des ordres de grandeur pédagogiques. Ta fiche de paie fait foi.</p>
+  </div>
+  <label for="netpaye" style="margin-top:0">Ce qui arrive vraiment sur mon compte (€)</label>
+  <input id="netpaye" type="number" inputmode="decimal" min="0" step="10">
+  <p class="doux" style="font-size:.85rem">C'est ce montant qui sert aux étapes suivantes.</p>
+  <label for="jourpaie">Jour où le salaire arrive</label>
+  <input id="jourpaie" type="number" min="1" max="31" step="1">
+  <div class="duo"><button type="button" class="secondaire" data-aller="accueil">Retour</button><button type="button" data-aller="factures" data-valide="salaire">Étape suivante</button></div>
+</section>
+
+<!-- P2 FACTURES -->
+<section id="factures" class="ecran" aria-labelledby="t-factures">
+  <h1 id="t-factures">Prévoir mes factures</h1>
+  <p class="doux">Tes charges fixes et leur jour de prélèvement. Des exemples sont préremplis.</p>
+  <div class="carte">
+    <div id="liste-factures"></div>
+    <button type="button" class="secondaire" id="ajout-facture">Ajouter une facture</button>
+  </div>
+  <div class="carte">
+    <h2>Mon mois</h2>
+    <div class="calendrier" id="calendrier" aria-hidden="true"></div>
+    <div class="legende"><span style="--c:var(--vert-clair)">salaire</span><span style="--c:var(--ambre-clair)">prélèvement</span><span style="--c:var(--rouge-clair)">jour à risque</span></div>
+    <div id="factures-message" role="status"></div>
+  </div>
+  <div class="duo"><button type="button" class="secondaire" data-aller="salaire">Retour</button><button type="button" data-aller="budget" data-valide="factures">Étape suivante</button></div>
+</section>
+
+<!-- P3 BUDGET -->
+<section id="budget" class="ecran" aria-labelledby="t-budget">
+  <h1 id="t-budget">Tenir mon budget</h1>
+  <div class="carte">
+    <div class="ligne"><span>Ce qui arrive sur mon compte</span><span id="b-net"></span></div>
+    <div class="ligne"><span>Mes factures fixes</span><span id="b-factures"></span></div>
+    <div class="ligne total"><span>Reste à vivre</span><span id="b-rav"></span></div>
+  </div>
+  <div class="carte">
+    <h2>Mes 3 enveloppes</h2>
+    <p class="doux" style="margin-top:0">Un point de départ courant : 50 % besoins, 30 % envies, 20 % épargne. Ajuste librement.</p>
+    <label for="part-besoins">Besoins (courses, transport, santé) : <span id="v-besoins"></span> %</label>
+    <input id="part-besoins" type="range" min="0" max="100" step="5">
+    <label for="part-envies">Envies (sorties, loisirs, cadeaux) : <span id="v-envies"></span> %</label>
+    <input id="part-envies" type="range" min="0" max="100" step="5">
+    <div id="enveloppes"></div>
+    <div id="budget-message" role="status"></div>
+  </div>
+  <div class="duo"><button type="button" class="secondaire" data-aller="factures">Retour</button><button type="button" data-aller="lecon" data-valide="budget">Étape suivante</button></div>
+</section>
+
+<!-- P4 LEÇON -->
+<section id="lecon" class="ecran" aria-labelledby="t-lecon">
+  <h1 id="t-lecon">Leçon 1 : le reste à vivre</h1>
+  <div class="carte">
+    <p><strong>Le reste à vivre</strong>, c'est ce qu'il te reste une fois toutes les dépenses obligatoires payées : loyer, énergie, assurances, abonnements, remboursements de crédit.</p>
+    <p>C'est le seul chiffre qui dit vraiment combien tu peux dépenser librement ce mois-ci. Le solde de ton compte le jour de la paie, lui, est trompeur : une partie est déjà promise aux prélèvements à venir.</p>
+    <p><strong>Trois réflexes :</strong></p>
+    <ol>
+      <li>Calcule-le en début de mois, juste après la paie.</li>
+      <li>Repère les jours de prélèvement : un gros prélèvement juste avant la paie suivante est un risque de découvert.</li>
+      <li>Mets de côté dès la paie, même une petite somme : on épargne plus facilement ce qu'on ne voit pas.</li>
+    </ol>
+    <p><strong>Le découvert</strong> n'est pas gratuit : au-delà du découvert autorisé, ou sans autorisation, la banque facture des agios et souvent des frais. Les éviter, c'est déjà de l'argent gagné.</p>
+    <p><strong>L'épargne de précaution</strong> sert aux imprévus (panne, réparation, santé). Un repère souvent cité : l'équivalent de 3 à 6 mois de dépenses obligatoires, à construire petit à petit.</p>
+  </div>
+  <h2>Quiz : 5 questions</h2>
+  <div id="quiz"></div>
+  <button type="button" id="corriger">Voir mon résultat</button>
+  <div id="quiz-resultat" role="status"></div>
+  <div class="duo"><button type="button" class="secondaire" data-aller="budget">Retour</button><button type="button" class="secondaire" data-aller="accueil">Accueil</button></div>
+</section>
+
+</main>
+<footer>
+  <p>MieuxMonArgent est un projet d'éducation budgétaire en cours de test. Il donne des informations générales et ne fournit aucun conseil en investissement, aucun conseil financier personnalisé ni aucun service bancaire. Les taux affichés sont des ordres de grandeur pédagogiques.</p>
+  <p><a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a> · Aucune donnée n'est collectée par cette page.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var CLE = "mma-test-v1";
+  var EXEMPLE = {
+    brut: 2200, taux: "0.22", netpaye: 1680, jourpaie: 28,
+    factures: [
+      { nom: "Loyer", montant: 620, jour: 5 },
+      { nom: "Électricité", montant: 68, jour: 12 },
+      { nom: "Téléphone et box", montant: 45, jour: 15 },
+      { nom: "Assurance voiture", montant: 52, jour: 20 },
+      { nom: "Crédit conso", montant: 140, jour: 26 }
+    ],
+    besoins: 50, envies: 30, faits: {}, quiz: null
+  };
+  var etat;
+
+  function copie(o) { return JSON.parse(JSON.stringify(o)); }
+  function charger() {
+    try { var s = localStorage.getItem(CLE); if (s) { var o = JSON.parse(s); if (o && Array.isArray(o.factures)) return o; } } catch (e) {}
+    return copie(EXEMPLE);
+  }
+  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
+  function num(v, def) { var n = Number(v); return isFinite(n) ? n : def; }
+  function arrondi(n) { return Math.round(n * 100) / 100; }
+  function euros(n) { return n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
+  function $(id) { return document.getElementById(id); }
+  function texte(el, t) { el.textContent = t; }
+  function ligne(a, b) {
+    var d = document.createElement("div"); d.className = "ligne";
+    var s1 = document.createElement("span"); s1.textContent = a;
+    var s2 = document.createElement("span"); s2.textContent = b;
+    d.appendChild(s1); d.appendChild(s2); return d;
+  }
+  function totalFactures() { return etat.factures.reduce(function (s, f) { return s + Math.max(0, num(f.montant, 0)); }, 0); }
+
+  /* ---- P1 ---- */
+  function majSalaire() {
+    var brut = Math.max(0, num(etat.brut, 0)), taux = num(etat.taux, 0.22);
+    var cot = arrondi(brut * taux), net = arrondi(brut - cot);
+    var r = $("salaire-resultat"); r.innerHTML = "";
+    r.appendChild(ligne("Brut", euros(brut)));
+    r.appendChild(ligne("Cotisations (≈ " + Math.round(taux * 100) + " %)", "− " + euros(cot)));
+    var t = ligne("Net avant impôt", euros(net)); t.classList.add("total"); r.appendChild(t);
+  }
+
+  /* ---- P2 ---- */
+  function dessinerFactures() {
+    var box = $("liste-factures"); box.innerHTML = "";
+    etat.factures.forEach(function (f, i) {
+      var d = document.createElement("div"); d.className = "facture";
+      d.innerHTML =
+        '<div><label for="fn' + i + '">Facture</label><input id="fn' + i + '" type="text" maxlength="40"></div>' +
+        '<div><label for="fm' + i + '">Montant €</label><input id="fm' + i + '" type="number" inputmode="decimal" min="0" step="1"></div>' +
+        '<div><label for="fj' + i + '">Le</label><input id="fj' + i + '" type="number" min="1" max="31" step="1"></div>' +
+        '<button type="button" class="suppr" aria-label="Supprimer la facture ' + (i + 1) + '">✕</button>';
+      box.appendChild(d);
+      var n = d.querySelector("#fn" + i), m = d.querySelector("#fm" + i), j = d.querySelector("#fj" + i);
+      n.value = f.nom; m.value = f.montant; j.value = f.jour;
+      n.addEventListener("input", function () { f.nom = n.value; sauver(); });
+      m.addEventListener("input", function () { f.montant = Math.max(0, num(m.value, 0)); toutMettreAJour(); });
+      j.addEventListener("input", function () { f.jour = Math.min(31, Math.max(1, Math.round(num(j.value, 1)))); toutMettreAJour(); });
+      d.querySelector(".suppr").addEventListener("click", function () { etat.factures.splice(i, 1); dessinerFactures(); toutMettreAJour(); });
+    });
+  }
+  // Solde jour par jour sur le mois : on part du jour de paie avec le net, on retire chaque prélèvement à son jour.
+  function analyseMois() {
+    var paie = Math.min(31, Math.max(1, Math.round(num(etat.jourpaie, 1))));
+    var solde = num(etat.netpaye, 0), minSolde = solde, jourMin = paie, risques = {};
+    for (var k = 0; k < 31; k++) {
+      var jour = ((paie - 1 + k) % 31) + 1;
+      etat.factures.forEach(function (f) { if (Math.round(num(f.jour, 0)) === jour) solde -= Math.max(0, num(f.montant, 0)); });
+      if (solde < 0) risques[jour] = true;
+      if (solde < minSolde) { minSolde = solde; jourMin = jour; }
+    }
+    return { paie: paie, risques: risques, minSolde: arrondi(minSolde), jourMin: jourMin };
+  }
+  function majFactures() {
+    var a = analyseMois(), jours = {};
+    etat.factures.forEach(function (f) { jours[Math.round(num(f.jour, 0))] = true; });
+    var cal = $("calendrier"); cal.innerHTML = "";
+    for (var d = 1; d <= 31; d++) {
+      var c = document.createElement("div"); c.className = "jour"; c.textContent = d;
+      if (d === a.paie) c.classList.add("paie");
+      else if (a.risques[d]) c.classList.add("risque");
+      else if (jours[d]) c.classList.add("prelev");
+      cal.appendChild(c);
+    }
+    var msg = $("factures-message");
+    var nb = Object.keys(a.risques).length;
+    if (nb > 0) {
+      msg.className = "alerte";
+      texte(msg, "Avec ces montants, ton compte passerait sous zéro le " + Object.keys(a.risques)[0] + " du mois. Piste : demander à décaler une date de prélèvement juste après ta paie.");
+    } else {
+      msg.className = "ok";
+      texte(msg, "Total des factures : " + euros(totalFactures()) + ". Au plus bas, il te reste " + euros(a.minSolde) + " (le " + a.jourMin + "), avant tes dépenses courantes.");
+    }
+  }
+
+  /* ---- P3 ---- */
+  function majBudget() {
+    var net = Math.max(0, num(etat.netpaye, 0)), tf = totalFactures(), rav = arrondi(net - tf);
+    texte($("b-net"), euros(net)); texte($("b-factures"), "− " + euros(tf)); texte($("b-rav"), euros(rav));
+    var b = num(etat.besoins, 50), e = num(etat.envies, 30);
+    if (b + e > 100) { e = 100 - b; etat.envies = e; }
+    $("part-besoins").value = b; $("part-envies").value = e;
+    texte($("v-besoins"), b); texte($("v-envies"), e);
+    var ep = 100 - b - e, base = Math.max(rav, 0), box = $("enveloppes"); box.innerHTML = "";
+    [["Besoins", b], ["Envies", e], ["Épargne", ep]].forEach(function (x) {
+      var d = document.createElement("div"); d.className = "enveloppe";
+      var s = document.createElement("span"); s.textContent = x[0] + " (" + x[1] + " %)";
+      var st = document.createElement("strong"); st.textContent = euros(arrondi(base * x[1] / 100));
+      var br = document.createElement("div"); br.className = "barre";
+      var bi = document.createElement("span"); bi.style.width = x[1] + "%"; br.appendChild(bi);
+      d.appendChild(s); d.appendChild(st); d.appendChild(br); box.appendChild(d);
+    });
+    var msg = $("budget-message");
+    if (rav < 0) { msg.className = "alerte"; texte(msg, "Tes factures fixes dépassent ce qui arrive sur ton compte. Commence par la liste des factures : laquelle peut baisser ou être renégociée ?"); }
+    else if (rav === 0) { msg.className = "alerte"; texte(msg, "Tes factures fixes prennent tout. Il ne reste rien pour les courses : regarde quelles factures peuvent baisser."); }
+    else if (ep === 0) { msg.className = "vigilance"; texte(msg, "Il te reste " + euros(rav) + ". Rien n'est mis de côté : même 5 % aide à faire face aux imprévus."); }
+    else { msg.className = "ok"; texte(msg, "Il te reste " + euros(rav) + " ce mois-ci après tes factures, dont " + euros(arrondi(base * ep / 100)) + " à mettre de côté dès la paie."); }
+  }
+
+  /* ---- P4 ---- */
+  var QUIZ = [
+    { q: "Le reste à vivre, c'est…", r: ["Le solde du compte le jour de la paie", "Ce qui reste après les dépenses obligatoires", "Le salaire brut moins l'impôt"], ok: 1, ex: "C'est ce qu'il reste une fois payés loyer, énergie, assurances, abonnements et crédits." },
+    { q: "Pourquoi le solde du jour de paie est-il trompeur ?", r: ["Parce que la banque l'arrondit", "Parce qu'une partie est déjà promise aux prélèvements à venir", "Parce qu'il inclut l'épargne"], ok: 1, ex: "Les prélèvements des jours suivants vont déjà en retirer une partie." },
+    { q: "Un gros prélèvement placé juste avant la paie suivante…", r: ["augmente le risque de découvert", "n'a aucun effet", "réduit les cotisations"], ok: 0, ex: "C'est le moment où le compte est le plus bas : le risque de passer sous zéro est maximal." },
+    { q: "Le meilleur moment pour mettre de l'argent de côté :", r: ["En fin de mois, avec ce qui reste", "Dès que la paie arrive", "Seulement quand on a une prime"], ok: 1, ex: "On épargne plus facilement ce qu'on ne voit pas sur son compte courant." },
+    { q: "L'épargne de précaution sert d'abord à…", r: ["Faire face aux imprévus", "Investir en Bourse", "Payer ses factures chaque mois"], ok: 0, ex: "Elle couvre les imprévus (panne, santé, réparation). Un repère souvent cité : 3 à 6 mois de dépenses obligatoires." }
+  ];
+  var reponses = [];
+  function dessinerQuiz() {
+    var box = $("quiz"); box.innerHTML = ""; reponses = [];
+    QUIZ.forEach(function (item, i) {
+      var g = document.createElement("div"); g.className = "carte question"; g.setAttribute("role", "group");
+      var h = document.createElement("p"); h.id = "q" + i; h.innerHTML = "<strong>" + (i + 1) + ". </strong>"; h.appendChild(document.createTextNode(item.q));
+      g.setAttribute("aria-labelledby", "q" + i); g.appendChild(h);
+      item.r.forEach(function (txt, k) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "choix"; b.textContent = txt; b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function () {
+          reponses[i] = k;
+          g.querySelectorAll(".choix").forEach(function (x) { x.setAttribute("aria-pressed", "false"); x.classList.remove("juste", "faux"); });
+          b.setAttribute("aria-pressed", "true");
+          var ex = g.querySelector(".explication"); if (ex) ex.remove();
+        });
+        g.appendChild(b);
+      });
+      box.appendChild(g);
+    });
+    texte($("quiz-resultat"), ""); $("quiz-resultat").className = "";
+  }
+  function corriger() {
+    var groupes = document.querySelectorAll("#quiz .question"), bonnes = 0, manquantes = 0;
+    QUIZ.forEach(function (item, i) {
+      var g = groupes[i], choix = g.querySelectorAll(".choix"), ex = g.querySelector(".explication");
+      if (ex) ex.remove();
+      if (reponses[i] === undefined) { manquantes++; return; }
+      if (reponses[i] === item.ok) bonnes++;
+      choix[reponses[i]].classList.add(reponses[i] === item.ok ? "juste" : "faux");
+      var p = document.createElement("p"); p.className = "explication"; p.textContent = item.ex; g.appendChild(p);
+    });
+    var res = $("quiz-resultat");
+    if (manquantes) { res.className = "vigilance"; texte(res, "Réponds aux " + manquantes + " question(s) restante(s)."); return; }
+    var pc = Math.round(bonnes / QUIZ.length * 100);
+    etat.quiz = pc;
+    if (pc >= 80) { etat.faits.lecon = true; res.className = "ok"; texte(res, "Bravo : " + bonnes + "/5 (" + pc + " %). Leçon validée."); }
+    else { res.className = "alerte"; texte(res, bonnes + "/5 (" + pc + " %). Il faut 80 % : relis la leçon et réessaie."); }
+    sauver(); majProgres();
+  }
+
+  /* ---- navigation et progression ---- */
+  function majProgres() {
+    var n = 0;
+    ["salaire", "factures", "budget", "lecon"].forEach(function (k) {
+      var p = document.querySelector('[data-pastille="' + k + '"]'), f = !!etat.faits[k];
+      if (f) n++;
+      if (p) { p.classList.toggle("fait", f); p.textContent = f ? "✓" : p.getAttribute("data-num"); }
+    });
+    texte($("progres"), n + " / 4 étapes");
+  }
+  function toutMettreAJour() { sauver(); majSalaire(); majFactures(); majBudget(); }
+  function afficher(id, focus) {
+    if (!document.getElementById(id)) id = "accueil";
+    document.querySelectorAll(".ecran").forEach(function (s) { s.classList.toggle("actif", s.id === id); });
+    toutMettreAJour(); majProgres();
+    if (focus) { window.scrollTo(0, 0); var t = document.querySelector("#" + id + " h1"); if (t) { t.setAttribute("tabindex", "-1"); t.focus(); } }
+  }
+  function remplirChamps() {
+    $("brut").value = etat.brut; $("statut").value = etat.taux; $("netpaye").value = etat.netpaye; $("jourpaie").value = etat.jourpaie;
+  }
+
+  document.querySelectorAll("[data-pastille]").forEach(function (p) { p.setAttribute("data-num", p.textContent); });
+  document.querySelectorAll("[data-aller]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-valide"); if (v) { etat.faits[v] = true; sauver(); }
+      location.hash = b.getAttribute("data-aller");
+    });
+  });
+  window.addEventListener("hashchange", function () { afficher(location.hash.slice(1), true); });
+  $("brut").addEventListener("input", function () { etat.brut = Math.max(0, num($("brut").value, 0)); toutMettreAJour(); });
+  $("statut").addEventListener("change", function () { etat.taux = $("statut").value; toutMettreAJour(); });
+  $("netpaye").addEventListener("input", function () { etat.netpaye = Math.max(0, num($("netpaye").value, 0)); toutMettreAJour(); });
+  $("jourpaie").addEventListener("input", function () { etat.jourpaie = Math.min(31, Math.max(1, Math.round(num($("jourpaie").value, 1)))); toutMettreAJour(); });
+  $("part-besoins").addEventListener("input", function () { etat.besoins = num($("part-besoins").value, 50); toutMettreAJour(); });
+  $("part-envies").addEventListener("input", function () { etat.envies = num($("part-envies").value, 30); toutMettreAJour(); });
+  $("ajout-facture").addEventListener("click", function () { etat.factures.push({ nom: "Nouvelle facture", montant: 0, jour: 1 }); dessinerFactures(); toutMettreAJour(); });
+  $("corriger").addEventListener("click", corriger);
+  $("effacer").addEventListener("click", function () {
+    try { localStorage.removeItem(CLE); } catch (e) {}
+    etat = copie(EXEMPLE); remplirChamps(); dessinerFactures(); dessinerQuiz(); afficher("accueil", true);
+  });
+
+  etat = charger();
+  remplirChamps(); dessinerFactures(); dessinerQuiz();
+  afficher(location.hash.slice(1) || "accueil", false);
+})();
+</script>
+</body>
+</html>
