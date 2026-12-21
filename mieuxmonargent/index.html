@@ -16,7 +16,7 @@
   .progres { font-size:.85rem; color:var(--doux); }
   main { max-width:34rem; margin:0 auto; padding:1rem 1rem 3rem; }
   h1 { font-size:1.6rem; line-height:1.2; margin:.4rem 0 .5rem; }
-  h1:focus { outline:none; }
+  h1:focus-visible { outline:3px solid #f2b705; outline-offset:4px; border-radius:4px; }
   h2 { font-size:1.15rem; margin:0 0 .4rem; }
   p.doux, .doux { color:var(--doux); }
   .carte { background:var(--carte); border:1px solid var(--bord); border-radius:14px; padding:1.1rem; margin:1rem 0; }
@@ -172,7 +172,7 @@
       <li>Repère les jours de prélèvement : un gros prélèvement juste avant la paie suivante est un risque de découvert.</li>
       <li>Mets de côté dès la paie, même une petite somme : on épargne plus facilement ce qu'on ne voit pas.</li>
     </ol>
-    <p><strong>Le découvert</strong> n'est pas gratuit : au-delà du découvert autorisé, ou sans autorisation, la banque facture des agios et souvent des frais. Les éviter, c'est déjà de l'argent gagné.</p>
+    <p><strong>Le découvert</strong> n'est pas gratuit : même dans la limite autorisée, la banque facture des intérêts (les agios). Au-delà, ou sans autorisation, le coût monte et des frais peuvent s'ajouter. Les éviter, c'est déjà de l'argent gagné.</p>
     <p><strong>L'épargne de précaution</strong> sert aux imprévus (panne, réparation, santé). Un repère souvent cité : l'équivalent de 3 à 6 mois de dépenses obligatoires, à construire petit à petit.</p>
   </div>
   <h2>Quiz : 5 questions</h2>
@@ -207,10 +207,23 @@
 
   function copie(o) { return JSON.parse(JSON.stringify(o)); }
   function charger() {
-    try { var s = localStorage.getItem(CLE); if (s) { var o = JSON.parse(s); if (o && Array.isArray(o.factures)) return o; } } catch (e) {}
-    return copie(EXEMPLE);
+    var base = copie(EXEMPLE);
+    try {
+      var s = localStorage.getItem(CLE);
+      if (s) {
+        var o = JSON.parse(s);
+        if (o && typeof o === "object") {
+          Object.keys(base).forEach(function (k) { if (o[k] !== undefined && o[k] !== null) base[k] = o[k]; });
+          if (!Array.isArray(base.factures)) base.factures = copie(EXEMPLE.factures);
+          base.factures = base.factures.filter(function (f) { return f && typeof f === "object"; }).map(function (f) { return { nom: String(f.nom || ""), montant: num(f.montant, 0), jour: num(f.jour, 1) }; });
+          if (!base.faits || typeof base.faits !== "object") base.faits = {};
+        }
+      }
+    } catch (e) {}
+    return base;
   }
-  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
+  var modifie = false;
+  function sauver() { if (!modifie) return; try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
   function num(v, def) { var n = Number(v); return isFinite(n) ? n : def; }
   function arrondi(n) { return Math.round(n * 100) / 100; }
   function euros(n) { return n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
@@ -256,14 +269,14 @@
   // Solde jour par jour sur le mois : on part du jour de paie avec le net, on retire chaque prélèvement à son jour.
   function analyseMois() {
     var paie = Math.min(31, Math.max(1, Math.round(num(etat.jourpaie, 1))));
-    var solde = num(etat.netpaye, 0), minSolde = solde, jourMin = paie, risques = {};
+    var solde = num(etat.netpaye, 0), minSolde = solde, jourMin = paie, risques = {}, premierRisque = null;
     for (var k = 0; k < 31; k++) {
       var jour = ((paie - 1 + k) % 31) + 1;
       etat.factures.forEach(function (f) { if (Math.round(num(f.jour, 0)) === jour) solde -= Math.max(0, num(f.montant, 0)); });
-      if (solde < 0) risques[jour] = true;
+      if (solde < 0) { risques[jour] = true; if (premierRisque === null) premierRisque = jour; }
       if (solde < minSolde) { minSolde = solde; jourMin = jour; }
     }
-    return { paie: paie, risques: risques, minSolde: arrondi(minSolde), jourMin: jourMin };
+    return { paie: paie, risques: risques, premierRisque: premierRisque, minSolde: arrondi(minSolde), jourMin: jourMin };
   }
   function majFactures() {
     var a = analyseMois(), jours = {};
@@ -280,7 +293,7 @@
     var nb = Object.keys(a.risques).length;
     if (nb > 0) {
       msg.className = "alerte";
-      texte(msg, "Avec ces montants, ton compte passerait sous zéro le " + Object.keys(a.risques)[0] + " du mois. Piste : demander à décaler une date de prélèvement juste après ta paie.");
+      texte(msg, "Avec ces montants, ton compte passerait sous zéro le " + a.premierRisque + " du mois. Piste : demander à décaler une date de prélèvement juste après ta paie.");
     } else {
       msg.className = "ok";
       texte(msg, "Total des factures : " + euros(totalFactures()) + ". Au plus bas, il te reste " + euros(a.minSolde) + " (le " + a.jourMin + "), avant tes dépenses courantes.");
@@ -342,6 +355,9 @@
   }
   function corriger() {
     var groupes = document.querySelectorAll("#quiz .question"), bonnes = 0, manquantes = 0;
+    QUIZ.forEach(function (item, i) { if (reponses[i] === undefined) manquantes++; });
+    var res0 = $("quiz-resultat");
+    if (manquantes) { res0.className = "vigilance"; texte(res0, "Réponds aux " + manquantes + " question(s) restante(s)."); return; }
     QUIZ.forEach(function (item, i) {
       var g = groupes[i], choix = g.querySelectorAll(".choix"), ex = g.querySelector(".explication");
       if (ex) ex.remove();
@@ -370,6 +386,8 @@
     texte($("progres"), n + " / 4 étapes");
   }
   function toutMettreAJour() { sauver(); majSalaire(); majFactures(); majBudget(); }
+  document.addEventListener("input", function () { modifie = true; }, true);
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("button:not(#effacer)")) modifie = true; }, true);
   function afficher(id, focus) {
     if (!document.getElementById(id)) id = "accueil";
     document.querySelectorAll(".ecran").forEach(function (s) { s.classList.toggle("actif", s.id === id); });
@@ -398,6 +416,7 @@
   $("corriger").addEventListener("click", corriger);
   $("effacer").addEventListener("click", function () {
     try { localStorage.removeItem(CLE); } catch (e) {}
+    modifie = false;
     etat = copie(EXEMPLE); remplirChamps(); dessinerFactures(); dessinerQuiz(); afficher("accueil", true);
   });
 
