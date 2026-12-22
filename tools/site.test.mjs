@@ -5,10 +5,10 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { pageCartes, blocOffrir, eventail } from "./cartes.mjs";
+import { pageCartes, eventail } from "./cartes.mjs";
 
 const racine = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const PAGES = ["index.html", "cartes-cadeaux.html", "quelle-formule.html"];
+const PAGES = ["index.html", "programmes.html", "parrainage.html", "appli.html", "cartes-cadeaux.html", "quelle-formule.html"];
 const lire = (f) => readFileSync(join(racine, f), "utf8");
 const sansCommentaires = (h) => h.replace(/<!--[\s\S]*?-->/g, "");
 
@@ -34,16 +34,15 @@ test("liens internes et ancres des pages refaites", () => {
   assert.deepEqual(erreurs, []);
 });
 
-test("ancres historiques de l'accueil conservées", () => {
-  const presentes = ids(lire("index.html"));
-  for (const a of ["nav", "top", "trouver", "plateforme", "espace-membres", "outils", "methode", "formules", "services", "f-hebdo", "f-mensuel", "f-ligne", "f-feuvert", "avis", "resultats", "competition", "apropos", "programmes", "appli", "faq", "contact", "reseaux", "parrainage", "offrir", "comparatif"])
-    assert.ok(presentes.has(a), `ancre #${a} manquante`);
+test("ancres historiques de l'accueil conservées (ancre présente ou renvoi dans accueil.js)", () => {
+  const presentes = ids(lire("index.html")), js = lire("assets/site/accueil.js");
+  for (const a of ["nav", "top", "trouver", "plateforme", "espace-membres", "outils", "methode", "formules", "services", "f-autonome", "f-hebdo", "f-mensuel", "f-ligne", "f-analyse", "f-feuvert", "binome", "avis", "resultats", "competition", "apropos", "programmes", "appli", "faq", "contact", "demande", "reseaux", "parrainage", "invitee", "offrir", "comparatif"])
+    assert.ok(presentes.has(a) || new RegExp(`[{,]'?${a}'?:'`).test(js), `ancre #${a} manquante`);
 });
 
 test("les cartes du HTML correspondent à data/cartes.json", () => {
   assert.ok(lire("cartes-cadeaux.html").includes(pageCartes()), "relancer node tools/cartes.mjs");
   assert.ok(lire("cartes-cadeaux.html").includes(eventail()));
-  assert.ok(lire("index.html").includes(blocOffrir()));
 });
 
 test("chaque lien Stripe publié vient de data/cartes.json", () => {
@@ -80,7 +79,7 @@ test("mentions interdites absentes du texte publié", () => {
 test("le formulaire garde le même service et la même adresse", () => {
   const html = lire("index.html");
   assert.ok(html.includes('action="https://formsubmit.co/coachingbymarien@gmail.com"'));
-  assert.ok(html.includes('name="_next" value="https://coachneiram.github.io/merci.html"'));
+  assert.ok(html.includes('name="_next" value="https://coachneiram.fr/merci.html"'));
 });
 
 test("plus aucune bibliothèque de défilement tierce", () => {
@@ -122,11 +121,11 @@ test("questionnaire : 7 questions fermées, aucune question de santé, liens de 
   assert.match(h, /src="assets\/js\/questionnaire\.min\.js" defer/);
   const js = lire("assets/js/questionnaire.js");
   assert.ok(js.includes('f.action = "https://formsubmit.co/coachingbymarien@gmail.com"'));
-  assert.ok(js.includes('"https://coachneiram.github.io/merci.html"'));
+  assert.ok(js.includes('"https://coachneiram.fr/merci.html"'));
 });
 
 test("assistant présent sur les pages coaching, liens WhatsApp et Instagram avec rel=noopener", () => {
-  for (const p of ["index.html", "cartes-cadeaux.html", "feu-vert.html", "pack-mental.html", "merci.html", "mentions-legales.html", "confidentialite.html", "cgv-coaching.html", "cgv-feu-vert.html"])
+  for (const p of ["cartes-cadeaux.html", "feu-vert.html", "pack-mental.html", "merci.html", "mentions-legales.html", "confidentialite.html", "cgv-coaching.html", "cgv-feu-vert.html"])
     assert.match(lire(p), /<script src="assets\/js\/assistant\.min\.js" defer><\/script>/, p);
   const html = lire("index.html");
   for (const m of html.matchAll(/<a [^>]*href="https:\/\/(wa\.me|instagram\.com)[^"]*"[^>]*>/g)) assert.match(m[0], /rel="noopener"/, m[0]);
@@ -140,10 +139,10 @@ test("assistant présent sur les pages coaching, liens WhatsApp et Instagram ave
 // Relecture QA du 16/12/2026 : prix et règles identiques partout (référence : CGV et page d'offre).
 test("assistant et questionnaire : prix alignés sur les pages d'offre et les CGV", () => {
   const faq = lire("assets/js/assistant-faq.js"), qf = lire("assets/js/questionnaire.js"), cgv = lire("cgv-coaching.html");
-  for (const t of ["280, 250 ou 220 €", "210 € par mois", "150 € par mois", "840 €", "139 €", "239 €", "590 €", "89 €"]) assert.ok(faq.replace(/\\u00a0/g, " ").includes(t), `assistant : ${t}`);
+  for (const t of ["250 € par mois sur 6 mois ou 220 € sur 12 mois", "210 € par mois", "150 € par mois", "840 €", "139 €", "239 €", "590 €", "89 €"]) assert.ok(faq.replace(/\\u00a0/g, " ").includes(t), `assistant : ${t}`);
   assert.match(faq.replace(/\\u00a0/g, " "), /59 € le cycle pour la cohorte fondatrice/);
   assert.match(qf.replace(/\\u00a0/g, " "), /59 € le cycle de 6 semaines \(cohorte fondatrice/);
-  for (const t of ["280 €, 250 € ou 220 € par mois", "210 € par mois", "150 € par mois", "840 € (3 × 280 €)"]) assert.ok(cgv.includes(t), `CGV : ${t}`);
+  for (const t of ["250 € ou 220 € par mois", "210 € par mois", "150 € par mois", "840 € (3 × 280 €)"]) assert.ok(cgv.includes(t), `CGV : ${t}`);
   assert.match(lire("feu-vert.html"), /1 cycle de 6 semaines<span class="s">sans engagement<\/span><\/span><span class="p">89&nbsp;€/);
 });
 
@@ -152,7 +151,7 @@ test("questionnaire : l'engagement proposé ne dépasse jamais l'horizon choisi"
   const corps = src.slice(src.indexOf("var PRIX_H"), src.indexOf("function el("));
   const reco = new Function(corps + "; return reco;")();
   const L = { lieu: ["salle", "distance"], objectif: ["poids", "forme"], niveau: ["debut", "parfois", "regulier"], accomp: ["coach", "point", "groupe"], dispo: ["peu", "plus", "variable"], budget: ["b1", "b2", "b3", "b4"], horizon: ["test", "m3", "m6", "m12"] };
-  const MOIS = { h3: 3, h6: 6, h12: 12 }, MAX = { m3: 3, m6: 6, m12: 12 };
+  const MOIS = { a90: 3, h6: 6, h12: 12 }, MAX = { m3: 3, m6: 6, m12: 12 };
   const combos = Object.entries(L).reduce((acc, [k, vs]) => acc.flatMap((a) => vs.map((v) => ({ ...a, [k]: v }))), [{}]);
   for (const a of combos) {
     const r = reco(a);
@@ -198,4 +197,17 @@ test("Feu Vert : aucune date de cohorte annoncée, sources et scripts minifiés"
   for (const f of ["index.html", "feu-vert.html", "cgv-feu-vert.html", "quelle-formule.html",
     ...["plateforme", "questionnaire", "assistant", "assistant-faq"].flatMap(n => [`assets/js/${n}.js`, `assets/js/${n}.min.js`])])
     assert.doesNotMatch(lire(f), /18 janvier 2027|fondatrice de janvier 2027/, f);
+});
+
+// Refonte du 22/12/2026 : domaine, option hebdo 3 mois retirée, offres en pause absentes.
+test("refonte : adresses sur coachneiram.fr, sans script en ligne, engagement hebdo 6 ou 12 mois", () => {
+  for (const p of ["index.html", "programmes.html", "parrainage.html", "appli.html"]) {
+    const h = lire(p);
+    assert.match(h, new RegExp(`rel="canonical" href="https://coachneiram\\.fr/${p === "index.html" ? "" : p.replace(".", "\\.")}"`), p);
+    assert.doesNotMatch(h, /coachneiram\.github\.io(?!\/feu-vert\.html)/, p);
+    assert.doesNotMatch(h, /<script>/, `${p} : script en ligne bloqué par la CSP`);
+    assert.match(h, /data-consent-reopen/, p);
+  }
+  for (const f of ["index.html", "cgv-coaching.html", "assets/js/questionnaire.js", "assets/js/assistant-faq.js", "assets/js/questionnaire.min.js", "assets/js/assistant-faq.min.js"])
+    assert.doesNotMatch(lire(f), /3, 6 (ou|et) 12|Hebdo(madaire)? · 3 mois|195/, f);
 });

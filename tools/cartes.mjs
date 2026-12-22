@@ -2,7 +2,6 @@
 // Génère le HTML des cartes cadeaux à partir de data/cartes.json (source unique).
 // - cartes-cadeaux.html : <!-- hero:debut/fin --> (mise en scène de la carte vedette)
 //                         <!-- cartes:debut/fin --> (toutes les fiches, par famille)
-// - index.html          : <!-- offrir:debut/fin --> (carte vedette + tuiles de la section Offrir)
 // Usage : node tools/cartes.mjs   (sans dépendance)
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -149,6 +148,5 @@ function injecter(fichier, marque, html) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   injecter("cartes-cadeaux.html", "cartes", pageCartes());
   injecter("cartes-cadeaux.html", "hero", eventail());
-  injecter("index.html", "offrir", blocOffrir());
   console.log("OK : cartes générées depuis data/cartes.json");
 }

@@ -2,7 +2,7 @@
    COACH NEIRAM — Questionnaire « Quelle formule pour toi ? »
    Calcul 100 % local : aucune réponse n'est envoyée ni stockée,
    sauf si le visiteur choisit lui-même WhatsApp ou le formulaire.
-   Prix et contenus : ceux publiés sur index.html (#formules).
+   Prix et contenus : ceux publiés sur index.html (#prix).
    ========================================================= */
 (function () {
   "use strict";
@@ -20,27 +20,25 @@
   var cur = 0;
 
   var F = {
-    a90: { n: "AUTONOME 90", p: "840\u00a0€ pour 12 semaines (3 × 280\u00a0€)", h: "index.html#f-autonome" },
-    h3: { n: "Suivi Hebdomadaire · 3 mois", p: "280\u00a0€ / mois", h: "index.html#f-hebdo" },
-    h6: { n: "Suivi Hebdomadaire · 6 mois", p: "250\u00a0€ / mois", h: "index.html#f-hebdo" },
-    h12: { n: "Suivi Hebdomadaire · 12 mois", p: "220\u00a0€ / mois", h: "index.html#f-hebdo" },
-    mens: { n: "Suivi Mensuel", p: "210\u00a0€ / mois, 3 mois minimum", h: "index.html#f-mensuel" },
-    ligne: { n: "Coaching en ligne", p: "150\u00a0€ / mois", h: "index.html#f-ligne" },
+    a90: { n: "12 semaines pour être autonome", p: "840\u00a0€ pour 12 semaines (3 × 280\u00a0€)", h: "index.html#f-autonome" },
+    h6: { n: "Chaque semaine avec moi · 6 mois", p: "250\u00a0€ / mois", h: "index.html#f-hebdo" },
+    h12: { n: "Chaque semaine avec moi · 12 mois", p: "220\u00a0€ / mois", h: "index.html#f-hebdo" },
+    mens: { n: "Chaque mois avec moi", p: "210\u00a0€ / mois, 3 mois minimum", h: "index.html#f-mensuel" },
+    ligne: { n: "Coaching en ligne", p: "150\u00a0€ / mois, 3 mois minimum", h: "index.html#f-ligne" },
     fv: { n: "Feu Vert", p: "59\u00a0€ le cycle de 6 semaines (cohorte fondatrice, puis 89\u00a0€)", h: "feu-vert.html" },
     a4g: { n: "Analyse 4 Gestes", p: "80\u00a0€, une séance d'1 h", h: "index.html#f-analyse" },
-    bin: { n: "Binôme (à deux)", p: "Suivi Mensuel à 150\u00a0€ / mois par personne, 3 mois minimum", h: "index.html#binome" }
+    bin: { n: "Binôme (à deux)", p: "Une séance par mois à 150\u00a0€ / mois par personne, 3 mois minimum", h: "index.html#binome" }
   };
   // Une ligne pour présenter chaque formule quand elle sort en alternative.
   var ALT = {
     a90: "12 semaines en tête-à-tête pour apprendre à t'entraîner seul en salle, avec une garantie de présence.",
-    h3: "1 séance par semaine avec moi, l'appli de suivi et ton programme ajusté chaque semaine.",
-    h6: "30\u00a0€ de moins par mois qu'en 3 mois, et ton créneau réservé chaque semaine.",
-    h12: "Le tarif le plus bas du suivi hebdo\u00a0: 1 séance par semaine, l'appli de suivi, ton créneau réservé.",
+    h6: "1 séance par semaine avec moi, l'appli de suivi et ton programme ajusté chaque semaine.",
+    h12: "Le tarif le plus bas du suivi hebdo\u00a0: 1 séance par semaine, l'appli de suivi, ton programme ajusté.",
     mens: "1 séance par mois pour le bilan et la technique, la plateforme entre les séances.",
     ligne: "Programme personnalisé, corrections vidéo sous 48 h, visio chaque semaine si besoin.",
     fv: "Les 8 gestes de base en 6 semaines, en petit groupe, en ligne.",
-    a4g: "1 h en salle pour tester\u00a0: tes 4 gestes filmés et corrigés, 80\u00a0€ déduits si tu prends un Suivi Hebdomadaire sous 15 jours.",
-    bin: "Si tu viens à deux\u00a0: un créneau commun, un programme pour chacun, −30\u00a0% par personne. Le Suivi Mensuel revient à 150\u00a0€ par mois et le Suivi Hebdomadaire 12 mois à 155\u00a0€."
+    a4g: "1 h en salle pour tester\u00a0: tes 4 gestes filmés et corrigés, 80\u00a0€ déduits si tu prends ensuite une séance par semaine, sous 15 jours.",
+    bin: "Si tu viens à deux\u00a0: un créneau commun, un programme pour chacun, −30\u00a0% par personne. Une séance par mois revient à 150\u00a0€ par mois, une séance par semaine sur 12 mois à 155\u00a0€."
   };
   var LIB = {
     lieu: { salle: "en salle à Clermont-Ferrand", distance: "à distance" },
@@ -55,14 +53,14 @@
   function val(name) { var c = form.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : ""; }
   function answers() { var a = {}; for (var k in LIB) a[k] = val(k); return a; }
 
-  // Suivi hebdo : l'engagement ne dépasse jamais l'horizon choisi (3, 6 ou 12 mois).
+  // Suivi hebdo : 6 ou 12 mois. Pour 3 mois, la formule est AUTONOME 90 (12 semaines, 3 × 280 €).
   // Sans horizon (« tester d'abord »), le budget choisit l'engagement dont le prix mensuel s'en approche.
-  var PRIX_H = { h3: 280, h6: 250, h12: 220 };
+  var PRIX_H = { a90: 280, h6: 250, h12: 220 };
   function hebdo(a) {
-    if (a.horizon === "m3") return "h3";
+    if (a.horizon === "m3") return "a90";
     if (a.horizon === "m6") return "h6";
     if (a.horizon === "m12") return "h12";
-    return a.budget === "b2" ? "h12" : a.budget === "b3" ? "h6" : "h3";
+    return a.budget === "b2" ? "h12" : "h6";
   }
 
   // Arbre de décision. Renvoie { m: formule conseillée, alt: alternative, why: raison (2 lignes), tip: précision facultative }.
@@ -88,10 +86,11 @@
       return { m: "fv", alt: a.budget === "b1" ? "a4g" : a.budget === "b2" ? "mens" : "a90", why: "Tu veux apprendre les bases en petit groupe. Feu Vert se fait en ligne\u00a0: 6 semaines pour apprendre les 8 gestes de base, en petit groupe, avec mes corrections vidéo." };
     }
     if (a.accomp === "point") {
-      if (a.niveau === "debut") { suivi = "a90"; why = "Tu veux t'entraîner seul, mais tu débutes. AUTONOME 90 t'apprend en 12 semaines à mener seul ta séance à Fitness Park\u00a0: réglages, échauffement, tes 4 gestes, tes charges."; }
+      if (a.niveau === "debut") { suivi = "a90"; why = "Tu veux t'entraîner seul, mais tu débutes. En 12 semaines, tu apprends à mener seul ta séance à Fitness Park\u00a0: réglages, échauffement, tes 4 gestes, tes charges."; }
       else { suivi = "mens"; why = "Tu t'entraînes déjà et tu veux un regard expert régulier\u00a0: 1 séance par mois pour le bilan et la technique, ton programme en autonomie et la plateforme entre les séances."; }
     } else {
       if (a.niveau === "debut") { suivi = "a90"; why = "Tu débutes ou tu reprends, et tu veux un coach chaque semaine. En 12 semaines, une séance par semaine avec moi, tu apprends à t'entraîner seul et sans te blesser."; }
+      else if (a.horizon === "m3") { suivi = "a90"; why = "Tu veux ton coach chaque semaine, sur 3 mois\u00a0: 12 séances en tête-à-tête, tes gestes filmés au début, au milieu et à la fin, et ton programme pour continuer seul ensuite."; }
       else { suivi = hebdo(a); why = "Tu veux ton coach chaque semaine\u00a0: une séance en tête-à-tête à Fitness Park, l'appli de suivi, et ton programme ajusté chaque semaine selon ta progression."; }
     }
     // Autour de 150 € : aucune formule en salle seul à ce prix ; la plus proche est le Suivi Mensuel (210 €), le Binôme en alternative.
@@ -99,16 +98,15 @@
       return { m: "mens", alt: "bin", why: "Pour un budget autour de 150\u00a0€, c'est la formule en salle la plus proche\u00a0: 1 séance par mois pour le bilan et la technique, ton programme et la plateforme entre les séances." };
     if (a.budget === "b2") suivi = "mens";
     if (a.budget === "b1" || a.horizon === "test")
-      return { m: "a4g", alt: suivi === "h3" ? "h6" : suivi, why: "Pour tester avant de t'engager\u00a0: 1 h en salle, tes 4 gestes filmés et corrigés, une fiche de tes 3 priorités. Les 80\u00a0€ sont déduits si tu signes un Suivi Hebdomadaire sous 15 jours." };
+      return { m: "a4g", alt: suivi, why: "Pour tester avant de t'engager\u00a0: 1 h en salle, tes 4 gestes filmés et corrigés, une fiche de tes 3 priorités. Les 80\u00a0€ sont déduits si tu prends ensuite une séance par semaine, sous 15 jours." };
     r = { m: suivi, why: why };
-    if (suivi === "a90") r.alt = hebdo(a);
+    if (suivi === "a90") r.alt = a.horizon === "m12" ? "h12" : "h6";
     else if (suivi === "mens") r.alt = hebdo(a);
-    else if (suivi === "h3") r.alt = "h6";
     else if (suivi === "h6") r.alt = "h12";
     else r.alt = "mens";
     if (suivi === "mens") r.altWhy = "Pour " + (PRIX_H[r.alt] - 210) + " € de plus par mois, 1 séance chaque semaine au lieu d'une par mois, avec l'appli de suivi.";
     if (a.dispo === "variable" && suivi !== "mens") r.tip = "Ton emploi du temps bouge\u00a0? L'appli te propose des séances de 15, 30 ou 45 minutes quand la semaine déraille.";
-    else if ((suivi === "h3" || suivi === "h6") && a.budget === "b3") r.tip = "Le prix baisse avec l'engagement\u00a0: 280\u00a0€ par mois sur 3 mois, 250\u00a0€ sur 6 mois, 220\u00a0€ sur 12 mois.";
+    else if (suivi === "h6" && a.budget === "b3") r.tip = "Le prix baisse avec l'engagement\u00a0: 250\u00a0€ par mois sur 6 mois, 220\u00a0€ sur 12 mois.";
     return r;
   }
 
@@ -159,7 +157,7 @@
     d.appendChild(el("summary", null, "Ou laisse ton numéro, je te rappelle"));
     var f = el("form", "qf-form__grid"); f.method = "POST"; f.action = "https://formsubmit.co/coachingbymarien@gmail.com";
     hidden(f, "_subject", "Questionnaire formule - Site Coach Neiram");
-    hidden(f, "_next", "https://coachneiram.github.io/merci.html");
+    hidden(f, "_next", "https://coachneiram.fr/merci.html");
     hidden(f, "_template", "table");
     hidden(f, "choix", m.n);
     hidden(f, "alternative", alt.n);
