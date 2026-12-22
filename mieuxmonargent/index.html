@@ -131,6 +131,15 @@
     <button type="button" class="secondaire" id="ajout-facture">Ajouter une facture</button>
   </div>
   <div class="carte">
+    <h2>Jusqu'à ma prochaine paie</h2>
+    <label for="soldeactuel">Solde actuel (€)</label>
+    <input id="soldeactuel" type="number" inputmode="decimal" step="1">
+    <label for="datejour">Date du jour</label>
+    <input id="datejour" type="date">
+    <p class="doux" style="font-size:.85rem">Estimation, pas un solde bancaire : on part de ce solde, on retire chaque facture à sa date et on ajoute la paie à son jour, jusqu'à la prochaine paie incluse. Les dépenses courantes ne sont pas comptées.</p>
+    <div id="projection" role="status"></div>
+  </div>
+  <div class="carte">
     <h2>Mon mois</h2>
     <div class="calendrier" id="calendrier" aria-hidden="true"></div>
     <div class="legende"><span style="--c:var(--vert-clair)">salaire</span><span style="--c:var(--ambre-clair)">prélèvement</span><span style="--c:var(--rouge-clair)">jour à risque</span></div>
@@ -185,15 +194,64 @@
 </main>
 <footer>
   <p>MieuxMonArgent est un projet d'éducation budgétaire en cours de test. Il donne des informations générales et ne fournit aucun conseil en investissement, aucun conseil financier personnalisé ni aucun service bancaire. Les taux affichés sont des ordres de grandeur pédagogiques.</p>
-  <p><a href="../mentions-legales.html">Mentions légales</a> · <a href="../confidentialite.html">Confidentialité</a> · Aucune donnée n'est collectée par cette page.</p>
+  <p>Aucun montant ni détail saisi dans les outils n'est envoyé par la page. Pour ce prototype, utilise uniquement des chiffres fictifs. Ils restent dans ce navigateur jusqu'à effacement. Évite un appareil partagé. L'hébergeur reçoit les informations techniques de connexion ; voir <a href="../confidentialite.html">Confidentialité</a>.</p>
+  <p><a href="../mentions-legales.html">Mentions légales</a></p>
 </footer>
 
+<script id="mma-calculs">
+/* Fonctions de calcul pures (sans DOM), testées par mieuxmonargent/calculs.test.mjs. */
+var MMA_CALCULS = (function () {
+  "use strict";
+  function num(v, def) { var n = Number(v); return isFinite(n) ? n : def; }
+  function joursDansMois(annee, mois) { return new Date(annee, mois, 0).getDate(); } // mois de 1 à 12
+  // Une date fixée au 31 tombe le dernier jour d'un mois plus court (30, 29 ou 28).
+  function jourEffectif(jour, annee, mois) { return Math.min(Math.max(1, Math.round(num(jour, 1))), joursDansMois(annee, mois)); }
+  function enCentimes(e) { return Math.round(num(e, 0) * 100); }
+  // Solde jour par jour du lendemain de la date du jour jusqu'à la prochaine paie incluse.
+  // Le solde actuel est celui de la date du jour, mouvements du jour compris.
+  // Chaque jour : factures retirées, paie ajoutée ; on garde le solde de fin de journée.
+  function projection(p) {
+    var a = p.annee, m = p.mois, j = p.jour;
+    var solde = enCentimes(p.solde), paieC = Math.max(0, enCentimes(p.netPaie));
+    var factures = (p.factures || []).map(function (f) { return { jour: f.jour, c: Math.max(0, enCentimes(f.montant)) }; });
+    var jours = [], min = solde, dateMin = { annee: a, mois: m, jour: j }, negatifs = [];
+    for (var n = 0; n < 62; n++) {
+      j++;
+      if (j > joursDansMois(a, m)) { j = 1; m++; if (m > 12) { m = 1; a++; } }
+      var mvt = 0;
+      factures.forEach(function (f) { if (jourEffectif(f.jour, a, m) === j) mvt -= f.c; });
+      var estPaie = jourEffectif(p.jourPaie, a, m) === j;
+      if (estPaie) mvt += paieC;
+      solde += mvt;
+      var d = { annee: a, mois: m, jour: j, solde: solde / 100, paie: estPaie };
+      jours.push(d);
+      if (solde < 0) negatifs.push(d);
+      if (solde < min) { min = solde; dateMin = { annee: a, mois: m, jour: j }; }
+      if (estPaie) break;
+    }
+    return { jours: jours, minSolde: min / 100, dateMin: dateMin, negatifs: negatifs, prochainePaie: jours[jours.length - 1] };
+  }
+  // Répartit un montant en enveloppes selon des pourcentages : calcul en centimes entiers,
+  // la dernière enveloppe reçoit le reliquat pour que la somme soit exacte, aucune enveloppe négative.
+  function repartir(montant, parts) {
+    var total = Math.max(0, enCentimes(montant)), res = [], reste = total;
+    for (var i = 0; i < parts.length - 1; i++) {
+      var c = Math.min(Math.max(0, Math.round(total * num(parts[i], 0) / 100)), reste);
+      res.push(c); reste -= c;
+    }
+    res.push(reste);
+    return res.map(function (c) { return c / 100; });
+  }
+  return { joursDansMois: joursDansMois, jourEffectif: jourEffectif, projection: projection, repartir: repartir };
+})();
+</script>
 <script>
 (function () {
   "use strict";
+  var C = MMA_CALCULS;
   var CLE = "mma-test-v1";
   var EXEMPLE = {
-    brut: 2200, taux: "0.22", netpaye: 1680, jourpaie: 28,
+    brut: 2200, taux: "0.22", netpaye: 1680, jourpaie: 28, solde: 900,
     factures: [
       { nom: "Loyer", montant: 620, jour: 5 },
       { nom: "Électricité", montant: 68, jour: 12 },
@@ -266,17 +324,23 @@
       d.querySelector(".suppr").addEventListener("click", function () { etat.factures.splice(i, 1); dessinerFactures(); toutMettreAJour(); });
     });
   }
-  // Solde jour par jour sur le mois : on part du jour de paie avec le net, on retire chaque prélèvement à son jour.
+  // Date du jour : celle saisie (non conservée), sinon aujourd'hui.
+  var dateSaisie = "";
+  function dateDuJour() {
+    var r = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateSaisie);
+    if (r) { var a = +r[1], m = +r[2], j = +r[3]; if (m >= 1 && m <= 12 && j >= 1 && j <= C.joursDansMois(a, m)) return { annee: a, mois: m, jour: j }; }
+    var d = new Date(); return { annee: d.getFullYear(), mois: d.getMonth() + 1, jour: d.getDate() };
+  }
+  function aujourdhuiISO() { var d = dateDuJour(); return d.annee + "-" + String(d.mois).padStart(2, "0") + "-" + String(d.jour).padStart(2, "0"); }
+  function dateCourte(d) { return String(d.jour).padStart(2, "0") + "/" + String(d.mois).padStart(2, "0"); }
+  // Projection du solde depuis le solde actuel à la date du jour jusqu'à la prochaine paie incluse.
   function analyseMois() {
-    var paie = Math.min(31, Math.max(1, Math.round(num(etat.jourpaie, 1))));
-    var solde = num(etat.netpaye, 0), minSolde = solde, jourMin = paie, risques = {}, premierRisque = null;
-    for (var k = 0; k < 31; k++) {
-      var jour = ((paie - 1 + k) % 31) + 1;
-      etat.factures.forEach(function (f) { if (Math.round(num(f.jour, 0)) === jour) solde -= Math.max(0, num(f.montant, 0)); });
-      if (solde < 0) { risques[jour] = true; if (premierRisque === null) premierRisque = jour; }
-      if (solde < minSolde) { minSolde = solde; jourMin = jour; }
-    }
-    return { paie: paie, risques: risques, premierRisque: premierRisque, minSolde: arrondi(minSolde), jourMin: jourMin };
+    var d = dateDuJour();
+    var r = C.projection({ solde: num(etat.solde, 0), annee: d.annee, mois: d.mois, jour: d.jour,
+      jourPaie: etat.jourpaie, netPaie: etat.netpaye, factures: etat.factures });
+    var paie = Math.min(31, Math.max(1, Math.round(num(etat.jourpaie, 1)))), risques = {};
+    r.negatifs.forEach(function (x) { risques[x.jour] = true; });
+    r.paie = paie; r.risques = risques; return r;
   }
   function majFactures() {
     var a = analyseMois(), jours = {};
@@ -289,14 +353,18 @@
       else if (jours[d]) c.classList.add("prelev");
       cal.appendChild(c);
     }
-    var msg = $("factures-message");
-    var nb = Object.keys(a.risques).length;
-    if (nb > 0) {
+    var msg = $("factures-message"), pj = $("projection");
+    pj.innerHTML = "";
+    pj.appendChild(ligne("Prochaine paie", "le " + dateCourte(a.prochainePaie)));
+    var lm = ligne("Solde estimé le plus bas", euros(a.minSolde) + " le " + dateCourte(a.dateMin)); lm.classList.add("total"); pj.appendChild(lm);
+    if (a.negatifs.length > 0) {
       msg.className = "alerte";
-      texte(msg, "Avec ces montants, ton compte passerait sous zéro le " + a.premierRisque + " du mois. Piste : demander à décaler une date de prélèvement juste après ta paie.");
+      texte(msg, "Estimation, pas un solde bancaire : avec ces montants, ton compte passerait sous zéro le " +
+        dateCourte(a.negatifs[0]) + " (" + euros(a.negatifs[0].solde) + "). Jours sous zéro avant la paie : " +
+        a.negatifs.map(dateCourte).join(", ") + ". Piste : demander à décaler une date de prélèvement juste après ta paie.");
     } else {
       msg.className = "ok";
-      texte(msg, "Total des factures : " + euros(totalFactures()) + ". Au plus bas, il te reste " + euros(a.minSolde) + " (le " + a.jourMin + "), avant tes dépenses courantes.");
+      texte(msg, "Estimation, pas un solde bancaire. Total des factures : " + euros(totalFactures()) + ". Au plus bas avant la prochaine paie : " + euros(a.minSolde) + " le " + dateCourte(a.dateMin) + ", avant tes dépenses courantes.");
     }
   }
 
@@ -309,10 +377,11 @@
     $("part-besoins").value = b; $("part-envies").value = e;
     texte($("v-besoins"), b); texte($("v-envies"), e);
     var ep = 100 - b - e, base = Math.max(rav, 0), box = $("enveloppes"); box.innerHTML = "";
-    [["Besoins", b], ["Envies", e], ["Épargne", ep]].forEach(function (x) {
+    var montants = C.repartir(base, [b, e, ep]);
+    [["Besoins", b], ["Envies", e], ["Épargne", ep]].forEach(function (x, i) {
       var d = document.createElement("div"); d.className = "enveloppe";
       var s = document.createElement("span"); s.textContent = x[0] + " (" + x[1] + " %)";
-      var st = document.createElement("strong"); st.textContent = euros(arrondi(base * x[1] / 100));
+      var st = document.createElement("strong"); st.textContent = euros(montants[i]);
       var br = document.createElement("div"); br.className = "barre";
       var bi = document.createElement("span"); bi.style.width = x[1] + "%"; br.appendChild(bi);
       d.appendChild(s); d.appendChild(st); d.appendChild(br); box.appendChild(d);
@@ -321,7 +390,7 @@
     if (rav < 0) { msg.className = "alerte"; texte(msg, "Tes factures fixes dépassent ce qui arrive sur ton compte. Commence par la liste des factures : laquelle peut baisser ou être renégociée ?"); }
     else if (rav === 0) { msg.className = "alerte"; texte(msg, "Tes factures fixes prennent tout. Il ne reste rien pour les courses : regarde quelles factures peuvent baisser."); }
     else if (ep === 0) { msg.className = "vigilance"; texte(msg, "Il te reste " + euros(rav) + ". Rien n'est mis de côté : même 5 % aide à faire face aux imprévus."); }
-    else { msg.className = "ok"; texte(msg, "Il te reste " + euros(rav) + " ce mois-ci après tes factures, dont " + euros(arrondi(base * ep / 100)) + " à mettre de côté dès la paie."); }
+    else { msg.className = "ok"; texte(msg, "Il te reste " + euros(rav) + " ce mois-ci après tes factures, dont " + euros(montants[2]) + " à mettre de côté dès la paie."); }
   }
 
   /* ---- P4 ---- */
@@ -396,6 +465,7 @@
   }
   function remplirChamps() {
     $("brut").value = etat.brut; $("statut").value = etat.taux; $("netpaye").value = etat.netpaye; $("jourpaie").value = etat.jourpaie;
+    $("soldeactuel").value = etat.solde; $("datejour").value = aujourdhuiISO();
   }
 
   document.querySelectorAll("[data-pastille]").forEach(function (p) { p.setAttribute("data-num", p.textContent); });
@@ -410,13 +480,15 @@
   $("statut").addEventListener("change", function () { etat.taux = $("statut").value; toutMettreAJour(); });
   $("netpaye").addEventListener("input", function () { etat.netpaye = Math.max(0, num($("netpaye").value, 0)); toutMettreAJour(); });
   $("jourpaie").addEventListener("input", function () { etat.jourpaie = Math.min(31, Math.max(1, Math.round(num($("jourpaie").value, 1)))); toutMettreAJour(); });
+  $("soldeactuel").addEventListener("input", function () { etat.solde = num($("soldeactuel").value, 0); toutMettreAJour(); });
+  $("datejour").addEventListener("input", function () { dateSaisie = $("datejour").value; toutMettreAJour(); });
   $("part-besoins").addEventListener("input", function () { etat.besoins = num($("part-besoins").value, 50); toutMettreAJour(); });
   $("part-envies").addEventListener("input", function () { etat.envies = num($("part-envies").value, 30); toutMettreAJour(); });
   $("ajout-facture").addEventListener("click", function () { etat.factures.push({ nom: "Nouvelle facture", montant: 0, jour: 1 }); dessinerFactures(); toutMettreAJour(); });
   $("corriger").addEventListener("click", corriger);
   $("effacer").addEventListener("click", function () {
     try { localStorage.removeItem(CLE); } catch (e) {}
-    modifie = false;
+    modifie = false; dateSaisie = "";
     etat = copie(EXEMPLE); remplirChamps(); dessinerFactures(); dessinerQuiz(); afficher("accueil", true);
   });
 
