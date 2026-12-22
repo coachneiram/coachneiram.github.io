@@ -78,8 +78,20 @@
  "logo": "https://coachneiram.fr/assets/img/favicon.svg",
  "sameAs": [
   "https://instagram.com/coachneiram",
-  "https://www.tiktok.com/@coachneiram"
+  "https://www.tiktok.com/@coachneiram",
+  "https://www.google.com/maps/place/Marien+PELISSIER/@45.7803271,3.1253612,17z"
  ],
+ "location": {
+  "@type": "Place",
+  "name": "Fitness Park Clermont Le Brezet",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "21 avenue de l'Agriculture",
+   "postalCode": "63100",
+   "addressLocality": "Clermont-Ferrand",
+   "addressCountry": "FR"
+  }
+ },
  "founder": {
   "@type": "Person",
   "name": "Marien Pelissier",
@@ -206,7 +218,7 @@
    "name": "Je n'ai jamais fait de musculation, c'est pour moi ?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Oui. La plupart des personnes que j'accompagne débutent. Pour démarrer à plusieurs, il y a aussi Feu Vert, en petit groupe."
+    "text": "Oui. La plupart des personnes que j'accompagne débutent : voir comment on commence. Pour démarrer à plusieurs, il y a aussi Feu Vert, en petit groupe."
    }
   },
   {
@@ -272,6 +284,7 @@ header .btn{min-height:46px;padding:0 20px;font-size:16px;white-space:nowrap}
 .hero .t{align-self:center;padding:52px 48px 30px max(var(--pl),calc((100vw - 1240px)/2))}
 .hero .ph{position:relative}
 .hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ou{display:block;font:650 clamp(17px,1.5vw,21px)/1.3 Archivo,Arial,sans-serif;letter-spacing:0;margin-bottom:14px}
 .act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:34px}
 .sm{font-size:15px;margin-top:16px}
 #bar1{display:block;width:100%;height:clamp(230px,20vw,320px);margin-top:20px;touch-action:pan-y;cursor:grab}
@@ -400,7 +413,7 @@ footer button{font:inherit;color:inherit;background:none;border:0;padding:0;min-
 <main id="top">
 <section class="hero">
  <div class="t">
-  <h1>Reprends le sport avec un coach rien qu'à toi.</h1>
+  <h1><span class="ou">Coach sportif à Clermont-Ferrand</span> Reprends le sport avec un coach rien qu'à toi.</h1>
   <p class="lead">En salle à Clermont‑Ferrand ou en ligne, dès 150 € par mois.</p>
   <div class="act"><a class="btn" href="#contact">Réserver mon appel offert</a><a class="txt" href="#prix">Voir les 4 formules</a></div>
   <canvas id="bar1" aria-hidden="true"></canvas>
@@ -431,7 +444,7 @@ footer button{font:inherit;color:inherit;background:none;border:0;padding:0;min-
  <div class="dt"><ul><li>Ton programme, mis à jour quand tu progresses</li><li>Tes vidéos corrigées sous 48 h</li><li>Une visio chaque semaine si besoin</li><li>L'espace membre</li></ul>
  <div class="r"><a class="btn" href="#contact" data-c="Coaching en ligne" data-n="En ligne">Choisir en ligne</a></div></div></details>
 
- <p class="hes"><b>Tu hésites ?</b> Si tu débutes, prends les 12 semaines. Sinon, <a href="#contact">on choisit ensemble pendant ton appel offert</a>.</p>
+ <p class="hes"><b>Tu hésites ?</b> Si tu débutes, prends les 12 semaines. Sinon, <a href="#contact">on choisit ensemble pendant ton appel offert</a>.</p>
  <p class="mini" style="margin-top:20px">En salle : Fitness Park Clermont Le Brezet, accès à la salle non compris. TVA non applicable, article 293 B du CGI.</p>
  <div class="first" id="f-analyse"><div><h3>Tu veux d'abord essayer ?</h3><p>Une heure en salle, 80 €. Tes 4 gestes de base filmés et corrigés. Rien appris d'utile ? Remboursé sous 48 h.</p></div><a class="btn" href="#contact" data-c="Analyse 4 Gestes" data-n="Une séance pour essayer, 80 €">Essayer une séance</a></div>
 </div></section>
@@ -469,7 +482,7 @@ footer button{font:inherit;color:inherit;background:none;border:0;padding:0;min-
 
 <section class="band" id="questions"><div class="in">
  <div class="faq"><h2>Tes questions.</h2><div>
- <details><summary>Je n'ai jamais fait de musculation, c'est pour moi ?<span class="pl"></span></summary><p>Oui. La plupart des personnes que j'accompagne débutent. Pour démarrer à plusieurs, il y a aussi <a href="feu-vert.html">Feu Vert</a>, en petit groupe.</p></details>
+ <details><summary>Je n'ai jamais fait de musculation, c'est pour moi ?<span class="pl"></span></summary><p>Oui. La plupart des personnes que j'accompagne débutent : <a href="debuter-musculation-clermont-ferrand.html">voir comment on commence</a>. Pour démarrer à plusieurs, il y a aussi <a href="feu-vert.html">Feu Vert</a>, en petit groupe.</p></details>
  <details><summary>Je manque de temps, comment on fait ?<span class="pl"></span></summary><p>On construit ton programme à partir de ton emploi du temps réel, avec ce que tu peux tenir chaque semaine.</p></details>
  <details><summary>Les résultats sont garantis ?<span class="pl"></span></summary><p>Non, et personne ne peut te les garantir honnêtement. Ils dépendent de ton point de départ et de ta régularité.</p></details>
  <details><summary>Où ont lieu les séances ?<span class="pl"></span></summary><p>À Fitness Park Clermont Le Brezet, 21 avenue de l'Agriculture. J'y interviens comme coach indépendant, l'accès à la salle n'est pas compris.</p></details></div></div>
@@ -485,12 +498,13 @@ footer button{font:inherit;color:inherit;background:none;border:0;padding:0;min-
  <div><label for="prenom">Ton prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" required></div>
  <div><label for="telephone">Ton téléphone</label><input type="tel" id="telephone" name="telephone" autocomplete="tel" required></div>
  <fieldset><legend>Ton objectif</legend><div class="ch"><label><input type="radio" name="objectif" value="Reprendre une activité" required><span>Reprendre le sport</span></label><label><input type="radio" name="objectif" value="Perte de poids"><span>Perdre du poids</span></label><label><input type="radio" name="objectif" value="Prise de masse"><span>Prendre du muscle</span></label><label><input type="radio" name="objectif" value="Prise de force"><span>Devenir plus fort</span></label></div></fieldset>
- <details class="reco"><summary>Quelqu'un t'a recommandé ?</summary><label for="parrain">Son prénom</label><input type="text" id="parrain" name="parrainage" autocomplete="off"></details>
+ <details class="reco"><summary>Quelqu'un t'a recommandé ?</summary><label for="parrain">Son prénom</label><input type="text" id="parrain" name="parrainage" autocomplete="off"></details>
  <button class="btn" type="submit">Demander mon appel offert</button>
  <p style="font-size:15px">Réponse personnelle sous 48 h. Tes informations ne sont ni partagées ni revendues. <a href="confidentialite.html">Confidentialité</a></p></form>
 </div></section>
 </main>
 <footer id="reseaux"><div class="in"><div style="flex:1 1 260px"><a class="logo" href="#top">Coach Neiram</a><p style="margin-top:10px;max-width:24em">Coach sportif et préparateur mental, à Clermont-Ferrand et en ligne.</p></div>
+<ul><li><a href="debuter-musculation-clermont-ferrand.html">Débuter la musculation</a></li><li><a href="coach-perte-de-poids-clermont-ferrand.html">Perdre du poids</a></li><li><a href="tarifs-coach-sportif-clermont-ferrand.html">Tous les tarifs</a></li></ul>
 <ul><li><a href="https://coach-neiram-os.pelissier-marien.workers.dev/">Mon espace membre</a></li><li><a href="programmes.html">Mes programmes</a></li><li><a href="appli.html">L'appli gratuite</a></li><li><a href="parrainage.html">Parrainer un proche</a></li><li><a href="quelle-formule.html">Trouver ma formule</a></li></ul>
 <ul><li><a rel="noopener" href="https://instagram.com/coachneiram">Instagram</a></li><li><a href="https://www.tiktok.com/@coachneiram">TikTok</a></li><li><span>coachingbymarien@gmail.com</span></li></ul>
 <ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv-coaching.html">CGV</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><button type="button" data-consent-reopen>Gérer mes cookies</button></li></ul></div></footer>

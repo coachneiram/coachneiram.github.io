@@ -201,7 +201,7 @@ test("Feu Vert : aucune date de cohorte annoncée, sources et scripts minifiés"
 
 // Refonte du 22/12/2026 : domaine, option hebdo 3 mois retirée, offres en pause absentes.
 test("refonte : adresses sur coachneiram.fr, sans script en ligne, engagement hebdo 6 ou 12 mois", () => {
-  for (const p of ["index.html", "programmes.html", "parrainage.html", "appli.html"]) {
+  for (const p of ["index.html", "programmes.html", "parrainage.html", "appli.html", "debuter-musculation-clermont-ferrand.html", "coach-perte-de-poids-clermont-ferrand.html", "tarifs-coach-sportif-clermont-ferrand.html"]) {
     const h = lire(p);
     assert.match(h, new RegExp(`rel="canonical" href="https://coachneiram\\.fr/${p === "index.html" ? "" : p.replace(".", "\\.")}"`), p);
     assert.doesNotMatch(h, /coachneiram\.github\.io(?!\/feu-vert\.html)/, p);
@@ -210,4 +210,17 @@ test("refonte : adresses sur coachneiram.fr, sans script en ligne, engagement he
   }
   for (const f of ["index.html", "cgv-coaching.html", "assets/js/questionnaire.js", "assets/js/assistant-faq.js", "assets/js/questionnaire.min.js", "assets/js/assistant-faq.min.js"])
     assert.doesNotMatch(lire(f), /3, 6 (ou|et) 12|Hebdo(madaire)? · 3 mois|195/, f);
+});
+
+test("pages Google : titre et H1 uniques, liées depuis l'accueil et dans le sitemap", () => {
+  const vus = new Set();
+  for (const p of ["debuter-musculation-clermont-ferrand.html", "coach-perte-de-poids-clermont-ferrand.html", "tarifs-coach-sportif-clermont-ferrand.html"]) {
+    const h = lire(p), titre = h.match(/<title>(.*?)<\/title>/)[1];
+    assert.equal(h.match(/<h1/g).length, 1, p);
+    assert.ok(titre.length <= 65 && !vus.has(titre), p);
+    vus.add(titre);
+    assert.ok(lire("index.html").includes(`href="${p}"`), p);
+    assert.ok(lire("sitemap.xml").includes(`https://coachneiram.fr/${p}`), p);
+    for (const [, j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(j);
+  }
 });
