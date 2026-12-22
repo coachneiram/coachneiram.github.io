@@ -152,13 +152,10 @@
     var ad = el("a", "link", "Voir cette formule"); ad.href = alt.h; var pa = el("p"); pa.appendChild(ad); al.appendChild(pa);
     box.appendChild(al);
 
-    // Envoi par le formulaire existant (FormSubmit, même adresse et même page de remerciement que l'accueil)
+    // Envoi vers la plateforme, comme l'accueil (assets/js/demande.js)
     var d = el("details", "qf-form");
     d.appendChild(el("summary", null, "Ou laisse ton numéro, je te rappelle"));
-    var f = el("form", "qf-form__grid"); f.method = "POST"; f.action = "https://formsubmit.co/coachingbymarien@gmail.com";
-    hidden(f, "_subject", "Questionnaire formule - Site Coach Neiram");
-    hidden(f, "_next", "https://coachneiram.fr/merci.html");
-    hidden(f, "_template", "table");
+    var f = el("form", "qf-form__grid"); f.method = "POST"; f.action = "https://coach-neiram-os.pelissier-marien.workers.dev/api/site/demande"; f.setAttribute("data-demande", "qf-note");
     hidden(f, "choix", m.n);
     hidden(f, "alternative", alt.n);
     hidden(f, "objectif", LIB.objectif[a.objectif]);
@@ -169,15 +166,6 @@
     l2.appendChild(el("small", null, "Pour te rappeler, rien d'autre. N'indique aucune information de santé.")); f.appendChild(l2);
     var s = el("button", "btn btn--yellow", "Envoyer ma demande"); s.type = "submit"; f.appendChild(s);
     var cf = el("p", "qf-note"); cf.appendChild(doc.createTextNode("Ta demande et tes réponses m'arrivent par e-mail. ")); var lc = el("a", "link", "Politique de confidentialité"); lc.href = "confidentialite.html"; cf.appendChild(lc); f.appendChild(cf);
-    // Secours : si l'envoi traîne (panne de FormSubmit), la demande part par WhatsApp en un geste
-    var sos = el("p", "qf-note", "L'envoi est trop long. "), sl = el("a", "link", "Envoyer ma demande sur WhatsApp"), st;
-    sos.hidden = true; sos.setAttribute("role", "status"); sl.rel = "noopener"; sos.appendChild(sl);
-    sos.appendChild(doc.createTextNode(" ou appelle le 06\u00a075\u00a035\u00a090\u00a069.")); f.insertBefore(sos, cf);
-    f.addEventListener("submit", function () {
-      sl.href = WA + "?text=" + encodeURIComponent("Bonjour Marien, j'ai fait le questionnaire.\nPrénom : " + i1.value.trim() + "\nTéléphone : " + i2.value.trim() + "\nFormule : " + m.n);
-      clearTimeout(st); st = setTimeout(function () { sos.hidden = false; }, 8000);
-    });
-    window.addEventListener("pageshow", function () { clearTimeout(st); sos.hidden = true; });
     d.appendChild(f);
     box.appendChild(d);
 

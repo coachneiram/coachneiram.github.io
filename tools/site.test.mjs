@@ -76,10 +76,14 @@ test("mentions interdites absentes du texte publié", () => {
   }
 });
 
-test("le formulaire garde le même service et la même adresse", () => {
+test("les demandes partent vers la plateforme, plus vers FormSubmit", () => {
   const html = lire("index.html");
-  assert.ok(html.includes('action="https://formsubmit.co/coachingbymarien@gmail.com"'));
-  assert.ok(html.includes('name="_next" value="https://coachneiram.fr/merci.html"'));
+  assert.ok(html.includes('data-demande="msg" method="POST" action="https://coach-neiram-os.pelissier-marien.workers.dev/api/site/demande"'));
+  for (const p of ["index.html", "quelle-formule.html"]) {
+    assert.match(lire(p), /<script src="assets\/js\/demande\.js" defer><\/script>/, p);
+    assert.match(lire(p), /connect-src 'self' https:\/\/coach-neiram-os\.pelissier-marien\.workers\.dev/, p);
+  }
+  for (const f of ["index.html", "quelle-formule.html", "confidentialite.html", "assets/js/questionnaire.min.js", "assets/js/demande.js"]) assert.doesNotMatch(lire(f).replace(/form-action[^;]*;/g, ""), /formsubmit/i, f);
 });
 
 test("plus aucune bibliothèque de défilement tierce", () => {
@@ -120,8 +124,7 @@ test("questionnaire : 7 questions fermées, aucune question de santé, liens de 
   assert.match(h, /href="https:\/\/instagram\.com\/coachneiram"/);
   assert.match(h, /src="assets\/js\/questionnaire\.min\.js" defer/);
   const js = lire("assets/js/questionnaire.js");
-  assert.ok(js.includes('f.action = "https://formsubmit.co/coachingbymarien@gmail.com"'));
-  assert.ok(js.includes('"https://coachneiram.fr/merci.html"'));
+  assert.ok(js.includes('f.action = "https://coach-neiram-os.pelissier-marien.workers.dev/api/site/demande"'));
 });
 
 test("assistant présent sur les pages coaching, liens WhatsApp et Instagram avec rel=noopener", () => {

@@ -7,7 +7,7 @@
 <meta name="description" content="Coach sportif diplômé à Clermont-Ferrand (Fitness Park Le Brezet) et en ligne. Gestes corrigés, programme sur mesure, prix affichés. Premier appel offert.">
 <link rel="canonical" href="https://coachneiram.fr/">
 <meta name="theme-color" content="#ffd60a">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://coach-neiram-os.pelissier-marien.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; form-action 'self' https://coach-neiram-os.pelissier-marien.workers.dev; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <script src="assets/js/domaine.js"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="author" content="Marien Pelissier, Coach Neiram">
@@ -491,9 +491,7 @@ footer button{font:inherit;color:inherit;background:none;border:0;padding:0;min-
 </div></section>
 
 <section class="band go" id="contact"><div class="in"><div><h2>Ton premier pas : 20 minutes au téléphone.</h2><p class="lead">C'est offert et sans engagement.</p><p class="lead">Tu préfères écrire ? <a rel="noopener" href="https://wa.me/33675359069">WhatsApp</a> ou <span style="white-space:nowrap">06 75 35 90 69</span>.</p></div>
- <form id="f" method="POST" action="https://formsubmit.co/coachingbymarien@gmail.com">
- <input type="hidden" name="_subject" value="Nouvelle demande de coaching - Site Coach Neiram">
- <input type="hidden" name="_next" value="https://coachneiram.fr/merci.html">
+ <form id="f" data-demande="msg" method="POST" action="https://coach-neiram-os.pelissier-marien.workers.dev/api/site/demande">
  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
  <input type="hidden" name="choix" id="choix" value=""><p class="msg" id="sel" hidden></p>
  <div><label for="prenom">Ton prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" required></div>
@@ -513,6 +511,7 @@ footer button{font:inherit;color:inherit;background:none;border:0;padding:0;min-
 <p><b>Mesure d'audience.</b> Un cookie seulement si tu l'acceptes. <a href="confidentialite.html">En savoir plus</a></p>
 <div><button type="button" class="btn" data-consent-refuse>Refuser</button><button type="button" class="btn" data-consent-accept>Accepter</button></div></aside>
 <script src="assets/site/accueil.js" defer></script>
+<script src="assets/js/demande.js" defer></script>
 <script src="assets/site/three.min.js" defer></script>
 <script src="assets/site/barre.js" defer></script>
 <script src="assets/js/consent.js" defer></script>
