@@ -227,3 +227,36 @@ test("pages Google : titre et H1 uniques, liées depuis l'accueil et dans le sit
     for (const [, j] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(j);
   }
 });
+
+// Décision de Marien du 22/12/2026 : l'impayé suspend aussi les accès ; la version précédente du même jour reste consultable.
+test("CGV coaching : 2e édition du 22/12/2026, 1re édition archivée, chaîne des versions", () => {
+  const cgv = lire("cgv-coaching.html"), e1 = lire("cgv-coaching-2026-12-22-edition-1.html"), v12 = lire("cgv-coaching-2026-12-12.html");
+  const nouvelle = "Un impayé non régularisé 8 jours après une relance écrite, envoyée par e-mail, suspend les séances ainsi que l'accès à la plateforme et à l'application, jusqu'à régularisation.";
+  const ancienne = "Un impayé non régularisé 8 jours après une relance écrite suspend les séances jusqu'à régularisation.";
+  assert.ok(cgv.includes(nouvelle) && !cgv.includes(ancienne));
+  for (const a of [e1, v12]) {
+    assert.ok(a.includes(ancienne) && !a.includes(nouvelle));
+    assert.match(a, /<meta name="robots" content="noindex">/);
+    assert.doesNotMatch(a, /rel="canonical"/);
+  }
+  assert.match(cgv, /Version du 22\/12\/2026, 2e édition/);
+  assert.match(cgv, /href="cgv-coaching-2026-12-22-edition-1\.html"/);
+  assert.match(cgv, /href="cgv-coaching-2026-12-12\.html"/);
+  assert.match(e1, /Version du 22\/12\/2026, 1re édition, archivée/);
+  assert.match(e1, /href="cgv-coaching\.html"/);
+  assert.match(v12, /href="cgv-coaching-2026-12-22-edition-1\.html"/);
+  // Hors en-tête de version, seule la phrase de l'article 5.4 change entre les deux éditions.
+  const corps = (h) => h.slice(h.indexOf("<h1>"));
+  assert.equal(corps(cgv).replace(nouvelle, ancienne), corps(e1));
+  assert.doesNotMatch(lire("sitemap.xml"), /cgv-coaching-2026/);
+});
+
+test("MieuxMonArgent : éditeur nommé, ancre de confidentialité, noindex, aucun envoi", () => {
+  const mma = lire("mieuxmonargent/index.html"), conf = lire("confidentialite.html");
+  assert.ok(ids(conf).has("mieuxmonargent") && ids(conf).has("droits"));
+  assert.match(mma, /href="\.\.\/confidentialite\.html#mieuxmonargent"/);
+  assert.match(mma, /Éditeur pendant les tests : Marien Pelissier, entrepreneur individuel/);
+  assert.match(mma, /<meta name="robots" content="noindex, nofollow">/);
+  // Ce que la politique affirme : ni envoi, ni cookie, ni script ou ressource externe.
+  assert.doesNotMatch(mma, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|document\.cookie|<form|<script[^>]*\ssrc=|<(?:link|img|iframe)\b|https?:\/\//i);
+});
