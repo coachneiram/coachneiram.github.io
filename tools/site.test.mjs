@@ -280,3 +280,11 @@ test("coaching en ligne : formulaire sur la page, formule déjà choisie, visio 
   assert.match(h, /name="choix" id="choix" value="Coaching en ligne"/); const forme = (f) => champs(/<form id="f"[\s\S]*?<\/form>/.exec(lire(f))[0]); assert.deepEqual(forme("coaching-sportif-en-ligne.html"), forme("index.html"));
   for (const f of ["index.html", "coaching-sportif-en-ligne.html", "assets/js/assistant-faq.js", "assets/js/assistant-faq.min.js", "assets/js/plateforme.js", "assets/js/plateforme.min.js", "assets/js/questionnaire.js", "assets/js/questionnaire.min.js"]) assert.doesNotMatch(lire(f).replace(/\u00a0|\\u00a0/g, " "), /visio chaque semaine/i, f);
 });
+
+test("pile d'avis 3D : les textes viennent de la page et restent lisibles sans 3D", () => {
+  for (const [f, n] of [["index.html", 7], ["avis.html", 39]]) {
+    const h = lire(f); assert.match(h, /class="pile"/); assert.match(h, /three\.min\.js" defer><\/script>[\s\S]*avis3d\.js" defer/); assert.match(h, /data-scene/); assert.match(h, /data-choix/);
+    assert.equal((h.match(/<figure><blockquote>/g) || []).length, n, f); assert.equal((h.match(/<figcaption>[^<,]+, [^<]*20\d\d<\/figcaption>/g) || []).length, n, f);
+  }
+  assert.doesNotMatch(lire("assets/site/avis3d.js"), /innerHTML\s*=\s*[^'"]*\.q\b/);
+});
