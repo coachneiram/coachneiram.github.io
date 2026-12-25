@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { pageCartes, eventail } from "./cartes.mjs";
 
 const racine = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const PAGES = ["index.html", "programmes.html", "parrainage.html", "appli.html", "cartes-cadeaux.html", "quelle-formule.html", "coaching-sportif-en-ligne.html"];
+const PAGES = ["index.html", "programmes.html", "parrainage.html", "appli.html", "cartes-cadeaux.html", "quelle-formule.html", "coaching-sportif-en-ligne.html", "avis.html"];
 const lire = (f) => readFileSync(join(racine, f), "utf8");
 const sansCommentaires = (h) => h.replace(/<!--[\s\S]*?-->/g, "");
 
