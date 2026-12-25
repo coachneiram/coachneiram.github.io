@@ -79,7 +79,7 @@ test("mentions interdites absentes du texte publié", () => {
 test("les demandes partent vers la plateforme, plus vers FormSubmit", () => {
   const html = lire("index.html");
   assert.ok(html.includes('data-demande="msg" method="POST" action="https://coach-neiram-os.pelissier-marien.workers.dev/api/site/demande"'));
-  for (const p of ["index.html", "quelle-formule.html"]) {
+  for (const p of ["index.html", "quelle-formule.html", "coaching-sportif-en-ligne.html"]) {
     assert.match(lire(p), /<script src="assets\/js\/demande\.js" defer><\/script>/, p);
     assert.match(lire(p), /connect-src 'self' https:\/\/coach-neiram-os\.pelissier-marien\.workers\.dev/, p);
   }
@@ -275,3 +275,8 @@ test("menu du téléphone, numéro cliquable et données structurées valides", 
   }
 });
 test("cartes cadeaux : plus de délai de Noël dépassé", () => assert.doesNotMatch(sansCommentaires(lire("cartes-cadeaux.html")), /24\/12|20\/12|Spécial Noël/));
+test("coaching en ligne : formulaire sur la page, formule déjà choisie, visio décrite comme dans les CGV", () => {
+  const h = lire("coaching-sportif-en-ligne.html"), champs = (x) => [...x.matchAll(/ name="([a-z_]+)"/g)].map((m) => m[1]).filter((n) => !/^(viewport|description|theme|referrer|author|robots|twitter)/.test(n));
+  assert.match(h, /name="choix" id="choix" value="Coaching en ligne"/); const forme = (f) => champs(/<form id="f"[\s\S]*?<\/form>/.exec(lire(f))[0]); assert.deepEqual(forme("coaching-sportif-en-ligne.html"), forme("index.html"));
+  for (const f of ["index.html", "coaching-sportif-en-ligne.html", "assets/js/assistant-faq.js", "assets/js/assistant-faq.min.js", "assets/js/plateforme.js", "assets/js/plateforme.min.js", "assets/js/questionnaire.js", "assets/js/questionnaire.min.js"]) assert.doesNotMatch(lire(f).replace(/\u00a0|\\u00a0/g, " "), /visio chaque semaine/i, f);
+});
