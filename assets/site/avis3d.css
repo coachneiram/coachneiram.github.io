@@ -1,7 +1,7 @@
 /* La pile d'avis : une pile de poids de machine à câble, une plaque par personne. L'avis s'ouvre entre deux plaques. */
 .pile{background:var(--y);color:var(--k);padding:clamp(72px,9vw,132px) var(--pr) clamp(64px,8vw,112px) var(--pl);overflow:clip}
 .pile .lead{margin-top:18px}
-.pile-s{position:relative;height:min(820px,max(520px,70svh));margin:clamp(14px,2vw,28px) calc(-1*var(--pr)) 0 calc(-1*var(--pl));touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pile-s{position:relative;height:min(820px,max(520px,70svh));margin:clamp(14px,2vw,28px) calc(-1*var(--pr)) 0 calc(-1*var(--pl));touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 .pile-s canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pile-s.vise canvas{cursor:pointer}
 .pile-s canvas{-webkit-mask:linear-gradient(transparent,#000 5%,#000 90%,transparent);mask:linear-gradient(transparent,#000 5%,#000 90%,transparent)}
@@ -34,3 +34,10 @@
  .pile.vive .in{display:flex;flex-direction:column}.pile.vive .pile-g{display:contents}
  .pile.vive [data-scene]{order:2}.pile.vive [data-choix]{order:3;margin-top:14px}.pile.vive .pile-l{order:4}.pile.vive .mini{order:5}
 }
+.pile-q .long{font-weight:600;text-align:left;hyphens:auto}
+.pile-q blockquote{overflow-wrap:break-word}.pile-q .m{max-width:100%}
+.pile-v{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pile-a{display:none}.pile.vive .pile-a{display:inline}
+@media(max-width:999px){.pile[data-source] .pile-s{height:min(820px,max(520px,80svh))}}
+@media(max-height:560px) and (min-width:600px){.pile .pile-s{height:max(420px,100svh)!important}}
+@media(max-width:360px){.pile-q blockquote{letter-spacing:-.03em;font-stretch:96%}}
