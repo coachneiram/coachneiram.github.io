@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { pageCartes, eventail } from "./cartes.mjs";
 
 const racine = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const PAGES = ["index.html", "programmes.html", "parrainage.html", "appli.html", "cartes-cadeaux.html", "quelle-formule.html"];
+const PAGES = ["index.html", "programmes.html", "parrainage.html", "appli.html", "cartes-cadeaux.html", "quelle-formule.html", "coaching-sportif-en-ligne.html"];
 const lire = (f) => readFileSync(join(racine, f), "utf8");
 const sansCommentaires = (h) => h.replace(/<!--[\s\S]*?-->/g, "");
 
@@ -260,3 +260,18 @@ test("MieuxMonArgent : éditeur nommé, ancre de confidentialité, noindex, aucu
   // Ce que la politique affirme : ni envoi, ni cookie, ni script ou ressource externe.
   assert.doesNotMatch(mma, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|document\.cookie|<form|<script[^>]*\ssrc=|<(?:link|img|iframe)\b|https?:\/\//i);
 });
+
+// 25/12/2026 : prix lisibles sans JavaScript, téléphone cliquable, menu sur téléphone, page du coaching en ligne
+test("prix écrits dans la page identiques à ceux d'accueil.js", () => {
+  const h = lire("index.html"), P = new Function("return " + /const PRIX=(\{.*\});/.exec(lire("assets/site/accueil.js"))[1])();
+  const vu = (n) => new RegExp(`id="p${n}">(\\d+) € / mois<small>`).exec(h)[1];
+  assert.deepEqual([1, 2, 3, 4].map(vu).map(Number), [P.a90[0] / 3, P.hebdo[12][0], P.mensuel[0], P.ligne]);
+  const l = lire("coaching-sportif-en-ligne.html"); assert.ok(l.replace(/\u00a0/g, " ").includes(`${P.ligne} € par mois`) && l.includes(`"price": "${P.ligne}"`));
+});
+test("menu du téléphone, numéro cliquable et données structurées valides", () => {
+  for (const p of readdirSync(racine).filter((f) => f.endsWith(".html") && lire(f).includes('<nav aria-label="Menu">'))) {
+    const h = lire(p); assert.match(h, /<details class="mn">/, p); assert.match(h, /assets\/js\/menu\.js/, p); assert.match(h, /href="tel:\+33675359069"/, p);
+    for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+  }
+});
+test("cartes cadeaux : plus de délai de Noël dépassé", () => assert.doesNotMatch(sansCommentaires(lire("cartes-cadeaux.html")), /24\/12|20\/12|Spécial Noël/));

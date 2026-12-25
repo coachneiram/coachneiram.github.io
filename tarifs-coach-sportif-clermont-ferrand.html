@@ -257,6 +257,14 @@ footer button{font:inherit;color:inherit;background:none;border:0;padding:0;min-
 .prix p{color:var(--g);margin-top:6px}.prix b{display:block;font-size:clamp(22px,2vw,29px);font-weight:800;font-stretch:112%;letter-spacing:-.02em}.prix span{color:var(--g);font-size:16px}
 .solo{margin-bottom:0}.jaune{background:#f1f1ec}
 @media(max-width:900px){.prix>div{grid-template-columns:repeat(2,minmax(0,1fr))}.prix>div>div:first-child{grid-column:1/-1}}
+.mn{display:none}
+.mn summary{width:46px;height:46px;display:grid;place-items:center;cursor:pointer;list-style:none;border-radius:50%}.mn summary::-webkit-details-marker{display:none}
+.mn summary svg{width:26px;height:26px;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.mn[open] summary{background:#efefe9}
+.mn div{position:absolute;left:0;right:0;top:100%;background:var(--w);border-top:1px solid var(--l);border-bottom:2px solid var(--k);padding:8px var(--pr) 18px var(--pl);display:grid}
+.mn div a{min-height:52px;display:flex;align-items:center;font-weight:650;font-size:19px;text-decoration:none;border-bottom:1px solid var(--l)}.mn div a:last-child{border:0}
+@media(min-width:901px){footer .in{gap:36px 48px}}
+@media(max-width:900px){.mn{display:block;margin-right:-10px}header .in{gap:10px}}
+@media(max-width:379px){header .logo svg{display:none}header .logo{font-size:15px}header .btn{padding:0 12px;font-size:14px}header .in{gap:6px}}
 </style>
 </head>
 <body>
@@ -265,6 +273,7 @@ footer button{font:inherit;color:inherit;background:none;border:0;padding:0;min-
 <a class="logo" href="./"><svg viewBox="0 0 52 24" aria-hidden="true"><rect y="5" width="7" height="14" rx="2"/><rect x="8" y="1" width="7" height="22" rx="2"/><rect x="15" y="10" width="22" height="4"/><rect x="37" y="1" width="7" height="22" rx="2"/><rect x="45" y="5" width="7" height="14" rx="2"/></svg>Coach Neiram</a>
 <nav aria-label="Menu"><a href="./#prix">Formules et prix</a><a href="./#avis">Avis</a><a href="./#coach">Le coach</a><a href="./#questions">Questions</a></nav>
 <a class="btn" href="./#contact">Appel offert</a>
+<details class="mn"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="./#prix">Formules et prix</a><a href="coaching-sportif-en-ligne.html">Coaching en ligne</a><a href="./#avis">Avis</a><a href="./#coach">Le coach</a><a href="./#questions">Questions</a><a href="https://coach-neiram-os.pelissier-marien.workers.dev/">Mon espace membre</a></div></details>
 </div></header>
 <main id="top">
 <section class="ph"><div class="in"><div><h1>Combien coûte un coach sportif à Clermont-Ferrand ?</h1><p class="lead">Avec moi : 80 € pour essayer, puis dès 150 € par mois en ligne, ou 210 € par mois en salle avec 1 séance par mois.</p><div class="act"><a class="btn" href="./#contact">Réserver mon appel offert</a><a class="txt" href="#tarifs">Voir les prix</a></div><p class="sm">20 minutes au téléphone, sans engagement.</p></div>
@@ -275,13 +284,14 @@ footer button{font:inherit;color:inherit;background:none;border:0;padding:0;min-
 <section class="band go fin"><div class="in" style="display:block"><h2>Tu hésites entre deux formules ?</h2><p class="lead">On choisit ensemble pendant ton appel.</p><div class="act"><a class="btn" href="./#contact">Réserver mon appel offert</a><a class="txt" href="./#prix">Voir les 4 formules</a></div></div></section>
 </main>
 <footer><div class="in"><div style="flex:1 1 260px"><a class="logo" href="./">Coach Neiram</a><p style="margin-top:10px;max-width:24em">Coach sportif et préparateur mental, à Clermont-Ferrand et en ligne.</p></div>
-<ul><li><a href="debuter-musculation-clermont-ferrand.html">Débuter la musculation</a></li><li><a href="coach-perte-de-poids-clermont-ferrand.html">Perdre du poids</a></li><li><a href="tarifs-coach-sportif-clermont-ferrand.html">Tous les tarifs</a></li></ul>
+<ul><li><a href="debuter-musculation-clermont-ferrand.html">Débuter la musculation</a></li><li><a href="coach-perte-de-poids-clermont-ferrand.html">Perdre du poids</a></li><li><a href="coaching-sportif-en-ligne.html">Coaching en ligne</a></li><li><a href="tarifs-coach-sportif-clermont-ferrand.html">Tous les tarifs</a></li></ul>
 <ul><li><a href="https://coach-neiram-os.pelissier-marien.workers.dev/">Mon espace membre</a></li><li><a href="programmes.html">Mes programmes</a></li><li><a href="appli.html">L'appli gratuite</a></li><li><a href="parrainage.html">Parrainer un proche</a></li><li><a href="quelle-formule.html">Trouver ma formule</a></li></ul>
-<ul><li><a rel="noopener" href="https://instagram.com/coachneiram">Instagram</a></li><li><a href="https://www.tiktok.com/@coachneiram">TikTok</a></li><li><span>coachingbymarien@gmail.com</span></li></ul>
+<ul><li><a rel="noopener" href="https://instagram.com/coachneiram">Instagram</a></li><li><a href="https://www.tiktok.com/@coachneiram">TikTok</a></li><li><a href="tel:+33675359069">06 75 35 90 69</a></li><li><a href="mailto:coachingbymarien@gmail.com">coachingbymarien@gmail.com</a></li></ul>
 <ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv-coaching.html">CGV</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><button type="button" data-consent-reopen>Gérer mes cookies</button></li></ul></div></footer>
 <aside class="consent" id="consent" role="region" aria-label="Choix concernant la mesure d'audience" inert>
 <p><b>Mesure d'audience.</b> Un cookie seulement si tu l'acceptes. <a href="confidentialite.html">En savoir plus</a></p>
 <div><button type="button" class="btn" data-consent-refuse>Refuser</button><button type="button" class="btn" data-consent-accept>Accepter</button></div></aside>
+<script src="assets/js/menu.js" defer></script>
 <script src="assets/js/consent.js" defer></script>
 </body>
 </html>
