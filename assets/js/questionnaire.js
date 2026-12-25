@@ -35,7 +35,7 @@
     h6: "1 séance par semaine avec moi, l'appli de suivi et ton programme ajusté chaque semaine.",
     h12: "Le tarif le plus bas du suivi hebdo\u00a0: 1 séance par semaine, l'appli de suivi, ton programme ajusté.",
     mens: "1 séance par mois pour le bilan et la technique, la plateforme entre les séances.",
-    ligne: "Programme personnalisé, corrections vidéo sous 48 h, visio chaque semaine si besoin.",
+    ligne: "Programme personnalisé, corrections vidéo sous 48 h, visio si besoin.",
     fv: "Les 8 gestes de base en 6 semaines, en petit groupe, en ligne.",
     a4g: "1 h en salle pour tester\u00a0: tes 4 gestes filmés et corrigés, 80\u00a0€ déduits si tu prends ensuite une séance par semaine, sous 15 jours.",
     bin: "Si tu viens à deux\u00a0: un créneau commun, un programme pour chacun, −30\u00a0% par personne. Une séance par mois revient à 150\u00a0€ par mois, une séance par semaine sur 12 mois à 155\u00a0€."
