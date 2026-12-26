@@ -229,26 +229,47 @@ test("pages Google : titre et H1 uniques, liées depuis l'accueil et dans le sit
 });
 
 // Décision de Marien du 22/12/2026 : l'impayé suspend aussi les accès ; la version précédente du même jour reste consultable.
-test("CGV coaching : 2e édition du 22/12/2026, 1re édition archivée, chaîne des versions", () => {
-  const cgv = lire("cgv-coaching.html"), e1 = lire("cgv-coaching-2026-12-22-edition-1.html"), v12 = lire("cgv-coaching-2026-12-12.html");
+test("CGV coaching : 1re et 2e éditions du 22/12/2026 archivées, chaîne des versions", () => {
+  const cgv = lire("cgv-coaching.html"), e2 = lire("cgv-coaching-2026-12-22-edition-2.html"), e1 = lire("cgv-coaching-2026-12-22-edition-1.html"), v12 = lire("cgv-coaching-2026-12-12.html");
   const nouvelle = "Un impayé non régularisé 8 jours après une relance écrite, envoyée par e-mail, suspend les séances ainsi que l'accès à la plateforme et à l'application, jusqu'à régularisation.";
   const ancienne = "Un impayé non régularisé 8 jours après une relance écrite suspend les séances jusqu'à régularisation.";
-  assert.ok(cgv.includes(nouvelle) && !cgv.includes(ancienne));
+  for (const c of [cgv, e2]) assert.ok(c.includes(nouvelle) && !c.includes(ancienne));
+  assert.match(e2, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(e2, /rel="canonical"/);
   for (const a of [e1, v12]) {
     assert.ok(a.includes(ancienne) && !a.includes(nouvelle));
     assert.match(a, /<meta name="robots" content="noindex">/);
     assert.doesNotMatch(a, /rel="canonical"/);
   }
-  assert.match(cgv, /Version du 22\/12\/2026, 2e édition/);
+  assert.match(cgv, /Version du 26\/12\/2026, applicable/);
+  assert.match(cgv, /href="cgv-coaching-2026-12-22-edition-2\.html"/);
+  assert.match(e2, /Version du 22\/12\/2026, 2e édition, archivée/);
+  assert.match(e2, /href="cgv-coaching\.html"/);
   assert.match(cgv, /href="cgv-coaching-2026-12-22-edition-1\.html"/);
   assert.match(cgv, /href="cgv-coaching-2026-12-12\.html"/);
   assert.match(e1, /Version du 22\/12\/2026, 1re édition, archivée/);
-  assert.match(e1, /href="cgv-coaching\.html"/);
+  assert.match(e1, /href="cgv-coaching-2026-12-22-edition-2\.html"/);
   assert.match(v12, /href="cgv-coaching-2026-12-22-edition-1\.html"/);
-  // Hors en-tête de version, seule la phrase de l'article 5.4 change entre les deux éditions.
+  // Hors en-tête de version, seule la phrase de l'article 5.4 change entre les deux éditions du 22/12, puis seul l'article 4.2 le 26/12.
   const corps = (h) => h.slice(h.indexOf("<h1>"));
-  assert.equal(corps(cgv).replace(nouvelle, ancienne), corps(e1));
+  assert.equal(corps(e2).replace(nouvelle, ancienne), corps(e1));
+  const sans42 = (h) => corps(h).split("\n").filter((l) => !l.startsWith("<p>4.2. "));
+  assert.deepEqual(sans42(cgv), sans42(e2));
   assert.doesNotMatch(lire("sitemap.xml"), /cgv-coaching-2026/);
+});
+
+// Accès réels : src/gestes.mjs de coach-neiram-os (GST_ACCES, GST_NIVEAU_FORMULE). Découverte = ni menus de la semaine, ni communauté.
+test("packs et cartes Découverte : ni menus personnalisés ni communauté promis, accès de 12 mois pour les packs", () => {
+  const cartes = JSON.parse(lire("data/cartes.json")).cartes;
+  for (const c of cartes.filter((x) => ["base30", "seance", "declic"].includes(x.id))) assert.doesNotMatch(JSON.stringify(c), /menus|communaut/i, c.id);
+  const pack = cartes.find((c) => c.id === "packs").precision;
+  assert.match(pack, /12 mois/);
+  assert.match(pack, /un menu d'exemple\. Les menus de la semaine et la communauté s'ouvrent avec un suivi\./);
+  assert.doesNotMatch(pack, /6 mois|menus par objectif/);
+  const cgv = lire("cgv-coaching.html");
+  assert.match(cgv, /il ne comprend ni les menus personnalisés, ni la communauté/);
+  assert.doesNotMatch(cgv, /il dure 6 mois à compter de la première séance/);
+  for (const f of ["assets/js/assistant-faq.js", "assets/js/assistant-faq.min.js"]) assert.doesNotMatch(lire(f), /comprise dans toutes les formules|Chaque formule comprend/);
 });
 
 test("MieuxMonArgent : éditeur nommé, ancre de confidentialité, noindex, aucun envoi", () => {
