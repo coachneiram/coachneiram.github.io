@@ -241,7 +241,7 @@ test("CGV coaching : 1re et 2e éditions du 22/12/2026 archivées, chaîne des v
     assert.match(a, /<meta name="robots" content="noindex">/);
     assert.doesNotMatch(a, /rel="canonical"/);
   }
-  assert.match(cgv, /Version du 28\/12\/2026, applicable/);
+  assert.match(cgv, /Version du 26\/12\/2026, applicable/);
   assert.match(cgv, /href="cgv-coaching-2026-12-22-edition-2\.html"/);
   assert.match(e2, /Version du 22\/12\/2026, 2e édition, archivée/);
   assert.match(e2, /href="cgv-coaching\.html"/);
@@ -250,7 +250,7 @@ test("CGV coaching : 1re et 2e éditions du 22/12/2026 archivées, chaîne des v
   assert.match(e1, /Version du 22\/12\/2026, 1re édition, archivée/);
   assert.match(e1, /href="cgv-coaching-2026-12-22-edition-2\.html"/);
   assert.match(v12, /href="cgv-coaching-2026-12-22-edition-1\.html"/);
-  // Hors en-tête de version, seule la phrase de l'article 5.4 change entre les deux éditions du 22/12, puis seul l'article 4.2 le 28/12.
+  // Hors en-tête de version, seule la phrase de l'article 5.4 change entre les deux éditions du 22/12, puis seul l'article 4.2 le 26/12.
   const corps = (h) => h.slice(h.indexOf("<h1>"));
   assert.equal(corps(e2).replace(nouvelle, ancienne), corps(e1));
   const sans42 = (h) => corps(h).split("\n").filter((l) => !l.startsWith("<p>4.2. "));
