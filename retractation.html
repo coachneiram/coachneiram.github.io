@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; form-action https://coach-neiram-os.pelissier-marien.workers.dev; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<script src="assets/js/domaine.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renoncer au contrat (rétractation) | Coach Neiram</title>
+<meta name="description" content="Exerce ton droit de rétractation en ligne : un formulaire court, gratuit, et un accusé de réception daté par e-mail.">
+<meta name="robots" content="noindex, follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://coachneiram.fr/retractation.html">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<style>
+body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0D0D0D; background: #fff; }
+header { background: #0D0D0D; padding: 14px 20px; }
+header img { height: 44px; display: block; }
+main { max-width: 640px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .6em; }
+h2 { font-size: 1.2rem; margin-top: 2.2em; }
+a { color: #0D0D0D; }
+form { display: grid; gap: 18px; margin-top: 28px; }
+label { display: grid; gap: 6px; font-weight: 700; }
+label small { font-weight: 400; font-size: .92rem; color: #4a4a4a; }
+input { font: inherit; font-weight: 400; box-sizing: border-box; width: 100%; min-height: 50px; padding: 10px 12px; border: 1px solid #6b6b6b; border-radius: 8px; background: #fff; color: #0D0D0D; }
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #0D0D0D; outline-offset: 2px; }
+button { font: inherit; font-weight: 800; min-height: 56px; padding: 12px 20px; border: 2px solid #0D0D0D; border-radius: 8px; background: #FFD500; color: #0D0D0D; cursor: pointer; }
+.piege { position: absolute; left: -9999px; }
+.bas { border-top: 1px solid #ddd; margin-top: 40px; padding-top: 12px; }
+.bas a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 16px; }
+</style>
+</head>
+<body>
+<header><a href="index.html"><img src="feu-vert/logo-coach-neiram-blanc.png" alt="Coach Neiram, accueil"></a></header>
+<main>
+<h1>Renoncer au contrat</h1>
+<p>Tu as <strong>14 jours après ta commande</strong> pour te rétracter. C'est gratuit et tu n'as aucune raison à donner.</p>
+<p>Remplis le formulaire, puis confirme. Tu reçois aussitôt par e-mail un accusé de réception avec le contenu de ta déclaration, la date et l'heure.</p>
+
+<form method="POST" action="https://coach-neiram-os.pelissier-marien.workers.dev/api/site/retractation" accept-charset="utf-8">
+  <label>Prénom <input name="prenom" autocomplete="given-name" maxlength="60" required></label>
+  <label>Nom <input name="nom" autocomplete="family-name" maxlength="80" required></label>
+  <label>Prestation ou commande concernée <small>Par exemple « Pack 5 séances » ou « carte cadeau BASE 30 », avec le numéro de reçu si tu l'as.</small> <input name="contrat" maxlength="300" required></label>
+  <label>Date de la commande <small>Facultatif, elle aide à retrouver ta commande.</small> <input name="commande_le" maxlength="40" placeholder="jj/mm/aaaa"></label>
+  <label>E-mail pour recevoir l'accusé de réception <input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+  <p class="piege" aria-hidden="true"><label>Ne pas remplir <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+  <p style="margin:0">En confirmant, tu notifies à Marien Pelissier EI (Coach Neiram) ta rétractation du contrat indiqué ci-dessus.</p>
+  <button type="submit">Confirmer la rétractation</button>
+</form>
+
+<h2>Autres moyens</h2>
+<p>Tu peux aussi écrire à <a href="mailto:coachingbymarien@gmail.com?subject=R%C3%A9tractation">coachingbymarien@gmail.com</a> ou envoyer un courrier à Marien Pelissier EI, 24 avenue de Russie, 63140 Châtel-Guyon. La valeur est la même.</p>
+<h2>La suite</h2>
+<p>Le remboursement dû intervient au plus tard 14 jours après ta déclaration, par le moyen de paiement utilisé à la commande. Si tu avais demandé à commencer avant la fin des 14 jours, la part déjà réalisée reste due. Le détail se trouve dans les conditions de vente de ta commande : <a href="cgv-coaching.html">coaching et cartes cadeaux</a> ou <a href="cgv-feu-vert.html">Feu Vert</a>.</p>
+<p>Tes réponses servent uniquement à traiter ta rétractation. <a href="confidentialite.html#retractation">Ce qu'elles deviennent</a>.</p>
+<p class="bas"><a href="index.html">Accueil</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></p>
+</main>
+</body>
+</html>
