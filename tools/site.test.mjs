@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { pageCartes, eventail } from "./cartes.mjs";
 
 const racine = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const PAGES = ["index.html", "programmes.html", "parrainage.html", "appli.html", "cartes-cadeaux.html", "quelle-formule.html", "coaching-sportif-en-ligne.html", "avis.html"];
+const PAGES = ["index.html", "programmes.html", "parrainage.html", "appli.html", "cartes-cadeaux.html", "quelle-formule.html", "coaching-sportif-en-ligne.html", "avis.html", "retractation.html"];
 const lire = (f) => readFileSync(join(racine, f), "utf8");
 const sansCommentaires = (h) => h.replace(/<!--[\s\S]*?-->/g, "");
 
@@ -308,4 +308,16 @@ test("pile d'avis 3D : les textes viennent de la page et restent lisibles sans 3
     assert.equal((h.match(/<figure><blockquote>/g) || []).length, n, f); assert.equal((h.match(/<figcaption>[^<,]+, [^<]*20\d\d<\/figcaption>/g) || []).length, n, f);
   }
   assert.doesNotMatch(lire("assets/site/avis3d.js"), /innerHTML\s*=\s*[^'"]*\.q\b/);
+});
+
+// Code de la consommation L221-21 et D221-5 : fonctionnalité visible, directe, avec étape de confirmation (28/12/2026)
+test("rétractation en ligne : lien sur chaque page de vente, formulaire complet, sans script", () => {
+  for (const p of ["index.html", "cartes-cadeaux.html", "programmes.html", "pack-mental.html", "feu-vert.html", "quelle-formule.html", "coaching-sportif-en-ligne.html", "tarifs-coach-sportif-clermont-ferrand.html", "debuter-musculation-clermont-ferrand.html", "coach-perte-de-poids-clermont-ferrand.html", "parrainage.html", "appli.html", "avis.html", "cgv-coaching.html", "cgv-feu-vert.html"])
+    assert.match(sansCommentaires(lire(p)), /<a href="(https:\/\/coachneiram\.fr\/)?retractation\.html">Renoncer au contrat ici<\/a>/, p);
+  const h = lire("retractation.html");
+  assert.match(h, /method="POST" action="https:\/\/coach-neiram-os\.pelissier-marien\.workers\.dev\/api\/site\/retractation"/);
+  assert.match(h, /form-action https:\/\/coach-neiram-os\.pelissier-marien\.workers\.dev;/);
+  for (const n of ["prenom", "nom", "contrat", "email"]) assert.match(h, new RegExp(`name="${n}"[^>]* required`), n);
+  assert.match(h, /<button type="submit">Confirmer la rétractation<\/button>/);
+  assert.match(lire("confidentialite.html"), /id="retractation"/);
 });
