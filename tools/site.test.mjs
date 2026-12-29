@@ -257,9 +257,9 @@ test("CGV coaching : 1re et 2e éditions du 22/12/2026 archivées, chaîne des v
   const v26 = lire("cgv-coaching-2026-12-26.html");
   assert.deepEqual(sans42(v26), sans42(e2));
   assert.match(v26, /<meta name="robots" content="noindex">/); assert.match(v26, /href="cgv-coaching\.html"/); assert.match(cgv, /href="cgv-coaching-2026-12-26\.html"/);
-  // Le 29/12, ajout du Labo : en dehors des lignes qui le nomment, seules les lignes de l'Accès plateforme changent
+  // Le 29/12, ajout du Labo : en dehors des lignes qui le nomment, seuls le titre, les lignes de l'Accès plateforme et le 10.3 (abonnements ajoutés) changent
   const lignes = new Set(corps(cgv).split("\n"));
-  assert.deepEqual(corps(v26).split("\n").filter((l) => !lignes.has(l) && !/Accès plateforme|^<p>9 bis\.1/.test(l)), []);
+  assert.deepEqual(corps(v26).split("\n").filter((l) => !lignes.has(l) && !/Accès plateforme|^<p>9 bis\.1|^<h1>|^- un suivi, AUTONOME 90/.test(l)), []);
   assert.doesNotMatch(lire("sitemap.xml"), /cgv-coaching-2026/);
 });
 
