@@ -226,5 +226,10 @@
     "_note": "Abonnement « Accès plateforme » réservé aux anciens clients (décision de Marien, 12/12/2026 13 h 42). Lien cité dans la FAQ et sous le comparatif de index.html, pas une carte cadeau.",
     "prix": 29.99,
     "stripe": "https://buy.stripe.com/9B6cN66t2aBy30keRL3gk0d"
+  },
+  "abonnement_labo": {
+    "_note": "Abonnement « Le Labo Neiram », modules seuls (accord de Marien, 29/12/2026). Lien utilisé dans labo.html, pas une carte cadeau.",
+    "prix": 20,
+    "stripe": "https://buy.stripe.com/cNi4gAbNm396fN6gZT3gk0j"
   }
 }

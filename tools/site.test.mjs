@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { pageCartes, eventail } from "./cartes.mjs";
 
 const racine = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const PAGES = ["index.html", "programmes.html", "parrainage.html", "appli.html", "cartes-cadeaux.html", "quelle-formule.html", "coaching-sportif-en-ligne.html", "avis.html", "retractation.html"];
+const PAGES = ["index.html", "programmes.html", "parrainage.html", "appli.html", "cartes-cadeaux.html", "quelle-formule.html", "coaching-sportif-en-ligne.html", "avis.html", "retractation.html", "labo.html"];
 const lire = (f) => readFileSync(join(racine, f), "utf8");
 const sansCommentaires = (h) => h.replace(/<!--[\s\S]*?-->/g, "");
 
@@ -241,7 +241,7 @@ test("CGV coaching : 1re et 2e éditions du 22/12/2026 archivées, chaîne des v
     assert.match(a, /<meta name="robots" content="noindex">/);
     assert.doesNotMatch(a, /rel="canonical"/);
   }
-  assert.match(cgv, /Version du 26\/12\/2026, applicable/);
+  assert.match(cgv, /Version du 29\/12\/2026, applicable/);
   assert.match(cgv, /href="cgv-coaching-2026-12-22-edition-2\.html"/);
   assert.match(e2, /Version du 22\/12\/2026, 2e édition, archivée/);
   assert.match(e2, /href="cgv-coaching\.html"/);
@@ -254,7 +254,12 @@ test("CGV coaching : 1re et 2e éditions du 22/12/2026 archivées, chaîne des v
   const corps = (h) => h.slice(h.indexOf("<h1>"));
   assert.equal(corps(e2).replace(nouvelle, ancienne), corps(e1));
   const sans42 = (h) => corps(h).split("\n").filter((l) => !l.startsWith("<p>4.2. "));
-  assert.deepEqual(sans42(cgv), sans42(e2));
+  const v26 = lire("cgv-coaching-2026-12-26.html");
+  assert.deepEqual(sans42(v26), sans42(e2));
+  assert.match(v26, /<meta name="robots" content="noindex">/); assert.match(v26, /href="cgv-coaching\.html"/); assert.match(cgv, /href="cgv-coaching-2026-12-26\.html"/);
+  // Le 29/12, ajout du Labo : en dehors des lignes qui le nomment, seuls le titre, les lignes de l'Accès plateforme et le 10.3 (abonnements ajoutés) changent
+  const lignes = new Set(corps(cgv).split("\n"));
+  assert.deepEqual(corps(v26).split("\n").filter((l) => !lignes.has(l) && !/Accès plateforme|^<p>9 bis\.1|^<h1>|^- un suivi, AUTONOME 90/.test(l)), []);
   assert.doesNotMatch(lire("sitemap.xml"), /cgv-coaching-2026/);
 });
 
@@ -320,4 +325,15 @@ test("rétractation en ligne : lien sur chaque page de vente, formulaire complet
   for (const n of ["prenom", "nom", "contrat", "email"]) assert.match(h, new RegExp(`name="${n}"[^>]* required`), n);
   assert.match(h, /<button type="submit">Confirmer la rétractation<\/button>/);
   assert.match(lire("confidentialite.html"), /id="retractation"/);
+});
+
+// Le Labo Neiram (29/12/2026) : page alignée sur les CGV et sur la formule « labo » de coach-neiram-os.
+test("Le Labo : prix, exclusions et résiliation affichés ; invitation transmise au paiement ; fermé tant qu'il n'y a pas de lien Stripe", () => {
+  const h = lire("labo.html").replace(/\u00a0/g, " "), js = lire("assets/site/labo.js"), cgv = lire("cgv-coaching.html");
+  for (const x of ["20 € par mois", "Prochain prélèvement", "Ce que tu n'as pas", "bouton « Résilier »", "41 leçons"]) assert.ok(h.includes(x), x);
+  assert.equal((h.match(/<li><b>Mois \d+<\/b>/g) || []).length, 12);
+  assert.ok(cgv.includes("Article 9 ter — Abonnement « Le Labo Neiram »") && cgv.includes("pour 20 € par mois, aux modules généraux"));
+  assert.match(js, /client_reference_id/);
+  const ouvert = /href="https:\/\/buy\.stripe\.com/.test(h);
+  assert.equal(/content="noindex"/.test(h), !ouvert, "indexée seulement une fois ouverte"); assert.equal(h.includes("ouvrent bientôt"), !ouvert);
 });
