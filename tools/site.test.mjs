@@ -337,3 +337,20 @@ test("Le Labo : prix, exclusions et résiliation affichés ; invitation transmis
   const ouvert = /href="https:\/\/buy\.stripe\.com/.test(h);
   assert.equal(/content="noindex"/.test(h), !ouvert, "indexée seulement une fois ouverte"); assert.equal(h.includes("ouvrent bientôt"), !ouvert);
 });
+
+// Page du lien en bio TikTok (30/12/2026, demande de Muse, Issue 466 de neiram-business-os)
+test("tiktok/ : 3 boutons dans l'ordre, prix de data/cartes.json, aucun prix Premium, liens existants", () => {
+  const h = lire("tiktok/index.html"), appli = lire("appli.html");
+  assert.deepEqual([...h.matchAll(/data-bouton="(\w+)"/g)].map((m) => m[1]), ["app", "base30", "instagram"]);
+  const base30 = JSON.parse(lire("data/cartes.json")).cartes.find((c) => c.id === "base30");
+  assert.deepEqual([...h.matchAll(/(\d+(?:,\d+)?)(?:&nbsp;| )€/g)].map((m) => Number(m[1].replace(",", "."))), base30.options.map((o) => o.prix));
+  for (const [, u] of h.matchAll(/data-(?:ios|android)="([^"]+)"/g)) assert.ok(appli.includes(`href="${u}"`), u);
+  for (const [, ref] of h.matchAll(/\s(?:href|src)="(\.\.\/[^"]+)"/g)) {
+    const [f, ancre] = ref.slice(3).split("#");
+    assert.ok(existsSync(join(racine, f)), ref);
+    if (ancre) assert.ok(ids(lire(f)).has(ancre), ref);
+  }
+  for (const [, f] of h.matchAll(/url\(\.\.\/([^)]+)\)/g)) assert.ok(existsSync(join(racine, f)), f);
+  assert.doesNotMatch(h, /domicile|<script>/i);
+  assert.match(h, /data-consent-reopen/);
+});
